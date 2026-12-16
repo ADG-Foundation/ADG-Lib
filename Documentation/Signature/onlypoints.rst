@@ -105,28 +105,9 @@ __________
     "congruentTrianglesOppositely(A,B,C,A',B',C')"#""#":math:`ABC` is congruent to :math:`A'B'C'` and the two triangles have opposite orientations"#":math:`\congruentSegments{A}{B}{A'}{B'} \land \congruentSegments{B}{C}{B'}{C'} \land \congruentSegments{C}{A}{C'}{A'} \land sameOrientation(A,B,C,A',C',B')`"
     "similarTrianglesDirectly(A,B,C,A',B',C')"#""#":math:`ABC` is similar to :math:`A'B'C'` and the two triangles have the same orientation"#":math:`similarTriangles(A,B,C,A',B',C') \land sameOrientation(A,B,C,A',B',C')`"
     "similarTrianglesOppositely(A,B,C,A',B',C')"#""#":math:`ABC` is similar to :math:`A'B'C'` and the two triangles have opposite orientations"#":math:`similarTriangles(A,B,C,A',B',C') \land sameOrientation(A,B,C,A',C',B')`"
-    "same_orientation(A,B,C,D,E,F)"#""#"the triangles :math:`ABC` and :math:`DEF` have the same orientation"#
+    "sameOrientation(A,B,C,D,E,F)"#""#"the triangles :math:`ABC` and :math:`DEF` have the same orientation"#
     "sameBetweenness(A,B,C,D,E,F)"#""#":math:`B` is strictly between :math:`A` and :math:`C` exactly when :math:`E` is strictly between :math:`D` and :math:`F`"#
-    "same_angle_type(A,B,C,D,E,F)"#""#"the angles :math:`\angle{BAC}` and :math:`\angle{EDF}` are both acute, both right or both obtuse"#
-
-Non-degeneracy conditions
-_________________________
-
-The negative predicates, used to state the non-degeneracy conditions of the conjectures and of the lemmas.
-
-.. csv-table::
-   :header: "ADGLib"# "LaTeX notation"# "Intuitive meaning"# "Definition"
-   :widths: 20, 20, 60, 60
-   :delim: #
-
-    "not_equal(A,B)"#""#":math:`A` and :math:`B` are distinct"#":math:`A \neq B`"
-    "not_collinear(A,B,C)"#""#"the points :math:`A`, :math:`B` and :math:`C` are not collinear"#":math:`\lnot \collinear{A}{B}{C}`"
-    "not_collinear4(A,B,C,D)"#""#"the four points :math:`A`, :math:`B`, :math:`C` and :math:`D` are not all on one line"#
-    "not_between(A,B,C)"#""#":math:`B` is not strictly between :math:`A` and :math:`C`"#":math:`\lnot between(A,B,C)`"
-    "not_parallel(A,B,C,D)"#""#"the lines :math:`AB` and :math:`CD` are not parallel"#":math:`\lnot \parallelADG{A}{B}{C}{D}`"
-    "not_perpendicular(A,B,C,D)"#""#"the lines :math:`AB` and :math:`CD` are not perpendicular"#":math:`\lnot \perpendicular{A}{B}{C}{D}`"
-    "not_opposite_sides(A,B,P,Q)"#""#":math:`P` and :math:`Q` are not on different sides of line :math:`AB`"#":math:`\lnot \oppositeSides{A}{B}{P}{Q}`"
-    "nonzero(x)"#""#"the number :math:`x` (a length, a ratio, ...) is not zero"#":math:`x \neq 0`"
+    "sameAngleType(A,B,C,D,E,F)"#""#"the angles :math:`\angle{BAC}` and :math:`\angle{EDF}` are both acute, both right or both obtuse"#
 
 Directions, angles, lengths and vectors
 _______________________________________
