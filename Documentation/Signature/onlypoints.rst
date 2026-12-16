@@ -98,7 +98,64 @@ __________
     "sumAnglesLessThanStraightAngle(A,B,C,D,E,F)"#""#"The sum of the angles :math:`\angle{ABC}` and :math:`\angle{DEF}` is smaller than the straight angle."#" :math:`A\neq B \land (Out E D F \lor \lnot \betweenNonStrict{A}{B}{C}) \land \exists\,J\; \congruentAngles{C}{B}{J}{D}{E}{F} \land \lnot \sameSide{B}{C}{A}{J} \land \lnot \oppositeSides{A}{B}{C}{J} \land \coplanar{A}{B}{C}{J}`"
     "sumAnglesTriangleCongruent(A,B,C,D,E,F)"#":math:`\sumAnglesTriangleCongruent{A}{B}{C}{D}{E}{F}`"#"The sum of the angles of the triangle :math:`ABC` is congruent to the angle :math:`\angle{D}{E}{F}`"
     "sumAnglesDefect(A,B,C,D,E,F)"#""#"The difference between the sum of angles of :math:`ABC` and a straight angle"
-    "isoscelesRight(A,B,C)"#""#":math:`ABC` is a right and isosceles triangle in :math:`B`"#" :math:`\congruentSegments{A}{B}{B}{C} \land \rightAngle{A}{B}{C}`" 
+    "isoscelesRight(A,B,C)"#""#":math:`ABC` is a right and isosceles triangle in :math:`B`"#" :math:`\congruentSegments{A}{B}{B}{C} \land \rightAngle{A}{B}{C}`"
+    "between_4(A,B,C,D)"#""#"the points :math:`A`, :math:`B`, :math:`C` and :math:`D` are on a line in this order, each strictly between its neighbours"#":math:`between(A,B,C) \land between(A,B,D) \land between(A,C,D) \land between(B,C,D)`"
+    "foot(P,Q,A,B)"#""#":math:`P` is the foot of the perpendicular to line :math:`AB` through :math:`Q`"#":math:`\collinear{P}{A}{B} \land \perpendicular{P}{Q}{A}{B}`"
+    "congruentTrianglesDirectly(A,B,C,A',B',C')"#""#":math:`ABC` is congruent to :math:`A'B'C'` and the two triangles have the same orientation"#":math:`\congruentSegments{A}{B}{A'}{B'} \land \congruentSegments{B}{C}{B'}{C'} \land \congruentSegments{C}{A}{C'}{A'} \land sameOrientation(A,B,C,A',B',C')`"
+    "congruentTrianglesOppositely(A,B,C,A',B',C')"#""#":math:`ABC` is congruent to :math:`A'B'C'` and the two triangles have opposite orientations"#":math:`\congruentSegments{A}{B}{A'}{B'} \land \congruentSegments{B}{C}{B'}{C'} \land \congruentSegments{C}{A}{C'}{A'} \land sameOrientation(A,B,C,A',C',B')`"
+    "similarTrianglesDirectly(A,B,C,A',B',C')"#""#":math:`ABC` is similar to :math:`A'B'C'` and the two triangles have the same orientation"#":math:`similarTriangles(A,B,C,A',B',C') \land sameOrientation(A,B,C,A',B',C')`"
+    "similarTrianglesOppositely(A,B,C,A',B',C')"#""#":math:`ABC` is similar to :math:`A'B'C'` and the two triangles have opposite orientations"#":math:`similarTriangles(A,B,C,A',B',C') \land sameOrientation(A,B,C,A',C',B')`"
+    "same_orientation(A,B,C,D,E,F)"#""#"the triangles :math:`ABC` and :math:`DEF` have the same orientation"#
+    "sameBetweenness(A,B,C,D,E,F)"#""#":math:`B` is strictly between :math:`A` and :math:`C` exactly when :math:`E` is strictly between :math:`D` and :math:`F`"#
+    "same_angle_type(A,B,C,D,E,F)"#""#"the angles :math:`\angle{BAC}` and :math:`\angle{EDF}` are both acute, both right or both obtuse"#
+
+Non-degeneracy conditions
+_________________________
+
+The negative predicates, used to state the non-degeneracy conditions of the conjectures and of the lemmas.
+
+.. csv-table::
+   :header: "ADGLib"# "LaTeX notation"# "Intuitive meaning"# "Definition"
+   :widths: 20, 20, 60, 60
+   :delim: #
+
+    "not_equal(A,B)"#""#":math:`A` and :math:`B` are distinct"#":math:`A \neq B`"
+    "not_collinear(A,B,C)"#""#"the points :math:`A`, :math:`B` and :math:`C` are not collinear"#":math:`\lnot \collinear{A}{B}{C}`"
+    "not_collinear4(A,B,C,D)"#""#"the four points :math:`A`, :math:`B`, :math:`C` and :math:`D` are not all on one line"#
+    "not_between(A,B,C)"#""#":math:`B` is not strictly between :math:`A` and :math:`C`"#":math:`\lnot between(A,B,C)`"
+    "not_parallel(A,B,C,D)"#""#"the lines :math:`AB` and :math:`CD` are not parallel"#":math:`\lnot \parallelADG{A}{B}{C}{D}`"
+    "not_perpendicular(A,B,C,D)"#""#"the lines :math:`AB` and :math:`CD` are not perpendicular"#":math:`\lnot \perpendicular{A}{B}{C}{D}`"
+    "not_opposite_sides(A,B,P,Q)"#""#":math:`P` and :math:`Q` are not on different sides of line :math:`AB`"#":math:`\lnot \oppositeSides{A}{B}{P}{Q}`"
+    "nonzero(x)"#""#"the number :math:`x` (a length, a ratio, ...) is not zero"#":math:`x \neq 0`"
+
+Directions, angles, lengths and vectors
+_______________________________________
+
+Function symbols and constants whose values are not points. They have four sorts besides points: directions of lines, full angles (directed angles between lines, modulo :math:`180^\circ`), numbers (lengths, ratios) and vectors.
+
+.. csv-table::
+   :header: "ADGLib"# "LaTeX notation"# "Intuitive meaning"# "Definition"
+   :widths: 20, 20, 60, 60
+   :delim: #
+
+    "direction(A,B)"#""#"the direction of line :math:`AB`"#
+    "fullAngleLines(d,e)"#""#"the full angle (directed angle modulo :math:`180^\circ`) from direction :math:`d` to direction :math:`e`"#
+    "fullAngle(A,B,C,D)"#""#"the full angle from line :math:`AB` to line :math:`CD`"#":math:`fullAngleLines(direction(A,B),direction(C,D))`"
+    "plus(a,b)"#""#"the sum of the full angles :math:`a` and :math:`b`"#
+    "inverse(a)"#""#"the opposite of the full angle :math:`a`"#
+    "deg_n"#""#"the full angle of :math:`n` degrees (for instance ``deg_0``, ``deg_90``)"#
+    "length(A,B)"#""#"the length of segment :math:`AB`"#":math:`length(A,B) = length(C,D) \Leftrightarrow \congruentSegments{A}{B}{C}{D}`"
+    "ratio(x,y)"#""#"the quotient :math:`x/y` of the numbers :math:`x` and :math:`y`"#
+    "times(x,y)"#""#"the product of the numbers :math:`x` and :math:`y`"#
+    "reciprocal(x)"#""#"the reciprocal :math:`1/x` of the number :math:`x`"#
+    "negate(x)"#""#"the opposite :math:`-x` of the number :math:`x`"#
+    "one"#""#"the number :math:`1`"#
+    "zero"#""#"the number :math:`0`"#
+    "r_p_q"#""#"the ratio :math:`p/q` (for instance ``r_1_2``)"#
+    "l_p_q"#""#"the length :math:`p/q` (for instance ``l_2_1``)"#
+    "vec(A,B)"#""#"the vector :math:`\overrightarrow{AB}`"#
+    "vplus(u,v)"#""#"the sum of the vectors :math:`u` and :math:`v`"#
+    "vzero"#""#"the zero vector"#
 
 Function symbols
 ________________
