@@ -98,7 +98,45 @@ __________
     "sumAnglesLessThanStraightAngle(A,B,C,D,E,F)"#""#"The sum of the angles :math:`\angle{ABC}` and :math:`\angle{DEF}` is smaller than the straight angle."#" :math:`A\neq B \land (Out E D F \lor \lnot \betweenNonStrict{A}{B}{C}) \land \exists\,J\; \congruentAngles{C}{B}{J}{D}{E}{F} \land \lnot \sameSide{B}{C}{A}{J} \land \lnot \oppositeSides{A}{B}{C}{J} \land \coplanar{A}{B}{C}{J}`"
     "sumAnglesTriangleCongruent(A,B,C,D,E,F)"#":math:`\sumAnglesTriangleCongruent{A}{B}{C}{D}{E}{F}`"#"The sum of the angles of the triangle :math:`ABC` is congruent to the angle :math:`\angle{D}{E}{F}`"
     "sumAnglesDefect(A,B,C,D,E,F)"#""#"The difference between the sum of angles of :math:`ABC` and a straight angle"
-    "isoscelesRight(A,B,C)"#""#":math:`ABC` is a right and isosceles triangle in :math:`B`"#" :math:`\congruentSegments{A}{B}{B}{C} \land \rightAngle{A}{B}{C}`" 
+    "isoscelesRight(A,B,C)"#""#":math:`ABC` is a right and isosceles triangle in :math:`B`"#" :math:`\congruentSegments{A}{B}{B}{C} \land \rightAngle{A}{B}{C}`"
+    "foot(P,Q,A,B)"#""#":math:`P` is the foot of the perpendicular to line :math:`AB` through :math:`Q`"#":math:`\collinear{P}{A}{B} \land \perpendicular{P}{Q}{A}{B}`"
+    "congruentTrianglesDirectly(A,B,C,A',B',C')"#""#":math:`ABC` is congruent to :math:`A'B'C'` and the two triangles have the same orientation"#":math:`\congruentSegments{A}{B}{A'}{B'} \land \congruentSegments{B}{C}{B'}{C'} \land \congruentSegments{C}{A}{C'}{A'} \land sameOrientation(A,B,C,A',B',C')`"
+    "congruentTrianglesOppositely(A,B,C,A',B',C')"#""#":math:`ABC` is congruent to :math:`A'B'C'` and the two triangles have opposite orientations"#":math:`\congruentSegments{A}{B}{A'}{B'} \land \congruentSegments{B}{C}{B'}{C'} \land \congruentSegments{C}{A}{C'}{A'} \land sameOrientation(A,B,C,A',C',B')`"
+    "similarTrianglesDirectly(A,B,C,A',B',C')"#""#":math:`ABC` is similar to :math:`A'B'C'` and the two triangles have the same orientation"#":math:`similarTriangles(A,B,C,A',B',C') \land sameOrientation(A,B,C,A',B',C')`"
+    "similarTrianglesOppositely(A,B,C,A',B',C')"#""#":math:`ABC` is similar to :math:`A'B'C'` and the two triangles have opposite orientations"#":math:`similarTriangles(A,B,C,A',B',C') \land sameOrientation(A,B,C,A',C',B')`"
+    "sameOrientation(A,B,C,D,E,F)"#""#"the triangles :math:`ABC` and :math:`DEF` have the same orientation"#
+    "sameBetweenness(A,B,C,D,E,F)"#""#":math:`B` is strictly between :math:`A` and :math:`C` exactly when :math:`E` is strictly between :math:`D` and :math:`F`"#
+    "sameAngleType(A,B,C,D,E,F)"#""#"the angles :math:`\angle{BAC}` and :math:`\angle{EDF}` are both acute, both right or both obtuse"#
+
+Directions, angles, lengths and vectors
+_______________________________________
+
+Function symbols and constants whose values are not points. They have four sorts besides points: directions of lines, full angles (directed angles between lines, modulo :math:`180^\circ`), numbers (lengths, ratios) and vectors.
+
+.. csv-table::
+   :header: "ADGLib"# "LaTeX notation"# "Intuitive meaning"# "Definition"
+   :widths: 20, 20, 60, 60
+   :delim: #
+
+    "direction(A,B)"#""#"the direction of line :math:`AB`"#
+    "fullAngleLines(d,e)"#""#"the full angle (directed angle modulo :math:`180^\circ`) from direction :math:`d` to direction :math:`e`"#
+    "fullAngle(A,B,C,D)"#""#"the full angle from line :math:`AB` to line :math:`CD`"#":math:`fullAngleLines(direction(A,B),direction(C,D))`"
+    "plus(a,b)"#""#"the sum of the full angles :math:`a` and :math:`b`"#
+    "inverse(a)"#""#"the opposite of the full angle :math:`a`"#
+    "deg_n"#""#"the full angle of :math:`n` degrees (for instance ``deg_0``, ``deg_90``)"#
+    "length(A,B)"#""#"the length of segment :math:`AB`"#":math:`length(A,B) = length(C,D) \Leftrightarrow \congruentSegments{A}{B}{C}{D}`"
+    "ratio(x,y)"#""#"the quotient :math:`x/y` of the numbers :math:`x` and :math:`y`"#
+    "times(x,y)"#""#"the product of the numbers :math:`x` and :math:`y`"#
+    "reciprocal(x)"#""#"the reciprocal :math:`1/x` of the number :math:`x`"#
+    "negate(x)"#""#"the opposite :math:`-x` of the number :math:`x`"#
+    "one"#""#"the number :math:`1`"#
+    "zero"#""#"the number :math:`0`"#
+    "vec(A,B)"#""#"the vector :math:`\overrightarrow{AB}`"#
+    "vplus(u,v)"#""#"the sum of the vectors :math:`u` and :math:`v`"#
+    "vminus(u,v)"#""#"the difference of the vectors :math:`u` and :math:`v`"#
+    "vnegate(u)"#""#"the opposite of the vector :math:`u`"#
+    "vscale(x,u)"#""#"the vector :math:`x\cdot u`"#
+    "vzero"#""#"the zero vector"#
 
 Function symbols
 ________________
