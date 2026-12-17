@@ -99,7 +99,6 @@ __________
     "sumAnglesTriangleCongruent(A,B,C,D,E,F)"#":math:`\sumAnglesTriangleCongruent{A}{B}{C}{D}{E}{F}`"#"The sum of the angles of the triangle :math:`ABC` is congruent to the angle :math:`\angle{D}{E}{F}`"
     "sumAnglesDefect(A,B,C,D,E,F)"#""#"The difference between the sum of angles of :math:`ABC` and a straight angle"
     "isoscelesRight(A,B,C)"#""#":math:`ABC` is a right and isosceles triangle in :math:`B`"#" :math:`\congruentSegments{A}{B}{B}{C} \land \rightAngle{A}{B}{C}`"
-    "between_4(A,B,C,D)"#""#"the points :math:`A`, :math:`B`, :math:`C` and :math:`D` are on a line in this order, each strictly between its neighbours"#":math:`between(A,B,C) \land between(A,B,D) \land between(A,C,D) \land between(B,C,D)`"
     "foot(P,Q,A,B)"#""#":math:`P` is the foot of the perpendicular to line :math:`AB` through :math:`Q`"#":math:`\collinear{P}{A}{B} \land \perpendicular{P}{Q}{A}{B}`"
     "congruentTrianglesDirectly(A,B,C,A',B',C')"#""#":math:`ABC` is congruent to :math:`A'B'C'` and the two triangles have the same orientation"#":math:`\congruentSegments{A}{B}{A'}{B'} \land \congruentSegments{B}{C}{B'}{C'} \land \congruentSegments{C}{A}{C'}{A'} \land sameOrientation(A,B,C,A',B',C')`"
     "congruentTrianglesOppositely(A,B,C,A',B',C')"#""#":math:`ABC` is congruent to :math:`A'B'C'` and the two triangles have opposite orientations"#":math:`\congruentSegments{A}{B}{A'}{B'} \land \congruentSegments{B}{C}{B'}{C'} \land \congruentSegments{C}{A}{C'}{A'} \land sameOrientation(A,B,C,A',C',B')`"
@@ -132,10 +131,11 @@ Function symbols and constants whose values are not points. They have four sorts
     "negate(x)"#""#"the opposite :math:`-x` of the number :math:`x`"#
     "one"#""#"the number :math:`1`"#
     "zero"#""#"the number :math:`0`"#
-    "r_p_q"#""#"the ratio :math:`p/q` (for instance ``r_1_2``)"#
-    "l_p_q"#""#"the length :math:`p/q` (for instance ``l_2_1``)"#
     "vec(A,B)"#""#"the vector :math:`\overrightarrow{AB}`"#
     "vplus(u,v)"#""#"the sum of the vectors :math:`u` and :math:`v`"#
+    "vminus(u,v)"#""#"the difference of the vectors :math:`u` and :math:`v`"#
+    "vnegate(u)"#""#"the opposite of the vector :math:`u`"#
+    "vscale(x,u)"#""#"the vector :math:`x\cdot u`"#
     "vzero"#""#"the zero vector"#
 
 Function symbols
