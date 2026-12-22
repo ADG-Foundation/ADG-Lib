@@ -1,0 +1,56 @@
+name: documentation
+
+# Builds the documentation of the ADGLib signature (Documentation/Signature)
+# with Sphinx, and publishes it on GitHub Pages from the main branch.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+    - uses: actions/setup-python@v7
+      with:
+        python-version: '3.13'
+    # The formulas are rendered as images by sphinx.ext.imgmath, which needs
+    # latex (with the anyfontsize package) and dvipng.
+    - name: prerequisites-latex
+      run: |
+        sudo apt-get update
+        sudo apt-get install --no-install-recommends -y texlive-latex-extra texlive-fonts-recommended dvipng
+    - name: prerequisites-sphinx
+      run: pip install -r Documentation/Signature/requirements.txt
+    - name: build-html
+      env:
+        # The trailing colon keeps the default search path of LaTeX.
+        TEXINPUTS: "${{ github.workspace }}/Documentation/LatexStyleFile:"
+      run: make -C Documentation/Signature html SPHINXOPTS="-W --keep-going"
+    - name: upload-html
+      if: github.event_name == 'push'
+      uses: actions/upload-pages-artifact@v5
+      with:
+        path: Documentation/Signature/_build/html
+
+  deploy:
+    if: github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+    - id: deployment
+      uses: actions/deploy-pages@v5
