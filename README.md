@@ -15,5 +15,7 @@ a work in progress.
 ## Documentation
 
 The signature used by the library (predicate and function symbols) is described
-in the [ADGLib signature documentation](https://adg-foundation.github.io/ADG-Lib/),
+in the ADGLib signature documentation, available
+[online](https://adg-foundation.github.io/ADG-Lib/) and
+[in PDF](https://adg-foundation.github.io/ADG-Lib/adglib-signature.pdf),
 generated from [Documentation/Signature](Documentation/Signature).

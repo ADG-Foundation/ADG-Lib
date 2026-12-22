@@ -1,2 +1,4 @@
-Sphinx==9.2.0
+# Sphinx 9.1.1 and 9.2.0 cannot build the PDF with TeX Live 2026
+# (https://github.com/sphinx-doc/sphinx/issues/14873, fixed in 9.3.0).
+Sphinx==9.1.0
 alabaster==1.0.0

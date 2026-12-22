@@ -24,6 +24,8 @@ adg_signature_path = "../LatexStyleFile/adgsignature.sty"
 # -- Options for LaTeX output ------------------------------------------------
 latex_additional_files = [ adg_signature_path ]
 latex_elements = {
+    # The tables of symbols are too wide for the portrait format.
+    'extraclassoptions': 'landscape',
     'extrapackages': r'\usepackage{adgsignature}'
 }
 

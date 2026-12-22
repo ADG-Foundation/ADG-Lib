@@ -7,7 +7,10 @@ Predicates
 __________
 
 
+.. tabularcolumns:: \X{64}{200}\X{28}{200}\X{54}{200}\X{54}{200}
+
 .. csv-table:: 
+   :class: longtable
    :header: "ADGLib"# "LaTeX notation"# "Intuitive meaning"# "Definition"
    :widths: 20, 20, 60, 60
    :delim: #
@@ -113,7 +116,10 @@ _______________________________________
 
 Function symbols and constants whose values are not points. They have four sorts besides points: directions of lines, full angles (directed angles between lines, modulo :math:`180^\circ`), numbers (lengths, ratios) and vectors.
 
+.. tabularcolumns:: \X{64}{200}\X{28}{200}\X{54}{200}\X{54}{200}
+
 .. csv-table::
+   :class: longtable
    :header: "ADGLib"# "LaTeX notation"# "Intuitive meaning"# "Definition"
    :widths: 20, 20, 60, 60
    :delim: #
@@ -141,7 +147,10 @@ Function symbols and constants whose values are not points. They have four sorts
 Function symbols
 ________________
 
+.. tabularcolumns:: \X{64}{200}\X{28}{200}\X{54}{200}\X{54}{200}
+
 .. csv-table:: 
+   :class: longtable
    :header: "ADGLib"# "LaTeX notation"# "Intuitive meaning"# "Definition"
    :widths: 20, 20, 60, 60
    :delim: #
@@ -174,7 +183,10 @@ Non deterministic Function
 __________________________
 
 
+.. tabularcolumns:: \X{64}{200}\X{28}{200}\X{54}{200}\X{54}{200}
+
 .. csv-table:: 
+   :class: longtable
    :header: "ADGLib"# "LaTeX notation"# "Intuitive meaning"# "Definition"
    :widths: 20, 20, 60, 60
    :delim: #
@@ -206,7 +218,10 @@ __________________________
 Area method
 ___________
 
+.. tabularcolumns:: \X{64}{200}\X{28}{200}\X{54}{200}\X{54}{200}
+
 .. csv-table:: 
+   :class: longtable
    :header: "ADGLib"# "LaTeX notation"# "Intuitive meaning"# "Definition"
    :widths: 20, 20, 60, 60
    :delim: #
