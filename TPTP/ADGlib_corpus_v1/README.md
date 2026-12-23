@@ -11,11 +11,13 @@ Conjectures of Euclidean plane geometry in TPTP format (FOF), and the axioms (le
 The predicate and function symbols are described in the
 [ADGlib signature](https://adg-foundation.github.io/ADG-Lib/).
 
-The `include` directives are relative to this directory (`include('Axioms/ADGlib_neutral.ax')`), so run the
-provers from here, or give them this directory as the include path. For example:
+The `include` directives are relative to this directory (`include('Axioms/ADGlib_neutral.ax')`), so give it to the
+provers as the include path: the option `--include` for Vampire, the environment variable `TPTP` for E. For example,
+from this directory:
 
 ```
 vampire --include . --mode casc Theorems/gclc_thm_orthocenter.p
+TPTP=$PWD eprover --auto -s Theorems/gclc_thm_orthocenter.p
 ```
 
 Source: `TPTP-ADGlib` in the Tarski2IMO repository, commit 1786e19a0; only the paths of the
