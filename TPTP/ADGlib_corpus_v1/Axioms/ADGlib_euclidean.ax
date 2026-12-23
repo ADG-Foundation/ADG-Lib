@@ -1,0 +1,539 @@
+%------------------------------------------------------------------------------
+% File     : ADGlib_euclidean.ax (2026-12-17)
+% Content  : 88 axioms, included by every conjecture,
+%            valid in Euclidean geometry, in any dimension, but not in neutral geometry.
+%            Split on 2026-12-17 from ADGlib.ax and ADGlib_definitions.ax by tools/split_adglib_by_geometry.py.
+%            An axiom is neutral if it holds in the hyperbolic plane and uses only points and their
+%            predicates; it holds in any dimension if it holds in Euclidean 3-space and uses no planar
+%            notion (orientation, directed angles, signed areas, directly/oppositely similar or congruent
+%            triangles). The axioms on numbers (length, ratio, times, signed ratio, signed area, numeric
+%            constants) are Euclidean, since the arithmetization needs the parallel postulate; so are
+%            directions, directed angles, angle constants and vectors. The category and the evidence
+%            (model checking in the Euclidean plane, Euclidean 3-space and the hyperbolic plane) of every
+%            axiom are in axiom_categories.tsv.
+%------------------------------------------------------------------------------
+
+%----- Lines (4)
+% formerly coll_direction
+fof(dir_of_coll,axiom,
+    ! [P,Q,R,S] : ( ( collinear(P,R,S) & collinear(Q,R,S) & not_equal(P,Q) & not_equal(R,S) ) => direction(R,S) = direction(P,Q) ) ).
+
+% formerly r28_overlapping_parallels
+fof(coll_of_dir,axiom,
+    ! [A,B,C] :
+      ( ( direction(A,B) = direction(A,C)
+        & (not_equal(A,B))
+        & (not_equal(A,C)) )
+     => ( (collinear(C,A,B)) ) ) ).
+
+% formerly r41_thales_theorem_3
+fof(thales_3,axiom,
+    ! [A,B,C,D,M,N] :
+      ( ( direction(A,B) = direction(C,D)
+        & (collinear(D,M,A))
+        & (collinear(C,N,B))
+        & ratio(length(M,A),length(M,D)) = ratio(length(N,B),length(N,C))
+        & sameBetweenness(A,M,D,B,N,C)
+        & (not_equal(A,B))
+        & (not_equal(A,D))
+        & (not_equal(A,M))
+        & (not_equal(B,C))
+        & (not_equal(B,N))
+        & (not_equal(C,D))
+        & (not_equal(C,N))
+        & (not_equal(D,M))
+        & (not_equal(M,N)) )
+     => ( direction(M,N) = direction(A,B) ) ) ).
+
+% formerly r27_thales_theorem_2
+fof(thales_2,axiom,
+    ! [O,A,B,C,D] :
+      ( ( ratio(length(O,A),length(A,C)) = ratio(length(O,B),length(B,D))
+        & collinear(C,O,A)
+        & collinear(D,O,B)
+        & not_collinear(A,B,C)
+        & sameBetweenness(O,A,C,O,B,D)
+        & not_equal(A,O) & not_equal(B,D) & not_equal(B,O)
+        & not_equal(C,D) & not_equal(C,O) & not_equal(D,O) )
+     => direction(A,B) = direction(C,D) ) ).
+
+
+%----- Symmetries and permutations (3)
+% formerly direction_sym
+fof(dir_perm,axiom,
+    ! [A,B] : direction(A,B) = direction(B,A) ).
+
+% formerly length_sym
+fof(len_perm,axiom,
+    ! [A,B] : length(A,B) = length(B,A) ).
+
+fof(vplus_comm,axiom, ! [X,Y] : vplus(X,Y) = vplus(Y,X) ).
+
+
+%----- Non-degeneracy (2)
+fof(ncoll_of_circle,axiom,
+    ! [O,A,B,C] : ( ( not_equal(A,B) & not_equal(A,C) & not_equal(B,C) & length(O,A) = length(O,B)
+        & length(O,B) = length(O,C) ) => not_collinear(A,B,C) ) ).
+
+% formerly imo_parallels_not_collinear
+fof(ncoll_of_parallels,axiom,
+    ! [M,K,L,A,B,C] :
+      ( ( parallel(M,K,A,B) & parallel(M,L,A,C) & not_collinear(A,B,C) & not_equal(M,K) & not_equal(M,L) )
+     => not_collinear(M,K,L) ) ).
+
+
+%----- Lengths and ratios (15)
+% formerly r07_thales_theorem_1_2
+fof(thales_1_2,axiom,
+    ! [A,B,C,D,O] :
+      ( ( direction(A,B) = direction(C,D)
+        & (collinear(C,O,A))
+        & (collinear(D,O,B))
+        & not_collinear(O,A,B)
+        & (not_equal(A,C))
+        & (not_equal(B,D))
+        & (not_equal(C,D))
+        & (not_equal(C,O))
+        & (not_equal(D,O)) )
+     => ratio(length(O,A),length(C,A)) = ratio(length(O,B),length(B,D)) ) ).
+
+% formerly r42_thales_theorem_4
+fof(thales_4,axiom,
+    ! [A,B,C,D,M,N] :
+      ( ( direction(A,B) = direction(C,D)
+        & (collinear(D,M,A))
+        & (collinear(C,N,B))
+        & direction(M,N) = direction(A,B)
+        & not_collinear(A,B,C)
+        & (not_equal(A,D))
+        & (not_equal(A,M))
+        & (not_equal(B,N))
+        & (not_equal(C,D))
+        & (not_equal(C,N))
+        & (not_equal(D,M))
+        & (not_equal(M,N)) )
+     => ( ratio(length(M,A),length(M,D)) = ratio(length(N,B),length(N,C)) ) ) ).
+
+% formerly r71_resolution_of_ratios
+fof(ratio_split,axiom,
+    ! [A,B,C,D,E,F] :
+      ( ( ratio(length(A,B),length(A,C)) = ratio(length(D,E),length(D,F))
+        & (collinear(C,A,B))
+        & (collinear(F,D,E))
+        & sameBetweenness(B,A,C,E,D,F)
+        & (not_equal(A,B))
+        & (not_equal(A,C))
+        & (not_equal(B,C))
+        & (not_equal(D,E))
+        & (not_equal(D,F))
+        & (not_equal(E,F)) )
+     => ( ratio(length(A,B),length(B,C)) = ratio(length(D,E),length(E,F)) ) ) ).
+
+fof(ratio_self,axiom,
+    ! [X1,X2] : ratio(length(X1,X2),length(X1,X2)) = one ).
+
+fof(ratio_mul,axiom,
+    ! [X1,X2,Y1,Y2,Z1,Z2] : ( nonzero(length(Y1,Y2)) => times(ratio(length(X1,X2),length(Y1,Y2)),ratio(length(Y1,Y2),length(Z1,Z2))) = ratio(length(X1,X2),length(Z1,Z2)) ) ).
+
+fof(ratio_one,axiom,
+    ! [X1,X2,Y1,Y2] : ( ratio(length(X1,X2),length(Y1,Y2)) = one => length(X1,X2) = length(Y1,Y2) ) ).
+
+fof(ratio_swap_means,axiom,
+    ! [X1,X2,Y1,Y2,Z1,Z2,W1,W2] : ( ( ratio(length(X1,X2),length(Y1,Y2)) = ratio(length(Z1,Z2),length(W1,W2)) & nonzero(length(Y1,Y2)) & nonzero(length(Z1,Z2)) ) => ratio(length(X1,X2),length(Z1,Z2)) = ratio(length(Y1,Y2),length(W1,W2)) ) ).
+
+% formerly ratio_one_lc82
+fof(len_x_l8_of_one,axiom, ! [X1,X2] : ( ratio(length(X1,X2),l_8_1) = one => length(X1,X2) = l_8_1 ) ).
+
+% formerly ratio_one_lc133
+fof(len_l16_x_of_one,axiom, ! [Y1,Y2] : ( ratio(l_16_1,length(Y1,Y2)) = one => l_16_1 = length(Y1,Y2) ) ).
+
+% formerly ratio_mul_lc141
+fof(ratio_mul_x_x_l2,axiom, ! [X1,X2,Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(length(X1,X2),length(Y1,Y2)),ratio(length(Y1,Y2),l_2_1)) = ratio(length(X1,X2),l_2_1) ) ).
+
+% formerly ratio_mul_lc169
+fof(ratio_mul_x_l4_l8,axiom, ! [X1,X2] : ( nonzero(l_4_1) => times(ratio(length(X1,X2),l_4_1),ratio(l_4_1,l_8_1)) = ratio(length(X1,X2),l_8_1) ) ).
+
+% formerly ratio_mul_lc175
+fof(ratio_mul_x_l6_l4,axiom, ! [X1,X2] : ( nonzero(l_6_1) => times(ratio(length(X1,X2),l_6_1),ratio(l_6_1,l_4_1)) = ratio(length(X1,X2),l_4_1) ) ).
+
+% formerly ratio_mul_lc294
+fof(ratio_mul_l16_x_x,axiom, ! [Y1,Y2,Z1,Z2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_16_1,length(Y1,Y2)),ratio(length(Y1,Y2),length(Z1,Z2))) = ratio(l_16_1,length(Z1,Z2)) ) ).
+
+% formerly ratio_mul_lc301
+fof(ratio_mul_l16_x_l16,axiom, ! [Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_16_1,length(Y1,Y2)),ratio(length(Y1,Y2),l_16_1)) = ratio(l_16_1,l_16_1) ) ).
+
+% formerly imo_power_equal
+fof(congruent_of_power,axiom,
+    ! [O,A,B,C,P,Q] :
+      ( ( circumcenter(O,A,B,C) & not_collinear(A,B,C) & between(C,P,A) & between(A,Q,B)
+        & ratio(length(A,P),length(A,Q)) = ratio(length(Q,B),length(P,C)) )
+     => congruent(O,P,O,Q) ) ).
+
+
+%----- Midpoints, parallelograms, quadrilaterals (3)
+% formerly r06_base_of_half_triangle
+fof(midline_para,axiom,
+    ! [E,A,B,F,C] :
+      ( ( midpoint(E,A,B)
+        & midpoint(F,A,C)
+        & (not_equal(A,B))
+        & (not_equal(A,C))
+        & (not_equal(B,C)) )
+     => ( direction(E,F) = direction(B,C) ) ) ).
+
+% formerly r51_midpoint_splits_in_two
+fof(mid_ratio_half,axiom,
+    ! [M,A,B] :
+      ( ( midpoint(M,A,B)
+        & (not_equal(A,B)) )
+     => ( ratio(length(M,A),length(A,B)) = r_1_2 ) ) ).
+
+% formerly imo_midline_ratio
+fof(midline_ratio,axiom,
+    ! [M,K,L,X,Y,U,V] :
+      ( ( midpoint(M,X,Y) & midpoint(K,X,U) & midpoint(L,Y,V) & not_equal(Y,U) & not_equal(X,V) )
+     => ratio(length(M,K),length(M,L)) = ratio(length(Y,U),length(X,V)) ) ).
+
+
+%----- Circles (5)
+% formerly circumcenter_radius
+fof(circ_radius,axiom,
+    ! [O,D,A,B,C] : ( ( circumcenter(O,A,B,C) & concyclic(D,A,B,C) & not_collinear(A,B,C) )
+                      => length(O,D) = length(O,A) ) ).
+
+% formerly r50_recognize_center_of_cyclic_cong
+fof(cyc_center_congruent,axiom,
+    ! [A,B,C,D,O] :
+      ( ( (concyclic(D,A,B,C))
+        & length(O,A) = length(O,B)
+        & length(O,C) = length(O,D)
+        & not_parallel(A,B,C,D)
+        & not_collinear(A,B,C)
+        & (not_equal(A,D))
+        & (not_equal(A,O))
+        & (not_equal(B,D))
+        & (not_equal(B,O))
+        & (not_equal(C,D))
+        & (not_equal(C,O))
+        & (not_equal(D,O)) )
+     => ( length(O,A) = length(O,C) ) ) ).
+
+% not_equal(A,B) added 2026-12-09: without it the lemma fails when A = B (then P = Q = C, and the
+% ratio PQ/AB is 0/0 while DQ/DA is not 1; e.g. A = B = (0,0), C = (1,0), D = (1,1)).
+% formerly imo_pedal_ratio_1
+fof(pedal_ratio_1,axiom,
+    ! [A,B,C,D,P,Q] :
+      ( ( concyclic(D,A,B,C) & foot(P,D,B,C) & foot(Q,D,C,A)
+        & not_equal(A,B) & not_equal(D,A) & not_equal(D,B) & not_equal(D,C) )
+     => ratio(length(P,Q),length(B,A)) = ratio(length(D,Q),length(D,A)) ) ).
+
+% formerly imo_radical_axis_concyclic
+fof(cyc_of_radical_axis,axiom,
+    ! [D,E,H,C,A1,A2,B1,B2] :
+      ( ( congruent(D,A1,D,H) & congruent(D,A2,D,H) & congruent(E,B1,E,H) & congruent(E,B2,E,H)
+        & collinear(A1,C,A2) & collinear(B1,C,B2) & perpendicular(C,H,D,E)
+        & not_equal(A1,A2) & not_equal(B1,B2) & not_collinear(A1,A2,B1) )
+     => concyclic(B2,A1,A2,B1) ) ).
+
+% formerly imo_secants_radical_axis
+fof(cyc_of_secants,axiom,
+    ! [O1,O2,X,Y,C,M,B,N,P] :
+      ( ( congruent(O1,Y,O1,X) & congruent(O1,C,O1,X) & congruent(O1,M,O1,X)
+        & congruent(O2,Y,O2,X) & congruent(O2,B,O2,X) & congruent(O2,N,O2,X)
+        & not_equal(X,Y) & collinear(P,X,Y) & collinear(M,C,P) & not_equal(M,C) & collinear(N,B,P) & not_equal(N,B)
+        & not_collinear(C,M,B) )
+     => concyclic(N,C,M,B) ) ).
+
+
+%----- Area method (17)
+fof(sr_midpoint_converse,axiom,
+    ! [M,A,B] : ( ( signedRatio(A,M,M,B) = one & not_equal(M,B) ) => midpoint(M,A,B) ) ).
+
+fof(sr_vector_converse,axiom,
+    ! [A,B,C,D,M] : ( ( signedRatio(A,B,D,C) = one & not_equal(D,C) & midpoint(M,A,C) ) => midpoint(M,B,D) ) ).
+
+fof(sr_reverse_first,axiom,
+    ! [A,B,C,D] : ( not_equal(C,D) => signedRatio(B,A,C,D) = negate(signedRatio(A,B,C,D)) ) ).
+
+fof(sr_reverse_second,axiom,
+    ! [A,B,C,D] : ( ( not_equal(C,D) & not_equal(A,B) ) => signedRatio(A,B,D,C) = negate(signedRatio(A,B,C,D)) ) ).
+
+fof(sr_chain,axiom,
+    ! [A,B,C,D,E,F] : ( ( parallel(A,B,C,D) & parallel(C,D,E,F) & not_equal(C,D) & not_equal(E,F) )
+                        => times(signedRatio(A,B,C,D),signedRatio(C,D,E,F)) = signedRatio(A,B,E,F) ) ).
+
+fof(sr_inverse,axiom,
+    ! [A,B,C,D] : ( ( parallel(A,B,C,D) & not_equal(A,B) & not_equal(C,D) )
+                    => signedRatio(C,D,A,B) = reciprocal(signedRatio(A,B,C,D)) ) ).
+
+fof(sr_midline,axiom,
+    ! [P,A,D,M,N] :
+      ( ( midpoint(M,P,A)
+        & midpoint(N,P,D)
+        & not_collinear(P,A,D) )
+     => signedRatio(A,D,M,N) = r_2_1 ) ).
+
+fof(ratio_negate_left,axiom, ! [X,Y] : ( ( nonzero(X) & nonzero(Y) ) => ratio(negate(X),Y) = negate(ratio(X,Y)) ) ).
+
+fof(ratio_negate_right,axiom, ! [X,Y] : ( ( nonzero(X) & nonzero(Y) ) => ratio(X,negate(Y)) = negate(ratio(X,Y)) ) ).
+
+fof(vec_chasles,axiom, ! [A,B,C] : vplus(vec(A,B),vec(B,C)) = vec(A,C) ).
+
+fof(vplus_assoc,axiom, ! [X,Y,Z] : vplus(vplus(X,Y),Z) = vplus(X,vplus(Y,Z)) ).
+
+fof(sr_one_vec,axiom, ! [A,B,C,D] : ( ( signedRatio(A,B,C,D) = one & not_equal(C,D) ) => vec(A,B) = vec(C,D) ) ).
+
+fof(vec_sr_one,axiom, ! [A,B,C,D] : ( ( vec(A,B) = vec(C,D) & not_equal(C,D) ) => signedRatio(A,B,C,D) = one ) ).
+
+% formerly sr_one_parallel
+fof(para_of_sr_one,axiom, ! [A,B,C,D] : ( ( signedRatio(A,B,C,D) = one & not_equal(A,B) & not_equal(C,D) ) => parallel(A,B,C,D) ) ).
+
+% formerly sr_from_par
+fof(sr_of_pgram,axiom, ! [A,B,C,D] : ( parallelogram(A,B,C,D) => signedRatio(A,B,D,C) = one ) ).
+
+fof(sr_thales_seg,axiom, ! [O,A,B,C,D] : ( ( collinear(O,A,B) & collinear(O,C,D) & parallel(A,C,B,D)
+    & not_collinear(O,A,C) & not_equal(O,B) & not_equal(B,D) )
+    => signedRatio(A,C,B,D) = signedRatio(O,A,O,B) ) ).
+
+% 2026-12-14: moved from ADGlib_unused.ax (from the former ADGlib_area_method.ax); used by the proof of
+% gclc_thm_0303_Example103
+% complement: if AH/AD = AG/AC (signed, same base point A), then DH/DA = CG/CA
+fof(sr_complement,axiom, ! [A,H,D,G,C] : ( ( collinear(A,H,D) & collinear(A,G,C) & signedRatio(A,H,A,D) = signedRatio(A,G,A,C)
+    & not_equal(A,D) & not_equal(A,C) ) => signedRatio(D,H,D,A) = signedRatio(C,G,C,A) ) ).
+
+
+%----- Constants (21)
+% formerly constants_0001
+fof(recip_r1_4,axiom, reciprocal(r_1_4) = r_4_1 ).
+
+% formerly tables_0346
+fof(ratio_l2_l3,axiom, ratio(l_2_1,l_3_1) = r_2_3 ).
+
+% formerly tables_0357
+fof(ratio_l4_l6,axiom, ratio(l_4_1,l_6_1) = r_2_3 ).
+
+% formerly tables_0362
+fof(ratio_l6_l6,axiom, ratio(l_6_1,l_6_1) = r_1_1 ).
+
+% formerly tables_0365
+fof(ratio_l8_l4,axiom, ratio(l_8_1,l_4_1) = r_2_1 ).
+
+% formerly tables_0369
+fof(ratio_l12_l16,axiom, ratio(l_12_1,l_16_1) = r_3_4 ).
+
+% formerly tables_0418
+fof(r1_2_times_r1_2,axiom, times(r_1_2,r_1_2) = r_1_4 ).
+
+% formerly tables_0354
+fof(ratio_l4_l2,axiom, ratio(l_4_1,l_2_1) = r_2_1 ).
+
+% formerly tables_0375
+fof(r1_4_times_r2_1,axiom, times(r_1_4,r_2_1) = r_1_2 ).
+
+% formerly nonzero_l_3_1
+fof(nz_l3,axiom, nonzero(l_3_1) ).
+
+% formerly nonzero_l_4_1
+fof(nz_l4,axiom, nonzero(l_4_1) ).
+
+% formerly nonzero_l_6_1
+fof(nz_l6,axiom, nonzero(l_6_1) ).
+
+% formerly nonzero_l_12_1
+fof(nz_l12,axiom, nonzero(l_12_1) ).
+
+% formerly ratio_self_lc14
+fof(ratio_l16_l16_one,axiom, ratio(l_16_1,l_16_1) = one ).
+
+% formerly tables_0428
+fof(r1_2_times_r2_1,axiom, times(r_1_2,r_2_1) = r_1_1 ).
+
+% formerly rules_constants_9
+fof(recip_r2_1,axiom,
+    reciprocal(r_2_1) = r_1_2 ).
+
+% formerly rules_constants_11
+fof(one_r1_1,axiom,
+    one = r_1_1 ).
+
+fof(times_comm,axiom, ! [X,Y] : times(X,Y) = times(Y,X) ).
+
+fof(ratio_mul_negate,axiom, ! [X,Y,Z] : ( ( nonzero(X) & nonzero(Y) & nonzero(Z) ) => times(negate(ratio(X,Y)),negate(ratio(Y,Z))) = ratio(X,Z) ) ).
+
+% formerly ratio_inv_general
+fof(ratio_inv_gen,axiom,
+    ! [X,Y] : ratio(Y,X) = reciprocal(ratio(X,Y)) ).
+
+% formerly ratio_mul_general
+fof(ratio_mul_gen,axiom,
+    ! [X,Y,Z] : ( nonzero(Y) => times(ratio(X,Y),ratio(Y,Z)) = ratio(X,Z) ) ).
+
+
+%----- Definitions: length (and congruent): introduction (1)
+% formerly cong_length
+% formerly length_intro
+fof(len_intro,axiom,
+    ! [A,B,C,D] : ( congruent(A,B,C,D) => length(A,B) = length(C,D) ) ).
+
+
+%----- Definitions: length (and congruent): elimination (1)
+% formerly length_cong
+% formerly length_elim
+fof(len_elim,axiom,
+    ! [A,B,C,D] : ( length(A,B) = length(C,D) => congruent(A,B,C,D) ) ).
+
+
+%----- Definitions: parallel (and direction): introduction (1)
+% formerly direction_parallel
+% formerly parallel_intro
+fof(para_intro,axiom,
+    ! [A,B,C,D] : ( ( direction(A,B) = direction(C,D) & not_equal(A,B) & not_equal(C,D) ) => parallel(A,B,C,D) ) ).
+
+
+%----- Definitions: parallel (and direction): elimination (1)
+% formerly parallel_direction
+% formerly parallel_elim
+fof(para_elim,axiom,
+    ! [A,B,C,D] : ( parallel(A,B,C,D) => direction(A,B) = direction(C,D) ) ).
+
+
+%----- Definitions: nonzero: introduction (1)
+% formerly nonzero_length
+% formerly nonzero_intro
+fof(nz_intro,axiom,
+    ! [A,B] : ( not_equal(A,B) => nonzero(length(A,B)) ) ).
+
+
+%----- Definitions: nonzero: elimination (1)
+% formerly nonzero_length_not_equal
+% formerly nonzero_elim
+fof(nz_elim,axiom,
+    ! [A,B] : ( nonzero(length(A,B)) => not_equal(A,B) ) ).
+
+
+%----- Definitions: midpoint: introduction (1)
+% formerly r54_definition_of_midpoint
+% formerly midpoint_intro
+fof(mid_intro,axiom,
+    ! [M,A,B] :
+      ( ( length(M,A) = length(M,B)
+        & (collinear(B,M,A))
+        & (not_equal(A,B))
+        & (not_equal(A,M))
+        & (not_equal(B,M)) )
+     => ( midpoint(M,A,B) ) ) ).
+
+
+%----- Definitions: midpoint: elimination (1)
+% formerly r55_midpoint_cong_properties
+% formerly midpoint_elim_1
+fof(mid_elim_1,axiom,
+    ! [M,A,B] :
+      ( ( midpoint(M,A,B)
+        & (not_equal(A,B)) )
+     => ( length(M,A) = length(M,B) ) ) ).
+
+
+%----- Definitions: circumcenter: elimination (2)
+% formerly r72_disassembling_a_circle_1
+% formerly circumcenter_elim_1
+fof(circ_elim_1,axiom,
+    ! [O,A,B,C] :
+      ( ( (circumcenter(O,A,B,C))
+        & not_collinear(A,B,C)
+        & (not_equal(A,O))
+        & (not_equal(B,O))
+        & (not_equal(C,O)) )
+     => length(O,A) = length(O,B) ) ).
+
+% formerly r72_disassembling_a_circle_2
+% formerly circumcenter_elim_2
+fof(circ_elim_2,axiom,
+    ! [O,A,B,C] :
+      ( ( (circumcenter(O,A,B,C))
+        & not_collinear(A,B,C)
+        & (not_equal(A,O))
+        & (not_equal(B,O))
+        & (not_equal(C,O)) )
+     => length(O,B) = length(O,C) ) ).
+
+
+%----- Definitions: similarTriangles: introduction (1)
+% formerly sss_similar
+% formerly similar_triangles_intro
+fof(sim_intro,axiom,
+    ! [B,A,C,Q,P,R] :
+      ( ( ratio(length(B,A),length(B,C)) = ratio(length(Q,P),length(Q,R))
+        & ratio(length(C,A),length(C,B)) = ratio(length(R,P),length(R,Q))
+        & not_collinear(A,B,C)
+        & not_equal(P,Q) & not_equal(P,R) & not_equal(Q,R) )
+     => similarTriangles(A,B,C,P,Q,R) ) ).
+
+
+%----- Definitions: similarTriangles: elimination (2)
+% similarTriangles: the three side ratios equal (either orientation); sss_similar (from the core) is its introduction
+% formerly similar_ratio_b
+% formerly similar_triangles_elim_1
+fof(sim_elim_1,axiom,
+    ! [A,B,C,P,Q,R] : ( similarTriangles(A,B,C,P,Q,R) => ratio(length(B,A),length(B,C)) = ratio(length(Q,P),length(Q,R)) ) ).
+
+% formerly similar_ratio_c
+% formerly similar_triangles_elim_2
+fof(sim_elim_2,axiom,
+    ! [A,B,C,P,Q,R] : ( similarTriangles(A,B,C,P,Q,R) => ratio(length(C,A),length(C,B)) = ratio(length(R,P),length(R,Q)) ) ).
+
+
+%----- Definitions: harmonic: introduction (2)
+% formerly harmonic_intro (in ADGlib.ax, earlier in ADGlib_area_method.ax)
+% formerly harmonic_intro_1
+fof(harm_intro_1,axiom,
+    ! [A,B,C,D] : ( ( between(A,C,B) & collinear(A,B,D) & not_equal(C,D) & not_equal(D,B)
+                      & ratio(length(A,C),length(C,B)) = ratio(length(A,D),length(D,B)) )
+                    => harmonic(A,B,C,D) ) ).
+
+% formerly harm_intro_2
+% formerly harmonic_intro_2
+fof(harm_intro_2,axiom,
+    ! [A,B,C,D] : ( ( between(A,D,B) & collinear(A,B,C) & not_equal(C,D) & not_equal(C,B)
+                      & ratio(length(A,C),length(C,B)) = ratio(length(A,D),length(D,B)) )
+                    => harmonic(A,B,C,D) ) ).
+
+
+%----- Definitions: harmonic: elimination (3)
+% formerly harmonic_ratio
+% formerly harmonic_elim_1
+fof(harm_elim_1,axiom,
+    ! [A,B,C,D] : ( harmonic(A,B,C,D) => ratio(length(A,C),length(C,B)) = ratio(length(A,D),length(D,B)) ) ).
+
+% formerly harmonic_collinear_1
+% formerly harmonic_elim_2
+fof(harm_elim_2,axiom,
+    ! [A,B,C,D] : ( harmonic(A,B,C,D) => collinear(A,B,C) ) ).
+
+% formerly harmonic_collinear_2
+% formerly harmonic_elim_3
+fof(harm_elim_3,axiom,
+    ! [A,B,C,D] : ( harmonic(A,B,C,D) => collinear(A,B,D) ) ).
+
+
+% From the end of ADGlib_definitions.ax:
+% Commented out (2026-12-09): the definitions of the primitives congruent_directed_angles and same_ratio by
+% their abstractions fullAngle and ratio. The two symbols occur in no other axiom and in no conjecture, so
+% no proof needs these four halves; included, they double GeoClProver's proving time on the Theorems
+% (4475 s against 1687 s, nothing else lost or gained; work/defcost_1209).
+% formerly full_angle_congruent_directed_angles
+% fof(congruent_directed_angles_intro,axiom,
+%     ! [A,B,C,D,E,F,G,H] : ( ( fullAngle(A,B,C,D) = fullAngle(E,F,G,H) & not_equal(A,B) & not_equal(C,D) & not_equal(E,F) & not_equal(G,H) )
+%                             => congruent_directed_angles(A,B,C,D,E,F,G,H) ) ).
+% formerly congruent_directed_angles_full_angle
+% fof(congruent_directed_angles_elim,axiom,
+%     ! [A,B,C,D,E,F,G,H] : ( ( congruent_directed_angles(A,B,C,D,E,F,G,H) & not_equal(A,B) & not_equal(C,D) & not_equal(E,F) & not_equal(G,H) )
+%                             => fullAngle(A,B,C,D) = fullAngle(E,F,G,H) ) ).
+% formerly ratio_same_ratio
+% fof(same_ratio_intro,axiom,
+%     ! [A,B,C,D,E,F,G,H] : ( ( ratio(length(A,B),length(C,D)) = ratio(length(E,F),length(G,H)) & not_equal(C,D) & not_equal(G,H) )
+%                             => same_ratio(A,B,C,D,E,F,G,H) ) ).
+% formerly same_ratio_ratio
+% fof(same_ratio_elim,axiom,
+%     ! [A,B,C,D,E,F,G,H] : ( ( same_ratio(A,B,C,D,E,F,G,H) & not_equal(C,D) & not_equal(G,H) )
+%                             => ratio(length(A,B),length(C,D)) = ratio(length(E,F),length(G,H)) ) ).

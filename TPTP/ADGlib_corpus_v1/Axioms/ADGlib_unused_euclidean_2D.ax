@@ -1,0 +1,1179 @@
+%------------------------------------------------------------------------------
+% File     : ADGlib_unused_euclidean_2D.ax (2026-12-17)
+% Content  : 176 axioms, not included by any conjecture, except that 9 conjectures of Unknown include
+%            by name d10_plus_d10, d10_plus_d20, d10_plus_d120, d15_plus_d15, d15_plus_d30, inv_d45 (2026-12-21),
+%            valid in Euclidean plane geometry only.
+%            Split on 2026-12-17 from ADGlib_unused.ax by tools/split_adglib_by_geometry.py.
+%            An axiom is neutral if it holds in the hyperbolic plane and uses only points and their
+%            predicates; it holds in any dimension if it holds in Euclidean 3-space and uses no planar
+%            notion (orientation, directed angles, signed areas, directly/oppositely similar or congruent
+%            triangles). The axioms on numbers (length, ratio, times, signed ratio, signed area, numeric
+%            constants) are Euclidean, since the arithmetization needs the parallel postulate; so are
+%            directions, directed angles, angle constants and vectors. The category and the evidence
+%            (model checking in the Euclidean plane, Euclidean 3-space and the hyperbolic plane) of every
+%            axiom are in axiom_categories.tsv.
+%------------------------------------------------------------------------------
+
+%----- Congruent and similar triangles (25)
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.130 s
+% from: added
+% formerly congruent_triangles_aas_ab_dir
+fof(cgt_of_aas_ab_dir,axiom,
+    ![A,B,C,P,Q,R]: ((fullAngleLines(direction(B,A),direction(B,C)) = fullAngleLines(direction(Q,P),direction(Q,R)) & fullAngleLines(direction(C,A),direction(C,B)) = fullAngleLines(direction(R,P),direction(R,Q)) & congruent(A,B,P,Q) & not_collinear(A,B,C) & not_equal(P,Q) & not_equal(P,R) & not_equal(Q,R)) => congruentTriangles(A,B,C,P,Q,R)) ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.478 s
+% formerly congruent_triangles_aas_ab_rev
+fof(cgt_of_aas_ab_rev,axiom,
+    ![A,B,C,P,Q,R]: ((fullAngleLines(direction(B,A),direction(B,C)) = fullAngleLines(direction(Q,R),direction(Q,P)) & fullAngleLines(direction(C,A),direction(C,B)) = fullAngleLines(direction(R,Q),direction(R,P)) & congruent(A,B,P,Q) & not_collinear(A,B,C) & not_equal(P,Q) & not_equal(P,R) & not_equal(Q,R)) => congruentTriangles(A,B,C,P,Q,R)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.132 s
+% from: added
+% formerly congruent_triangles_aas_ac_dir
+fof(cgt_of_aas_ac_dir,axiom,
+    ![A,B,C,P,Q,R]: ((fullAngleLines(direction(B,A),direction(B,C)) = fullAngleLines(direction(Q,P),direction(Q,R)) & fullAngleLines(direction(C,A),direction(C,B)) = fullAngleLines(direction(R,P),direction(R,Q)) & congruent(A,C,P,R) & not_collinear(A,B,C) & not_equal(P,Q) & not_equal(P,R) & not_equal(Q,R)) => congruentTriangles(A,B,C,P,Q,R)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.083 s
+% from: added
+% formerly congruent_triangles_aas_ac_rev
+fof(cgt_of_aas_ac_rev,axiom,
+    ![A,B,C,P,Q,R]: ((fullAngleLines(direction(B,A),direction(B,C)) = fullAngleLines(direction(Q,R),direction(Q,P)) & fullAngleLines(direction(C,A),direction(C,B)) = fullAngleLines(direction(R,Q),direction(R,P)) & congruent(A,C,P,R) & not_collinear(A,B,C) & not_equal(P,Q) & not_equal(P,R) & not_equal(Q,R)) => congruentTriangles(A,B,C,P,Q,R)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.131 s
+% from: added
+% formerly congruent_triangles_asa_dir
+fof(cgt_of_asa_dir,axiom,
+    ![A,B,C,P,Q,R]: ((fullAngleLines(direction(B,A),direction(B,C)) = fullAngleLines(direction(Q,P),direction(Q,R)) & fullAngleLines(direction(C,A),direction(C,B)) = fullAngleLines(direction(R,P),direction(R,Q)) & congruent(B,C,Q,R) & not_collinear(A,B,C) & not_equal(P,Q) & not_equal(P,R) & not_equal(Q,R)) => congruentTriangles(A,B,C,P,Q,R)) ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.475 s
+% formerly congruent_triangles_asa_rev
+fof(cgt_of_asa_rev,axiom,
+    ![A,B,C,P,Q,R]: ((fullAngleLines(direction(B,A),direction(B,C)) = fullAngleLines(direction(Q,R),direction(Q,P)) & fullAngleLines(direction(C,A),direction(C,B)) = fullAngleLines(direction(R,Q),direction(R,P)) & congruent(B,C,Q,R) & not_collinear(A,B,C) & not_equal(P,Q) & not_equal(P,R) & not_equal(Q,R)) => congruentTriangles(A,B,C,P,Q,R)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.118 s
+% from: added
+% formerly congruent_triangles_sas_dir
+fof(cgt_of_sas_dir,axiom,
+    ![X,Y,Z,U,V,W]: ((congruent(X,Y,U,V) & congruent(Y,Z,V,W) & fullAngleLines(direction(Y,X),direction(Y,Z)) = fullAngleLines(direction(V,U),direction(V,W)) & sameOrientation(X,Y,Z,U,V,W) & not_equal(X,Y) & not_equal(Y,Z) & not_equal(X,Z) & not_equal(U,V) & not_equal(V,W) & not_equal(U,W)) => congruentTriangles(X,Y,Z,U,V,W)) ).
+
+% formerly ADGlib_provable.ax (moved 2026-12-09): used by proofs; GeoClProver proves it from ADGlib.ax and ADGlib_definitions.ax
+% proved in 0.488 s
+% formerly congruent_triangles_sas_rev
+fof(cgt_of_sas_rev,axiom,
+    ![X,Y,Z,U,V,W]: ((congruent(X,Y,U,V) & congruent(Y,Z,V,W) & fullAngleLines(direction(Y,X),direction(Y,Z)) = fullAngleLines(direction(V,W),direction(V,U)) & sameOrientation(X,Y,Z,U,W,V) & not_equal(X,Y) & not_equal(Y,Z) & not_equal(X,Z) & not_equal(U,V) & not_equal(V,W) & not_equal(U,W)) => congruentTriangles(X,Y,Z,U,V,W)) ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.245 s
+% formerly r07_thales_theorem_1_1
+fof(thales_1_1,axiom,
+    ! [A,B,C,D,O] :
+      ( ( direction(A,B) = direction(C,D)
+        & (collinear(C,O,A))
+        & (collinear(D,O,B))
+        & not_collinear(O,A,B)
+        & (not_equal(A,C))
+        & (not_equal(B,D))
+        & (not_equal(C,D))
+        & (not_equal(C,O))
+        & (not_equal(D,O)) )
+     => similarTrianglesDirectly(O,A,B,O,C,D) ) ).
+
+% formerly ADGlib_provable.ax (moved 2026-12-09): used by proofs; GeoClProver proves it from ADGlib.ax and ADGlib_definitions.ax
+% proved in 0.435 s
+% formerly r36_asa_congruence_of_triangles_direct
+fof(cgd_of_asa,axiom,
+    ! [B,A,C,Q,P,R] :
+      ( ( fullAngleLines(direction(B,A),direction(B,C)) = fullAngleLines(direction(Q,P),direction(Q,R))
+        & fullAngleLines(direction(C,A),direction(C,B)) = fullAngleLines(direction(R,P),direction(R,Q))
+        & length(A,B) = length(P,Q)
+        & sameOrientation(A,B,C,P,Q,R)
+        & not_equal(A,B) & not_equal(A,C) & not_equal(B,C)
+        & not_equal(P,Q) & not_equal(P,R) & not_equal(Q,R) )
+     => ( congruentTrianglesDirectly(A,B,C,P,Q,R) ) ) ).
+
+% formerly ADGlib_provable.ax (moved 2026-12-09): used by proofs; GeoClProver proves it from ADGlib.ax and ADGlib_definitions.ax
+% proved in 0.325 s
+% formerly r52_similar_triangles_direct_properties_1
+fof(simd_prop_1,axiom,
+    ! [A,B,C,P,Q,R] :
+      ( ( similarTrianglesDirectly(A,B,C,P,Q,R)
+        & not_equal(A,B) & not_equal(A,C) & not_equal(B,C)
+        & not_equal(P,Q) & not_equal(P,R) & not_equal(Q,R) )
+     => fullAngleLines(direction(B,A),direction(B,C)) = fullAngleLines(direction(Q,P),direction(Q,R)) ) ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.129 s
+% formerly r52_similar_triangles_direct_properties_3
+fof(simd_prop_3,axiom,
+    ! [A,B,C,P,Q,R] :
+      ( ( similarTrianglesDirectly(A,B,C,P,Q,R)
+        & not_equal(A,B) & not_equal(A,C) & not_equal(B,C)
+        & not_equal(P,Q) & not_equal(P,R) & not_equal(Q,R) )
+     => fullAngleLines(direction(A,C),direction(B,C)) = fullAngleLines(direction(P,R),direction(Q,R)) ) ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.177 s
+% formerly r52_similar_triangles_direct_properties_5
+fof(simd_prop_5,axiom,
+    ! [A,B,C,P,Q,R] :
+      ( ( similarTrianglesDirectly(A,B,C,P,Q,R)
+        & not_equal(A,B) & not_equal(A,C) & not_equal(B,C)
+        & not_equal(P,Q) & not_equal(P,R) & not_equal(Q,R) )
+     => ratio(length(B,C),length(A,C)) = ratio(length(Q,R),length(P,R)) ) ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.187 s
+% formerly r53_similar_triangles_reverse_properties_3
+fof(simr_prop_3,axiom,
+    ! [A,B,C,P,Q,R] :
+      ( ( similarTrianglesOppositely(A,B,C,P,Q,R)
+        & not_equal(A,B) & not_equal(A,C) & not_equal(B,C)
+        & not_equal(P,Q) & not_equal(P,R) & not_equal(Q,R) )
+     => fullAngleLines(direction(A,C),direction(B,C)) = fullAngleLines(direction(Q,R),direction(P,R)) ) ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.178 s
+% formerly r53_similar_triangles_reverse_properties_5
+fof(simr_prop_5,axiom,
+    ! [A,B,C,P,Q,R] :
+      ( ( similarTrianglesOppositely(A,B,C,P,Q,R)
+        & not_equal(A,B) & not_equal(A,C) & not_equal(B,C)
+        & not_equal(P,Q) & not_equal(P,R) & not_equal(Q,R) )
+     => ratio(length(B,C),length(A,C)) = ratio(length(Q,R),length(P,R)) ) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.079 s
+% r60: SSS Similarity of triangles (Direct)
+% Newclid: eqratio B A B C Q P Q R, eqratio C A C B R P R Q, ncoll A B C, sameclock A B C P Q R, diff A B C, diff P Q R => simtri A B C P Q R
+% Relaxed: eqratio B A B C Q P Q R, eqratio C A C B R P R Q, sameclock A B C P Q R, diff A B C, diff P Q R => simtri A B C P Q R
+% (side conditions relaxed, ncoll dropped)
+% from: Newclid default rule
+%%% replaced by sim_intro + simd_intro / simr_intro (2026-11-19):
+% formerly r60_sss_similarity_of_triangles_direct
+fof(simd_of_sss,axiom,
+    ! [B,A,C,Q,P,R] :
+      ( ( ratio(length(B,A),length(B,C)) = ratio(length(Q,P),length(Q,R))
+        & ratio(length(C,A),length(C,B)) = ratio(length(R,P),length(R,Q))
+        & sameOrientation(A,B,C,P,Q,R)
+        & not_equal(A,B) & not_equal(A,C) & not_equal(B,C)
+        & not_equal(P,Q) & not_equal(P,R) & not_equal(Q,R) )
+     => ( similarTrianglesDirectly(A,B,C,P,Q,R) ) ) ).
+
+% unused, from the former unused_ADGlib.ax
+% r61: SSS Similarity of triangles (Reverse)
+% Newclid: eqratio B A B C Q P Q R, eqratio C A C B R P R Q, ncoll A B C, sameclock A B C P R Q, diff A B C, diff P Q R => simtrir A B C P Q R
+% Relaxed: eqratio B A B C Q P Q R, eqratio C A C B R P R Q, sameclock A B C P R Q, diff A B C, diff P Q R => simtrir A B C P Q R
+% (side conditions relaxed, ncoll dropped)
+% from: Newclid default rule
+%%% replaced by sim_intro + simd_intro / simr_intro (2026-11-19):
+% formerly r61_sss_similarity_of_triangles_reverse
+fof(simr_of_sss,axiom,
+    ! [B,A,C,Q,P,R] :
+      ( ( ratio(length(B,A),length(B,C)) = ratio(length(Q,P),length(Q,R))
+        & ratio(length(C,A),length(C,B)) = ratio(length(R,P),length(R,Q))
+        & sameOrientation(A,B,C,P,R,Q)
+        & not_equal(A,B) & not_equal(A,C) & not_equal(B,C)
+        & not_equal(P,Q) & not_equal(P,R) & not_equal(Q,R) )
+     => ( similarTrianglesOppositely(A,B,C,P,Q,R) ) ) ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.357 s
+% formerly r66_sas_congruence_of_triangles_direct
+fof(cgd_of_sas,axiom,
+    ! [A,B,P,Q,C,R] :
+      ( ( length(A,B) = length(P,Q)
+        & length(B,C) = length(Q,R)
+        & fullAngleLines(direction(B,A),direction(B,C)) = fullAngleLines(direction(Q,P),direction(Q,R))
+        & sameOrientation(A,B,C,P,Q,R)
+        & not_equal(A,B) & not_equal(A,C) & not_equal(B,C)
+        & not_equal(P,Q) & not_equal(P,R) & not_equal(Q,R) )
+     => ( congruentTrianglesDirectly(A,B,C,P,Q,R) ) ) ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.065 s
+% formerly r67_sas_congruence_of_triangles_reverse
+fof(cgr_of_sas,axiom,
+    ! [A,B,P,Q,C,R] :
+      ( ( length(A,B) = length(P,Q)
+        & length(B,C) = length(Q,R)
+        & fullAngleLines(direction(B,A),direction(B,C)) = fullAngleLines(direction(Q,R),direction(Q,P))
+        & sameOrientation(A,B,C,P,R,Q)
+        & not_equal(A,B) & not_equal(A,C) & not_equal(B,C)
+        & not_equal(P,Q) & not_equal(P,R) & not_equal(Q,R) )
+     => ( congruentTrianglesOppositely(A,B,C,P,Q,R) ) ) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.079 s
+% r68: Similarity without scaling (Direct)
+% Newclid: eqratio B A B C Q P Q R, eqratio C A C B R P R Q, ncoll A B C, congruent A B P Q, sameclock A B C P Q R, diff A B C, diff P Q R => contri A B C P Q R
+% Relaxed: eqratio B A B C Q P Q R, eqratio C A C B R P R Q, congruent A B P Q, sameclock A B C P Q R, diff A B C, diff P Q R => contri A B C P Q R
+% (side conditions relaxed, ncoll dropped)
+% from: Newclid default rule
+% formerly r68_similarity_without_scaling_direct
+fof(cgd_of_ratios_side,axiom,
+    ! [B,A,C,Q,P,R] :
+      ( ( ratio(length(B,A),length(B,C)) = ratio(length(Q,P),length(Q,R))
+        & ratio(length(C,A),length(C,B)) = ratio(length(R,P),length(R,Q))
+        & length(A,B) = length(P,Q)
+        & sameOrientation(A,B,C,P,Q,R)
+        & not_equal(A,B) & not_equal(A,C) & not_equal(B,C)
+        & not_equal(P,Q) & not_equal(P,R) & not_equal(Q,R) )
+     => ( congruentTrianglesDirectly(A,B,C,P,Q,R) ) ) ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.322 s
+% formerly r68_yuclid
+fof(cgd_of_simd_side,axiom,
+    ! [A,B,C,P,Q,R] :
+      ( ( similarTrianglesDirectly(A,B,C,P,Q,R)
+        & length(A,B) = length(P,Q)
+        & (not_equal(A,B))
+        & (not_equal(A,C))
+        & (not_equal(B,C))
+        & (not_equal(P,Q))
+        & (not_equal(P,R))
+        & (not_equal(Q,R)) )
+     => ( congruentTrianglesDirectly(A,B,C,P,Q,R) ) ) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.248 s
+% r69: Similarity without scaling (Reverse)
+% Newclid: eqratio B A B C Q P Q R, eqratio C A C B R P R Q, ncoll A B C, congruent A B P Q, sameclock A B C P R Q, diff A B C, diff P Q R => contrir A B C P Q R
+% Relaxed: eqratio B A B C Q P Q R, eqratio C A C B R P R Q, congruent A B P Q, sameclock A B C P R Q, diff A B C, diff P Q R => contrir A B C P Q R
+% (side conditions relaxed, ncoll dropped)
+% from: Newclid default rule
+%%% unused in any proof of Theorems (2026-11-19):
+% formerly r69_similarity_without_scaling_reverse
+fof(cgr_of_ratios_side,axiom,
+    ! [B,A,C,Q,P,R] :
+      ( ( ratio(length(B,A),length(B,C)) = ratio(length(Q,P),length(Q,R))
+        & ratio(length(C,A),length(C,B)) = ratio(length(R,P),length(R,Q))
+        & length(A,B) = length(P,Q)
+        & sameOrientation(A,B,C,P,R,Q)
+        & not_equal(A,B) & not_equal(A,C) & not_equal(B,C)
+        & not_equal(P,Q) & not_equal(P,R) & not_equal(Q,R) )
+     => ( congruentTrianglesOppositely(A,B,C,P,Q,R) ) ) ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.248 s
+% formerly r69_yuclid
+fof(cgr_of_simr_side,axiom,
+    ! [A,B,C,P,Q,R] :
+      ( ( similarTrianglesOppositely(A,B,C,P,Q,R)
+        & length(A,B) = length(P,Q)
+        & (not_equal(A,B))
+        & (not_equal(A,C))
+        & (not_equal(B,C))
+        & (not_equal(P,Q))
+        & (not_equal(P,R))
+        & (not_equal(Q,R)) )
+     => ( congruentTrianglesOppositely(A,B,C,P,Q,R) ) ) ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.055 s
+% formerly r77_congruent_triangles_direct_properties_2
+fof(cgd_prop_2,axiom,
+    ! [A,B,C,P,Q,R] :
+      ( ( congruentTrianglesDirectly(A,B,C,P,Q,R)
+        & (not_equal(A,B))
+        & (not_equal(A,C))
+        & (not_equal(B,C))
+        & (not_equal(P,Q))
+        & (not_equal(P,R))
+        & (not_equal(Q,R)) )
+     => length(A,B) = length(P,Q) ) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.116 s
+% from: Newclid default rule
+% formerly r78_congruent_triangles_reverse_properties_2
+fof(cgr_prop_2,axiom,
+    ! [A,B,C,P,Q,R] :
+      ( ( congruentTrianglesOppositely(A,B,C,P,Q,R)
+        & (not_equal(A,B))
+        & (not_equal(A,C))
+        & (not_equal(B,C))
+        & (not_equal(P,Q))
+        & (not_equal(P,R))
+        & (not_equal(Q,R)) )
+     => length(A,B) = length(P,Q) ) ).
+
+
+%----- Non-degeneracy (3)
+% unused, from the former unused_ADGlib.ax
+% IMO 2002 P2 setting: BC a diameter (centre O), A on the circle, EF the chord on the perpendicular bisector of
+% AO, D the midpoint of the arc AB not containing C.  If C != E and C != F (i.e. angle AOC != 60 degrees), the
+% chord AD is not parallel to BC.  (Fixed 2026-12-02: the earlier general version, for any triangle ABC, is
+% false when angle C = 2 angle B.)
+% formerly imo_arc_midpoint_not_parallel
+fof(npara_of_arc_midpoint,axiom,
+    ! [O,A,B,C,D,E,F] :
+      ( ( midpoint(O,B,C) & congruent(O,A,O,B) & not_equal(A,B) & not_equal(A,C)
+        & congruent(O,E,O,B) & congruent(E,A,E,O) & congruent(O,F,O,B) & congruent(F,A,F,O) & not_equal(E,F)
+        & not_equal(C,E) & not_equal(C,F)
+        & congruent(O,D,O,B) & congruent(D,A,D,B) & sameOrientation(A,B,D,B,A,C) )
+     => not_parallel(A,D,B,C) ) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.207 s
+% used by: 2004 P1
+% formerly imo_equal_angle_not_collinear
+fof(ncoll_of_eqangle_3,axiom,
+    ! [M,A,N,D] :
+      ( ( fullAngle(M,A,M,N) = fullAngle(D,A,D,N) & not_collinear(D,A,N) & not_equal(M,A) & not_equal(M,N) )
+     => not_collinear(A,M,N) ) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.036 s
+% from: Newclid built-in
+fof(ncoll_of_eqangle_2,axiom,
+    ! [P,A,B,Q] :
+      ( ( fullAngleLines(direction(P,A),direction(P,B)) = fullAngleLines(direction(Q,A),direction(Q,B))
+        & not_collinear4(P,Q,A,B)
+        & not_equal(A,B) & not_equal(A,P) & not_equal(B,P) & not_equal(A,Q) & not_equal(B,Q) )
+     => not_collinear(A,B,Q) ) ).
+
+
+%----- Angles (36)
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.080 s
+% formerly full_angle_lines_rot_v0_p90
+fof(ang_rot_90,axiom,
+    ! [X1,X2] : plus(fullAngleLines(direction(X1,X2),direction(X1,X2)),deg_90) = deg_90 ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.500 s
+% formerly full_angle_lines_swap_means
+fof(ang_swap_means,axiom,
+    ! [X1,X2,Y1,Y2,Z1,Z2,W1,W2] : ( fullAngleLines(direction(X1,X2),direction(Y1,Y2)) = fullAngleLines(direction(Z1,Z2),direction(W1,W2)) => fullAngleLines(direction(X1,X2),direction(Z1,Z2)) = fullAngleLines(direction(Y1,Y2),direction(W1,W2)) ) ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.543 s
+% formerly full_angle_lines_swap_means_v2_p90
+fof(ang_swap_means_90_2,axiom,
+    ! [X1,X2,Y1,Y2,Z1,Z2,W1,W2] : ( fullAngleLines(direction(X1,X2),direction(Y1,Y2)) = plus(fullAngleLines(direction(Z1,Z2),direction(W1,W2)),deg_90) => plus(fullAngleLines(direction(X1,X2),direction(Z1,Z2)),deg_90) = fullAngleLines(direction(Y1,Y2),direction(W1,W2)) ) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.064 s
+% formerly full_angle_lines_swap_means_v3_p90
+fof(ang_swap_means_90_3,axiom,
+    ! [X1,X2,Y1,Y2,Z1,Z2,W1,W2] : ( fullAngleLines(direction(X1,X2),direction(Y1,Y2)) = fullAngleLines(direction(Z1,Z2),direction(W1,W2)) => plus(fullAngleLines(direction(X1,X2),direction(Z1,Z2)),deg_90) = plus(fullAngleLines(direction(Y1,Y2),direction(W1,W2)),deg_90) ) ).
+
+% formerly ADGlib_provable.ax (moved 2026-12-09): used by proofs; GeoClProver proves it from ADGlib.ax and ADGlib_definitions.ax
+% proved in 0.910 s
+% formerly full_angle_lines_swap_means_v4_p90
+fof(ang_swap_means_90_4,axiom,
+    ! [X1,X2,Y1,Y2,Z1,Z2,W1,W2] : ( plus(fullAngleLines(direction(X1,X2),direction(Y1,Y2)),deg_90) = fullAngleLines(direction(Z1,Z2),direction(W1,W2)) => fullAngleLines(direction(X1,X2),direction(Z1,Z2)) = plus(fullAngleLines(direction(Y1,Y2),direction(W1,W2)),deg_90) ) ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 29.998 s
+% formerly full_angle_lines_swap_means_v5_p90
+fof(ang_swap_means_90_5,axiom,
+    ! [X1,X2,Y1,Y2,Z1,Z2,W1,W2] : ( plus(fullAngleLines(direction(X1,X2),direction(Y1,Y2)),deg_90) = plus(fullAngleLines(direction(Z1,Z2),direction(W1,W2)),deg_90) => fullAngleLines(direction(X1,X2),direction(Z1,Z2)) = fullAngleLines(direction(Y1,Y2),direction(W1,W2)) ) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.065 s
+% formerly full_angle_lines_swap_means_v6_p90
+fof(ang_swap_means_90_6,axiom,
+    ! [X1,X2,Y1,Y2,Z1,Z2,W1,W2] : ( plus(fullAngleLines(direction(X1,X2),direction(Y1,Y2)),deg_90) = plus(fullAngleLines(direction(Z1,Z2),direction(W1,W2)),deg_90) => plus(fullAngleLines(direction(X1,X2),direction(Z1,Z2)),deg_90) = plus(fullAngleLines(direction(Y1,Y2),direction(W1,W2)),deg_90) ) ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.549 s
+% formerly full_angle_lines_swap_means_v7_p90
+fof(ang_swap_means_90_7,axiom,
+    ! [X1,X2,Y1,Y2,Z1,Z2,W1,W2] : ( plus(fullAngleLines(direction(X1,X2),direction(Y1,Y2)),deg_90) = fullAngleLines(direction(Z1,Z2),direction(W1,W2)) => plus(fullAngleLines(direction(X1,X2),direction(Z1,Z2)),deg_90) = fullAngleLines(direction(Y1,Y2),direction(W1,W2)) ) ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.058 s
+% formerly full_angle_lines_zero
+fof(ang_zero,axiom,
+    ! [X1,X2,Y1,Y2] : ( fullAngleLines(direction(X1,X2),direction(Y1,Y2)) = deg_0 => direction(X1,X2) = direction(Y1,Y2) ) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.076 s
+% formerly full_angle_lines_zero_v1_p90
+fof(ang_zero_90,axiom,
+    ! [X1,X2,Y1,Y2] : ( plus(fullAngleLines(direction(X1,X2),direction(Y1,Y2)),deg_90) = deg_0 => fullAngleLines(direction(X1,X2),direction(Y1,Y2)) = deg_90 ) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.138 s
+% Equal chords AE = AF of a circle (centre O): from any other point C of the circle they are seen under equal
+% angles, so CA bisects the angle ECF.
+% formerly imo_equal_chords_bisector
+fof(bisector_of_chords,axiom,
+    ! [O,A,E,F,C] :
+      ( ( congruent(O,E,O,A) & congruent(O,F,O,A) & congruent(O,C,O,A) & congruent(A,E,A,F)
+        & not_equal(C,E) & not_equal(C,F) & not_equal(C,A) & not_equal(E,F) )
+     => fullAngle(C,E,C,A) = fullAngle(C,A,C,F) ) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.295 s
+% Converse of the incentre-excentre lemma: A is the midpoint of an arc EF (AE = AF) of a circle through C, and J
+% lies on the line CA with AJ = AE; then EJ bisects the angle CEF (J is the incentre or the excentre of CEF).
+% formerly imo_incenter_excenter_converse
+fof(bisector_incenter_conv,axiom,
+    ! [O,A,E,F,C,J] :
+      ( ( congruent(O,E,O,A) & congruent(O,F,O,A) & congruent(O,C,O,A) & congruent(A,E,A,F) & collinear(J,C,A) & congruent(A,J,A,E)
+        & not_equal(C,E) & not_equal(C,F) & not_equal(C,A) & not_equal(E,F) & not_equal(J,E) )
+     => fullAngle(E,C,E,J) = fullAngle(E,J,E,F) ) ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.256 s
+% formerly imo_isosceles_bisector_perp
+fof(perp_of_iso_bisector,axiom,
+    ! [O,M,N,R] :
+      ( ( congruent(O,M,O,N) & fullAngle(O,M,O,R) = fullAngle(O,R,O,N) & sameOrientation(O,M,R,O,R,N) & not_equal(M,N) )
+     => perpendicular(O,R,M,N) ) ).
+
+% unused, from the former unused_ADGlib.ax
+% from: Newclid built-in
+%%% unused in any proof of Theorems (2026-11-19):
+% formerly neg_neg
+fof(inv_inv,axiom,
+    ! [Z] : inverse(inverse(Z)) = Z ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.061 s
+% formerly perp_sym_angle
+fof(ang_90_perm,axiom,
+    ! [A,B,C,D] : ( fullAngleLines(direction(A,B),direction(C,D)) = deg_90 => fullAngleLines(direction(C,D),direction(A,B)) = deg_90 ) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.064 s
+% formerly plus_90_move
+fof(ang_plus90_move,axiom,
+    ! [A,B,C,D,E,G,H,K] : ( plus(fullAngleLines(direction(A,B),direction(C,D)),deg_90) = fullAngleLines(direction(E,G),direction(H,K)) => fullAngleLines(direction(A,B),direction(C,D)) = plus(fullAngleLines(direction(E,G),direction(H,K)),deg_90) ) ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.112 s
+% formerly plus_90_twice
+fof(ang_plus90_twice,axiom,
+    ! [A,B,C,D] : plus(plus(fullAngleLines(direction(A,B),direction(C,D)),deg_90),deg_90) = fullAngleLines(direction(A,B),direction(C,D)) ).
+
+% unused, from the former unused_ADGlib.ax
+fof(plus_assoc,axiom, ! [X,Y,Z] : plus(plus(X,Y),Z) = plus(X,plus(Y,Z)) ).
+
+% unused, from the former unused_ADGlib.ax
+% Angles mod 180 and positive ratios form abelian groups (plus, inverse, deg_0; times, reciprocal, one).
+% The lemmas use only the chained forms ang_add and ratio_mul.  With the general laws below,
+% Vampire proved fewer conjectures in our tests, so they are left out.
+fof(plus_comm,axiom, ! [X,Y] : plus(X,Y) = plus(Y,X) ).
+
+% unused, from the former unused_ADGlib.ax
+% formerly plus_neg
+fof(plus_inv,axiom, ! [X] : plus(X,inverse(X)) = deg_0 ).
+
+% unused, from the former unused_ADGlib.ax
+fof(plus_zero,axiom, ! [X] : plus(X,deg_0) = X ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.289 s
+% formerly r02_parallel_from_inclination
+fof(dir_of_eq_angle,axiom,
+    ! [A,B,P,Q,C,D] :
+      ( ( fullAngleLines(direction(A,B),direction(P,Q)) = fullAngleLines(direction(C,D),direction(P,Q))
+        & (not_equal(A,B))
+        & (not_equal(C,D))
+        & (not_equal(P,Q)) )
+     => ( direction(A,B) = direction(C,D) ) ) ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 6.192 s
+% formerly r09x_sum_of_angles_exchanged_v1_p90
+fof(ang_exchange_90_1,axiom,
+    ! [X1,X2,Y1,Y2,Z1,Z2,W1,W2,U1,U2,V1,V2] : ( ( fullAngleLines(direction(X1,X2),direction(Y1,Y2)) = fullAngleLines(direction(Z1,Z2),direction(W1,W2)) & fullAngleLines(direction(Y1,Y2),direction(U1,U2)) = plus(fullAngleLines(direction(V1,V2),direction(Z1,Z2)),deg_90) ) => fullAngleLines(direction(X1,X2),direction(U1,U2)) = plus(fullAngleLines(direction(V1,V2),direction(W1,W2)),deg_90) ) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 3.204 s
+% formerly r09x_sum_of_angles_exchanged_v3_p90
+fof(ang_exchange_90_2,axiom,
+    ! [X1,X2,Y1,Y2,Z1,Z2,W1,W2,U1,U2,V1,V2] : ( ( fullAngleLines(direction(X1,X2),direction(Y1,Y2)) = fullAngleLines(direction(Z1,Z2),direction(W1,W2)) & plus(fullAngleLines(direction(Y1,Y2),direction(U1,U2)),deg_90) = plus(fullAngleLines(direction(V1,V2),direction(Z1,Z2)),deg_90) ) => plus(fullAngleLines(direction(X1,X2),direction(U1,U2)),deg_90) = plus(fullAngleLines(direction(V1,V2),direction(W1,W2)),deg_90) ) ).
+
+% formerly ADGlib_provable.ax (moved 2026-12-09): used by proofs; GeoClProver proves it from ADGlib.ax and ADGlib_definitions.ax
+% proved in 6.803 s
+% formerly r09x_sum_of_angles_exchanged_v4_p90
+fof(ang_exchange_90_3,axiom,
+    ! [X1,X2,Y1,Y2,Z1,Z2,W1,W2,U1,U2,V1,V2] : ( ( fullAngleLines(direction(X1,X2),direction(Y1,Y2)) = plus(fullAngleLines(direction(Z1,Z2),direction(W1,W2)),deg_90) & fullAngleLines(direction(Y1,Y2),direction(U1,U2)) = fullAngleLines(direction(V1,V2),direction(Z1,Z2)) ) => fullAngleLines(direction(X1,X2),direction(U1,U2)) = plus(fullAngleLines(direction(V1,V2),direction(W1,W2)),deg_90) ) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 6.208 s
+% formerly r09x_sum_of_angles_exchanged_v13_p90
+fof(ang_exchange_90_6,axiom,
+    ! [X1,X2,Y1,Y2,Z1,Z2,W1,W2,U1,U2,V1,V2] : ( ( plus(fullAngleLines(direction(X1,X2),direction(Y1,Y2)),deg_90) = plus(fullAngleLines(direction(Z1,Z2),direction(W1,W2)),deg_90) & plus(fullAngleLines(direction(Y1,Y2),direction(U1,U2)),deg_90) = plus(fullAngleLines(direction(V1,V2),direction(Z1,Z2)),deg_90) ) => fullAngleLines(direction(X1,X2),direction(U1,U2)) = fullAngleLines(direction(V1,V2),direction(W1,W2)) ) ).
+
+% unused, from the former unused_ADGlib.ax
+% r11: Bisector theorem I
+% Newclid: eqratio D B D C A B A C, coll D B C, ncoll A B C => eqangle A B A D A D A C
+% Relaxed: eqratio D B D C A B A C, coll D B C, ncoll A B C, diff A D, diff B D, diff C D => eqangle A B A D A D A C
+% (side conditions relaxed)
+% from: Newclid default rule
+%%% Unused in proved conjectures (2026-11-13)
+% formerly r11_bisector_theorem_1
+fof(bisector_ratio_conv,axiom,
+    ! [D,B,C,A] :
+      ( ( ratio(length(D,B),length(D,C)) = ratio(length(A,B),length(A,C))
+        & (collinear(C,D,B))
+        & not_collinear(A,B,C)
+        & (not_equal(A,D))
+        & (not_equal(B,D))
+        & (not_equal(C,D)) )
+     => ( fullAngleLines(direction(A,B),direction(A,D)) = fullAngleLines(direction(A,D),direction(A,C)) ) ) ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.131 s
+% formerly r14_equal_base_angles_imply_isosceles
+fof(iso_of_base_angles,axiom,
+    ! [A,O,B] :
+      ( ( fullAngleLines(direction(A,O),direction(A,B)) = fullAngleLines(direction(B,A),direction(B,O))
+        & not_collinear(O,A,B) )
+     => ( length(O,A) = length(O,B) ) ) ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.465 s
+% formerly r15_arc_determines_inscribed_angles_tangent
+fof(tangent_angle,axiom,
+    ! [O,A,B,C,X] :
+      ( ( (circumcenter(O,A,B,C))
+        & fullAngleLines(direction(O,A),direction(A,X)) = deg_90
+        & not_collinear(A,B,C)
+        & (not_equal(A,O))
+        & (not_equal(A,X))
+        & (not_equal(B,O))
+        & (not_equal(C,O)) )
+     => ( fullAngleLines(direction(A,X),direction(A,B)) = fullAngleLines(direction(C,A),direction(C,B)) ) ) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.407 s
+% r16: Same arc giving tangent
+% Newclid: circle O A B C, eqangle A X A B C A C B => perp O A A X
+% Relaxed: circle O A B C, eqangle A X A B C A C B, ncoll A B C, diff A O, diff A X, diff B O, diff C O => perp O A A X
+% (side conditions relaxed)
+% from: Newclid redundant rule
+%%% Unused in proved conjectures (2026-11-13)
+% formerly r16_same_arc_giving_tangent
+fof(tangent_of_angle,axiom,
+    ! [O,A,B,C,X] :
+      ( ( (circumcenter(O,A,B,C))
+        & fullAngleLines(direction(A,X),direction(A,B)) = fullAngleLines(direction(C,A),direction(C,B))
+        & not_collinear(A,B,C)
+        & (not_equal(A,O))
+        & (not_equal(A,X))
+        & (not_equal(B,O))
+        & (not_equal(C,O)) )
+     => ( fullAngleLines(direction(O,A),direction(A,X)) = deg_90 ) ) ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.331 s
+% formerly r20_diameter_is_hypotenuse
+fof(diameter_rightAngle,axiom,
+    ! [O,A,B,C] :
+      ( ( (circumcenter(O,A,B,C))
+        & (collinear(C,O,A))
+        & not_collinear(A,B,C)
+        & (not_equal(A,O))
+        & (not_equal(B,O))
+        & (not_equal(C,O)) )
+     => ( fullAngleLines(direction(A,B),direction(B,C)) = deg_90 ) ) ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.238 s
+% formerly r22_bisector_construction
+fof(perp_bisector_congruent,axiom,
+    ! [M,A,B,O] :
+      ( ( midpoint(M,A,B)
+        & fullAngleLines(direction(O,M),direction(A,B)) = deg_90
+        & (not_equal(A,B))
+        & (not_equal(M,O)) )
+     => ( length(O,A) = length(O,B) ) ) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.064 s
+% r30: Right triangles common angle II
+% Newclid: eqangle A B P Q C D U V, perp P Q U V => perp A B C D
+% Relaxed: eqangle A B P Q C D U V, perp P Q U V, diff A B, diff C D, diff P Q, diff U V => perp A B C D
+% (side conditions relaxed)
+% from: Newclid AR rule
+% formerly r30_right_triangles_common_angle_2
+fof(perp_of_common_angle,axiom,
+    ! [A,B,P,Q,C,D,U,V] :
+      ( ( fullAngleLines(direction(A,B),direction(P,Q)) = fullAngleLines(direction(C,D),direction(U,V))
+        & fullAngleLines(direction(P,Q),direction(U,V)) = deg_90
+        & (not_equal(A,B))
+        & (not_equal(C,D))
+        & (not_equal(P,Q))
+        & (not_equal(U,V)) )
+     => ( fullAngleLines(direction(A,B),direction(C,D)) = deg_90 ) ) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.216 s
+% r76: Locate midpoint of hypotenuse
+% Newclid: congruent A M B M, coll B M C, perp A B A C => midp M B C
+% Relaxed: congruent A M B M, coll B M C, perp A B A C, diff A B, diff A C, diff A M, diff B C, diff B M, diff C M => midp M B C
+% (side conditions relaxed)
+% from: Newclid redundant rule
+%%% unused in any proof of Theorems (2026-11-19):
+% formerly r76_center_dia
+fof(mid_of_right_triangle,axiom,
+    ! [A,M,B,C] :
+      ( ( length(A,M) = length(B,M)
+        & (collinear(C,B,M))
+        & fullAngleLines(direction(A,B),direction(A,C)) = deg_90
+        & (not_equal(A,B))
+        & (not_equal(A,C))
+        & (not_equal(A,M))
+        & (not_equal(B,C))
+        & (not_equal(B,M))
+        & (not_equal(C,M)) )
+     => ( midpoint(M,B,C) ) ) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.307 s
+% r88: Characterization of circumcenter II
+% Newclid: circle O A B C => aequation 1/1 A B B C 1/1 C A A O 90o
+% Relaxed: circle O A B C, ncoll A B C, diff A O, diff B O, diff C O => aequation 1/1 A B B C 1/1 C A A O 90o
+% (side conditions relaxed)
+% from: Newclid default rule
+% formerly r88_circumcenter_characterization_ii
+fof(circ_angle_sum,axiom,
+    ! [O,A,B,C] :
+      ( ( (circumcenter(O,A,B,C))
+        & not_collinear(A,B,C)
+        & (not_equal(A,O))
+        & (not_equal(B,O))
+        & (not_equal(C,O)) )
+     => ( plus(fullAngleLines(direction(A,B),direction(B,C)),fullAngleLines(direction(C,A),direction(A,O))) = deg_90 ) ) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.283 s
+% from: Newclid built-in
+% formerly r88_lengths
+fof(circ_angle_sum_len,axiom,
+    ! [O,A,B,C] : ( ( length(O,A) = length(O,B) & length(O,A) = length(O,C)
+        & not_equal(A,B) & not_equal(B,C) & not_equal(A,C) & not_equal(O,A) )
+     => plus(fullAngleLines(direction(A,B),direction(B,C)),fullAngleLines(direction(C,A),direction(A,O))) = deg_90 ) ).
+
+
+%----- Circles (5)
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.321 s
+% Not Newclid rules: exact central-angle theorems, stated without dividing an angle equation.
+% ang_central_double is JGEX full-angle rule 13, fullAngleLines(OA,OB) = 2 fullAngleLines(PA,PB).
+% ang_central_half is JGEX's rule 11 with the direction perpendicular to chord AB in place of line OM,
+% so that no midpoint is needed.  Both checked numerically on 200,000 random circles.
+% from: added
+% formerly central_double
+fof(ang_central_double,axiom,
+    ! [O,A,B,P] : ( ( circumcenter(O,A,B,P) & not_collinear(A,B,P) & not_equal(O,A) & not_equal(O,B) )
+     => fullAngleLines(direction(O,A),direction(O,B))
+        = plus(fullAngleLines(direction(P,A),direction(P,B)),fullAngleLines(direction(P,A),direction(P,B))) ) ).
+
+% formerly ADGlib_provable.ax (moved 2026-12-09): used by proofs; GeoClProver proves it from ADGlib.ax and ADGlib_definitions.ax
+% proved in 0.072 s
+% formerly circumcenter_on
+fof(cyc_of_circ,axiom,
+    ! [O,P,A,B,C] : ( ( circumcenter(O,A,B,C) & length(O,P) = length(O,A) & not_collinear(A,B,C) ) => concyclic(P,A,B,C) ) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.070 s
+% r21: Cyclic trapezoid
+% Newclid: cyclic A B C D, para A B C D => eqangle A D C D C D C B
+% Relaxed: cyclic A B C D, para A B C D, ncoll A B C, diff A D, diff B D, diff C D => eqangle A D C D C D C B
+% (side conditions relaxed)
+% from: Newclid redundant rule
+%%% unused in any proof of Theorems (2026-11-19):
+% formerly r21_cyclic_trapezoid
+fof(cyc_trapezoid_angles,axiom,
+    ! [A,B,C,D] :
+      ( ( (concyclic(D,A,B,C))
+        & direction(A,B) = direction(C,D)
+        & not_collinear(A,B,C)
+        & (not_equal(A,D))
+        & (not_equal(B,D))
+        & (not_equal(C,D)) )
+     => ( fullAngleLines(direction(A,D),direction(C,D)) = fullAngleLines(direction(C,D),direction(C,B)) ) ) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.142 s
+% r74: Intersection of angle bisector and perpendicular bisector
+% Newclid: eqangle C A C D C D C B, congruent D A D B, ncoll A B C D, nperp A B C D => cyclic A B C D
+% Relaxed: eqangle C A C D C D C B, congruent D A D B, ncoll A B C D, nperp A B C D, ncoll A B C, diff A D, diff B D, diff C D => cyclic A B C D
+% (side conditions relaxed)
+% from: Newclid default rule
+%%% unused in any proof of Theorems (2026-11-19):
+% formerly r74_intersection_bisectors
+fof(cyc_of_bisectors,axiom,
+    ! [C,A,D,B] :
+      ( ( fullAngleLines(direction(C,A),direction(C,D)) = fullAngleLines(direction(C,D),direction(C,B))
+        & length(D,A) = length(D,B)
+        & not_collinear4(A,B,C,D)
+        & not_perpendicular(A,B,C,D)
+        & not_collinear(A,B,C)
+        & (not_equal(A,D))
+        & (not_equal(B,D))
+        & (not_equal(C,D)) )
+     => ( (concyclic(D,A,B,C)) ) ) ).
+
+% unused, from the former unused_ADGlib.ax
+% from: Newclid default rule
+%%% Unused in proved conjectures (2026-11-13)
+% formerly r80_same_chord_same_arc_four_points_1
+fof(cyc_chord_angles,axiom,
+    ! [A,B,P,Q] :
+      ( ( (concyclic(Q,A,B,P))
+        & length(A,B) = length(P,Q)
+        & not_parallel(A,P,B,Q)
+        & not_collinear(A,B,P)
+        & (not_equal(A,Q))
+        & (not_equal(B,Q))
+        & (not_equal(P,Q)) )
+     => ( fullAngleLines(direction(P,A),direction(P,B)) = fullAngleLines(direction(P,B),direction(Q,B)) ) ) ).
+
+
+%----- Area method (2)
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.057 s
+% the co-side theorem when M is one of the two points of the line (P = M or Q = M)
+% formerly co_side_p
+fof(sr_co_side_p,axiom, ! [A,B,M,Q] : ( ( collinear(M,A,B) & not_collinear(A,M,Q) & not_collinear(B,M,Q) )
+    => signedRatio(A,M,B,M) = ratio(signedAreaTriangle(A,M,Q),signedAreaTriangle(B,M,Q)) ) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.068 s
+% formerly co_side_q
+fof(sr_co_side_q,axiom, ! [A,B,M,P] : ( ( collinear(M,A,B) & not_collinear(A,P,M) & not_collinear(B,P,M) )
+    => signedRatio(A,M,B,M) = ratio(signedAreaTriangle(A,P,M),signedAreaTriangle(B,P,M)) ) ).
+
+
+%----- Constants: angle values (105)
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0008
+fof(inv_d10,axiom, inverse(deg_10) = deg_170 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0016
+fof(inv_d45,axiom, inverse(deg_45) = deg_135 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0035
+fof(inv_d135,axiom, inverse(deg_135) = deg_45 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0042
+fof(inv_d165,axiom, inverse(deg_165) = deg_15 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0048
+fof(d0_plus_d10,axiom, plus(deg_0,deg_10) = deg_10 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0049
+fof(d0_plus_d15,axiom, plus(deg_0,deg_15) = deg_15 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0051
+fof(d0_plus_d20,axiom, plus(deg_0,deg_20) = deg_20 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0053
+fof(d0_plus_d30,axiom, plus(deg_0,deg_30) = deg_30 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0056
+fof(d0_plus_d45,axiom, plus(deg_0,deg_45) = deg_45 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0059
+fof(d0_plus_d60,axiom, plus(deg_0,deg_60) = deg_60 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0061
+fof(d0_plus_d70,axiom, plus(deg_0,deg_70) = deg_70 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0069
+fof(d0_plus_d108,axiom, plus(deg_0,deg_108) = deg_108 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0072
+fof(d0_plus_d120,axiom, plus(deg_0,deg_120) = deg_120 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0074
+fof(d0_plus_d130,axiom, plus(deg_0,deg_130) = deg_130 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0075
+fof(d0_plus_d135,axiom, plus(deg_0,deg_135) = deg_135 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0078
+fof(d0_plus_d150,axiom, plus(deg_0,deg_150) = deg_150 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0080
+fof(d0_plus_d160,axiom, plus(deg_0,deg_160) = deg_160 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0082
+fof(d0_plus_d165,axiom, plus(deg_0,deg_165) = deg_165 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0107
+fof(d10_plus_d0,axiom, plus(deg_10,deg_0) = deg_10 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0108
+fof(d10_plus_d10,axiom, plus(deg_10,deg_10) = deg_20 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0109
+fof(d10_plus_d20,axiom, plus(deg_10,deg_20) = deg_30 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0113
+fof(d10_plus_d60,axiom, plus(deg_10,deg_60) = deg_70 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0119
+fof(d10_plus_d120,axiom, plus(deg_10,deg_120) = deg_130 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0122
+fof(d10_plus_d150,axiom, plus(deg_10,deg_150) = deg_160 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0125
+fof(d15_plus_d0,axiom, plus(deg_15,deg_0) = deg_15 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0126
+fof(d15_plus_d15,axiom, plus(deg_15,deg_15) = deg_30 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0127
+fof(d15_plus_d30,axiom, plus(deg_15,deg_30) = deg_45 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0128
+fof(d15_plus_d45,axiom, plus(deg_15,deg_45) = deg_60 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0133
+fof(d15_plus_d120,axiom, plus(deg_15,deg_120) = deg_135 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0134
+fof(d15_plus_d135,axiom, plus(deg_15,deg_135) = deg_150 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0135
+fof(d15_plus_d150,axiom, plus(deg_15,deg_150) = deg_165 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0136
+fof(d15_plus_d165,axiom, plus(deg_15,deg_165) = deg_0 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0157
+fof(d20_plus_d0,axiom, plus(deg_20,deg_0) = deg_20 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0158
+fof(d20_plus_d10,axiom, plus(deg_20,deg_10) = deg_30 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0170
+fof(d20_plus_d130,axiom, plus(deg_20,deg_130) = deg_150 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0173
+fof(d20_plus_d160,axiom, plus(deg_20,deg_160) = deg_0 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0195
+fof(d30_plus_d0,axiom, plus(deg_30,deg_0) = deg_30 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0197
+fof(d30_plus_d15,axiom, plus(deg_30,deg_15) = deg_45 ).
+
+% unused, from the former ADGlib_constants.ax
+% formerly constants_0199
+fof(d30_plus_d30,axiom, plus(deg_30,deg_30) = deg_60 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0212
+fof(d30_plus_d130,axiom, plus(deg_30,deg_130) = deg_160 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0213
+fof(d30_plus_d135,axiom, plus(deg_30,deg_135) = deg_165 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0215
+fof(d30_plus_d150,axiom, plus(deg_30,deg_150) = deg_0 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0216
+fof(d30_plus_d160,axiom, plus(deg_30,deg_160) = deg_10 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0217
+fof(d30_plus_d165,axiom, plus(deg_30,deg_165) = deg_15 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0257
+fof(d45_plus_d0,axiom, plus(deg_45,deg_0) = deg_45 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0259
+fof(d45_plus_d15,axiom, plus(deg_45,deg_15) = deg_60 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0276
+fof(d45_plus_d120,axiom, plus(deg_45,deg_120) = deg_165 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0278
+fof(d45_plus_d135,axiom, plus(deg_45,deg_135) = deg_0 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0280
+fof(d45_plus_d150,axiom, plus(deg_45,deg_150) = deg_15 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0283
+fof(d45_plus_d165,axiom, plus(deg_45,deg_165) = deg_30 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0323
+fof(d60_plus_d0,axiom, plus(deg_60,deg_0) = deg_60 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0324
+fof(d60_plus_d10,axiom, plus(deg_60,deg_10) = deg_70 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0332
+fof(d60_plus_d70,axiom, plus(deg_60,deg_70) = deg_130 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0339
+fof(d60_plus_d120,axiom, plus(deg_60,deg_120) = deg_0 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0340
+fof(d60_plus_d130,axiom, plus(deg_60,deg_130) = deg_10 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0341
+fof(d60_plus_d135,axiom, plus(deg_60,deg_135) = deg_15 ).
+
+% unused, from the former ADGlib_constants.ax
+% formerly constants_0343
+fof(d60_plus_d150,axiom, plus(deg_60,deg_150) = deg_30 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0345
+fof(d60_plus_d165,axiom, plus(deg_60,deg_165) = deg_45 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0367
+fof(d70_plus_d0,axiom, plus(deg_70,deg_0) = deg_70 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0373
+fof(d70_plus_d60,axiom, plus(deg_70,deg_60) = deg_130 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0379
+fof(d70_plus_d120,axiom, plus(deg_70,deg_120) = deg_10 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0380
+fof(d70_plus_d130,axiom, plus(deg_70,deg_130) = deg_20 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0543
+fof(d108_plus_d0,axiom, plus(deg_108,deg_0) = deg_108 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0601
+fof(d120_plus_d0,axiom, plus(deg_120,deg_0) = deg_120 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0602
+fof(d120_plus_d10,axiom, plus(deg_120,deg_10) = deg_130 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0603
+fof(d120_plus_d15,axiom, plus(deg_120,deg_15) = deg_135 ).
+
+% unused, from the former ADGlib_constants.ax
+% formerly constants_0605
+fof(d120_plus_d30,axiom, plus(deg_120,deg_30) = deg_150 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0607
+fof(d120_plus_d45,axiom, plus(deg_120,deg_45) = deg_165 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0609
+fof(d120_plus_d60,axiom, plus(deg_120,deg_60) = deg_0 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0610
+fof(d120_plus_d70,axiom, plus(deg_120,deg_70) = deg_10 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0618
+fof(d120_plus_d130,axiom, plus(deg_120,deg_130) = deg_70 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0645
+fof(d130_plus_d0,axiom, plus(deg_130,deg_0) = deg_130 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0647
+fof(d130_plus_d20,axiom, plus(deg_130,deg_20) = deg_150 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0648
+fof(d130_plus_d30,axiom, plus(deg_130,deg_30) = deg_160 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0651
+fof(d130_plus_d60,axiom, plus(deg_130,deg_60) = deg_10 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0652
+fof(d130_plus_d70,axiom, plus(deg_130,deg_70) = deg_20 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0657
+fof(d130_plus_d120,axiom, plus(deg_130,deg_120) = deg_70 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0663
+fof(d135_plus_d0,axiom, plus(deg_135,deg_0) = deg_135 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0665
+fof(d135_plus_d15,axiom, plus(deg_135,deg_15) = deg_150 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0668
+fof(d135_plus_d30,axiom, plus(deg_135,deg_30) = deg_165 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0670
+fof(d135_plus_d45,axiom, plus(deg_135,deg_45) = deg_0 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0672
+fof(d135_plus_d60,axiom, plus(deg_135,deg_60) = deg_15 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0684
+fof(d135_plus_d135,axiom, plus(deg_135,deg_135) = deg_90 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0689
+fof(d135_plus_d165,axiom, plus(deg_135,deg_165) = deg_120 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0729
+fof(d150_plus_d0,axiom, plus(deg_150,deg_0) = deg_150 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0731
+fof(d150_plus_d15,axiom, plus(deg_150,deg_15) = deg_165 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0733
+fof(d150_plus_d30,axiom, plus(deg_150,deg_30) = deg_0 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0735
+fof(d150_plus_d45,axiom, plus(deg_150,deg_45) = deg_15 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0750
+fof(d150_plus_d160,axiom, plus(deg_150,deg_160) = deg_130 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0751
+fof(d150_plus_d165,axiom, plus(deg_150,deg_165) = deg_135 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0773
+fof(d160_plus_d0,axiom, plus(deg_160,deg_0) = deg_160 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0775
+fof(d160_plus_d20,axiom, plus(deg_160,deg_20) = deg_0 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0776
+fof(d160_plus_d30,axiom, plus(deg_160,deg_30) = deg_10 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0788
+fof(d160_plus_d150,axiom, plus(deg_160,deg_150) = deg_130 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0811
+fof(d165_plus_d0,axiom, plus(deg_165,deg_0) = deg_165 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0812
+fof(d165_plus_d15,axiom, plus(deg_165,deg_15) = deg_0 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0813
+fof(d165_plus_d30,axiom, plus(deg_165,deg_30) = deg_15 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0814
+fof(d165_plus_d45,axiom, plus(deg_165,deg_45) = deg_30 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0815
+fof(d165_plus_d60,axiom, plus(deg_165,deg_60) = deg_45 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0820
+fof(d165_plus_d135,axiom, plus(deg_165,deg_135) = deg_120 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0821
+fof(d165_plus_d150,axiom, plus(deg_165,deg_150) = deg_135 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0822
+fof(d165_plus_d165,axiom, plus(deg_165,deg_165) = deg_150 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly constants_0826
+fof(d170_plus_d30,axiom, plus(deg_170,deg_30) = deg_20 ).
+
+% unused, from the former unused_ADGlib.ax
+% Ground facts about the constants that occur in the lemmas, one axiom per fact.
+% from: Newclid built-in
+%%% Unused in proved conjectures (2026-11-13)
+% formerly rules_constants_1
+fof(inv_d0,axiom,
+    inverse(deg_0) = deg_0 ).
+
+% unused, from the former unused_ADGlib.ax
+% from: Newclid built-in
+%%% Unused in proved conjectures (2026-11-13)
+% formerly rules_constants_3
+fof(d0_plus_d0,axiom,
+    plus(deg_0,deg_0) = deg_0 ).

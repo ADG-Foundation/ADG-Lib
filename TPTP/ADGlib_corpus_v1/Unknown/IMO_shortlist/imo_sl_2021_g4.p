@@ -1,0 +1,211 @@
+%------------------------------------------------------------------------------
+% File     : imo_sl_2021_g4 (original name: imo_sl_2021_g4_variant, imo_102_requires_aux.txt) : TPTP-ADGlib (2026-11-17).
+% Domain   : Euclidean plane geometry
+% Problem  : IMO Shortlist 2021, G4 (variant)
+% Version  : ADGlib axioms (ADGlib.ax, ADGlib_definitions.ax, ADGlib_constants.ax).
+% English  : Assume that $O$ is the circumcenter of $ABC$; $E$, $A$, $B$ are collinear; $X$, $A$, $C$ are
+%            collinear; $F$, $B$, $C$ are collinear; $K$, $D$, $F$ are collinear; $X$, $D$, $T$ are collinear;
+%            $DO = AO$; $DT = KT$; $ET \parallel CD$; $FT \parallel AD$; $DE \perp DO$; $DF \perp DO$.
+%            Non-degeneracy: $A$, $B$, $C$ are not collinear, $A$, $D$, $F$ are not collinear, $C$, $D$, $E$
+%            are not collinear, \ldots (156 in all). Then $X$, $B$, $K$ are collinear.
+%
+% Refs     : [SXF+24] Sicca et al., Newclid: A User-Friendly Replacement for AlphaGeometry, 2024;
+%            https://github.com/Newclid/Newclid (commit ac65507).
+% Source   : [SXF+24] newclid/problems_datasets/imo_102_requires_aux.txt, entry imo_sl_2021_g4_variant
+%
+% Status   : Unknown
+% Syntax   : Number of points        :   10
+%            Number of premises      :  168 (  12 main;  156 non-degeneracy;    0 order/orientation)
+%            Predicates used         : circumcenter, collinear, congruent, parallel, perpendicular, not_collinear,
+%                                      not_equal
+%
+% Comments : Source: Newclid.
+%          : Newclid dataset imo_102_requires_aux.txt: 102 problems from larger_imo_eval.txt that could not be
+%            solved by DDAR alone. They were used as a large benchmark for the developing of LLMs that
+%            recommend auxiliary constructions to aid DDAR solutions.
+%          : Newclid dataset imo_102_requires_aux.txt: Collection of 172 problems from old IMO exams or IMO
+%            shortlists gathered by the Harmonic and Newclid teams in the past. This was used for a larger
+%            benchmark of problems for the new system. The ones that could not be solved by DDAR alone were
+%            filtered and added to the imo_102_requires_aux benchmark for the LLMs.
+%          : Newclid statement: a b c = triangle a b c; o = circle o a b c; d = on_circle d o a; e = on_tline
+%            e d o d, on_line e a b; f = on_tline f d o d, on_line f b c; t = on_pline t e c d, on_pline t f a
+%            d; k = on_line k d f, eqdistance k t t d; x = on_line x a c, on_line x d t ? coll x b k
+%          : Newclid diagram seed: 0
+%          : Built by Newclid's JGEXProblemBuilder, translated automatically.
+%------------------------------------------------------------------------------
+include('Axioms/ADGlib_neutral.ax').
+include('Axioms/ADGlib_neutral_2D.ax').
+include('Axioms/ADGlib_euclidean.ax').
+include('Axioms/ADGlib_euclidean_2D.ax').
+
+fof(imo_sl_2021_g4,conjecture,
+    ! [O,A,B,C,E,X,F,K,D,T] :
+      ( ( (circumcenter(O,A,B,C))
+        & collinear(E,A,B)
+        & collinear(X,A,C)
+        & collinear(F,B,C)
+        & collinear(K,D,F)
+        & collinear(X,D,T)
+        & congruent(D,O,A,O)
+        & congruent(D,T,K,T)
+        & parallel(E,T,C,D)
+        & parallel(F,T,A,D)
+        & perpendicular(D,E,D,O)
+        & perpendicular(D,F,D,O)
+        & not_collinear(A,B,C)
+        & not_collinear(A,D,F)
+        & not_collinear(C,D,E)
+        & not_collinear(A,B,D)
+        & not_collinear(A,B,F)
+        & not_collinear(A,B,K)
+        & not_collinear(A,B,O)
+        & not_collinear(A,B,T)
+        & not_collinear(A,B,X)
+        & not_collinear(A,C,D)
+        & not_collinear(A,C,E)
+        & not_collinear(A,C,F)
+        & not_collinear(A,C,K)
+        & not_collinear(A,C,O)
+        & not_collinear(A,C,T)
+        & not_collinear(A,D,E)
+        & not_collinear(A,D,K)
+        & not_collinear(A,D,O)
+        & not_collinear(A,D,T)
+        & not_collinear(A,D,X)
+        & not_collinear(A,E,F)
+        & not_collinear(A,E,K)
+        & not_collinear(A,E,O)
+        & not_collinear(A,E,T)
+        & not_collinear(A,E,X)
+        & not_collinear(A,F,K)
+        & not_collinear(A,F,O)
+        & not_collinear(A,F,T)
+        & not_collinear(A,F,X)
+        & not_collinear(A,K,O)
+        & not_collinear(A,K,T)
+        & not_collinear(A,K,X)
+        & not_collinear(A,O,T)
+        & not_collinear(A,O,X)
+        & not_collinear(A,T,X)
+        & not_collinear(B,C,D)
+        & not_collinear(B,C,E)
+        & not_collinear(B,C,K)
+        & not_collinear(B,C,O)
+        & not_collinear(B,C,T)
+        & not_collinear(B,C,X)
+        & not_collinear(B,D,E)
+        & not_collinear(B,D,F)
+        & not_collinear(B,D,K)
+        & not_collinear(B,D,O)
+        & not_collinear(B,D,T)
+        & not_collinear(B,D,X)
+        & not_collinear(B,E,F)
+        & not_collinear(B,E,K)
+        & not_collinear(B,E,O)
+        & not_collinear(B,E,T)
+        & not_collinear(B,E,X)
+        & not_collinear(B,F,K)
+        & not_collinear(B,F,O)
+        & not_collinear(B,F,T)
+        & not_collinear(B,F,X)
+        & not_collinear(B,K,O)
+        & not_collinear(B,K,T)
+        & not_collinear(B,O,T)
+        & not_collinear(B,O,X)
+        & not_collinear(B,T,X)
+        & not_collinear(C,D,F)
+        & not_collinear(C,D,K)
+        & not_collinear(C,D,O)
+        & not_collinear(C,D,T)
+        & not_collinear(C,D,X)
+        & not_collinear(C,E,F)
+        & not_collinear(C,E,K)
+        & not_collinear(C,E,O)
+        & not_collinear(C,E,T)
+        & not_collinear(C,E,X)
+        & not_collinear(C,F,K)
+        & not_collinear(C,F,O)
+        & not_collinear(C,F,T)
+        & not_collinear(C,F,X)
+        & not_collinear(C,K,O)
+        & not_collinear(C,K,T)
+        & not_collinear(C,K,X)
+        & not_collinear(C,O,T)
+        & not_collinear(C,O,X)
+        & not_collinear(C,T,X)
+        & not_collinear(D,E,O)
+        & not_collinear(D,E,T)
+        & not_collinear(D,E,X)
+        & not_collinear(D,F,O)
+        & not_collinear(D,F,T)
+        & not_collinear(D,F,X)
+        & not_collinear(D,K,O)
+        & not_collinear(D,K,T)
+        & not_collinear(D,K,X)
+        & not_collinear(D,O,T)
+        & not_collinear(D,O,X)
+        & not_collinear(E,F,O)
+        & not_collinear(E,F,T)
+        & not_collinear(E,F,X)
+        & not_collinear(E,K,O)
+        & not_collinear(E,K,T)
+        & not_collinear(E,K,X)
+        & not_collinear(E,O,T)
+        & not_collinear(E,O,X)
+        & not_collinear(E,T,X)
+        & not_collinear(F,K,O)
+        & not_collinear(F,K,T)
+        & not_collinear(F,K,X)
+        & not_collinear(F,O,T)
+        & not_collinear(F,O,X)
+        & not_collinear(F,T,X)
+        & not_collinear(K,O,T)
+        & not_collinear(K,O,X)
+        & not_collinear(K,T,X)
+        & not_collinear(O,T,X)
+        & not_equal(A,B)
+        & not_equal(A,C)
+        & not_equal(B,C)
+        & not_equal(D,F)
+        & not_equal(D,T)
+        & (not_equal(A,D))
+        & (not_equal(A,O))
+        & (not_equal(C,D))
+        & (not_equal(D,O))
+        & not_equal(A,E)
+        & not_equal(A,F)
+        & not_equal(A,K)
+        & not_equal(A,T)
+        & not_equal(A,X)
+        & not_equal(B,D)
+        & not_equal(B,E)
+        & not_equal(B,F)
+        & not_equal(B,K)
+        & not_equal(B,O)
+        & not_equal(B,T)
+        & not_equal(B,X)
+        & not_equal(C,E)
+        & not_equal(C,F)
+        & not_equal(C,K)
+        & not_equal(C,O)
+        & not_equal(C,T)
+        & not_equal(C,X)
+        & not_equal(D,E)
+        & not_equal(D,K)
+        & not_equal(D,X)
+        & not_equal(E,F)
+        & not_equal(E,K)
+        & not_equal(E,O)
+        & not_equal(E,T)
+        & not_equal(E,X)
+        & not_equal(F,K)
+        & not_equal(F,O)
+        & not_equal(F,T)
+        & not_equal(F,X)
+        & not_equal(K,O)
+        & not_equal(K,T)
+        & not_equal(K,X)
+        & not_equal(O,T)
+        & not_equal(O,X)
+        & not_equal(T,X) )
+     => ( collinear(X,B,K) ) ) ).

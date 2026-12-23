@@ -1,0 +1,172 @@
+%------------------------------------------------------------------------------
+% File     : ADGlib_unused_neutral_2D.ax (2026-12-17)
+% Content  : 19 axioms, not included by any conjecture,
+%            valid in neutral plane geometry (no parallel postulate), but not in higher dimension.
+%            Split on 2026-12-17 from ADGlib_unused.ax by tools/split_adglib_by_geometry.py.
+%            An axiom is neutral if it holds in the hyperbolic plane and uses only points and their
+%            predicates; it holds in any dimension if it holds in Euclidean 3-space and uses no planar
+%            notion (orientation, directed angles, signed areas, directly/oppositely similar or congruent
+%            triangles). The axioms on numbers (length, ratio, times, signed ratio, signed area, numeric
+%            constants) are Euclidean, since the arithmetization needs the parallel postulate; so are
+%            directions, directed angles, angle constants and vectors. The category and the evidence
+%            (model checking in the Euclidean plane, Euclidean 3-space and the hyperbolic plane) of every
+%            axiom are in axiom_categories.tsv.
+%------------------------------------------------------------------------------
+
+%----- Betweenness and orientation (4)
+% unused, from the former ADGlib_IMO.ax
+% used by: 2022 P4
+% formerly imo_crossing_between
+fof(bet_of_crossing,axiom,
+    ! [B,T,C,Q] :
+      ( ( collinear(C,T,Q) & sameOrientation(B,T,C,T,B,Q) & not_equal(T,C) & not_equal(T,Q) )
+     => between(C,T,Q) ) ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.058 s
+% formerly imo_orientation_segment_2
+fof(sor_of_bet_2,axiom,
+    ! [X,P,Y,Z] : ( ( between(X,P,Y) & not_collinear(X,Y,Z) ) => sameOrientation(P,Y,Z,X,Y,Z) ) ).
+
+% formerly ADGlib_provable.ax (moved 2026-12-09): used by proofs; GeoClProver proves it from ADGlib.ax and ADGlib_definitions.ax
+% proved in 0.120 s
+% formerly same_orientation_refl
+fof(sor_refl,axiom,
+    ! [A,B,C] : ( not_collinear(A,B,C) => sameOrientation(A,B,C,A,B,C) ) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.091 s
+% Vertical triangles (point reflection through F) have the same orientation.
+% from: added
+% formerly vertical_same_orientation
+fof(sor_vertical,axiom,
+    ![B,F,D,C,K]: ((between(B,F,D) & between(C,F,K) & not_collinear(B,F,C)) => sameOrientation(F,B,C,F,D,K)) ).
+
+
+%----- Congruent and similar triangles (5)
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.057 s
+% from: added
+% formerly congruent_triangles_congruent_triangles_directly
+fof(cgd_of_cgt,axiom,
+    ![A,B,C,D,E,F]: ((congruentTriangles(A,B,C,D,E,F) & sameOrientation(A,B,C,D,E,F)) => congruentTrianglesDirectly(A,B,C,D,E,F)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.058 s
+% from: added
+% formerly congruent_triangles_congruent_triangles_oppositely
+fof(cgr_of_cgt,axiom,
+    ![A,B,C,D,E,F]: ((congruentTriangles(A,B,C,D,E,F) & sameOrientation(A,B,C,D,F,E)) => congruentTrianglesOppositely(A,B,C,D,E,F)) ).
+
+% unused, from the former unused_ADGlib.ax
+% from: added
+% formerly congruent_triangles_oppositely_congruent_triangles
+fof(cgt_of_cgr,axiom,
+    ![A,B,C,D,E,F]: (congruentTrianglesOppositely(A,B,C,D,E,F) => congruentTriangles(A,B,C,D,E,F)) ).
+
+% formerly ADGlib_provable.ax (moved 2026-12-09): used by proofs; GeoClProver proves it from ADGlib.ax and ADGlib_definitions.ax
+% proved in 0.349 s
+% formerly r77_congruent_triangles_direct_properties_1
+fof(cgd_prop_1,axiom,
+    ! [A,B,C,P,Q,R] :
+      ( ( congruentTrianglesDirectly(A,B,C,P,Q,R)
+        & (not_equal(A,B))
+        & (not_equal(A,C))
+        & (not_equal(B,C))
+        & (not_equal(P,Q))
+        & (not_equal(P,R))
+        & (not_equal(Q,R)) )
+     => similarTrianglesDirectly(A,B,C,P,Q,R) ) ).
+
+% formerly ADGlib_provable.ax (moved 2026-12-09): used by proofs; GeoClProver proves it from ADGlib.ax and ADGlib_definitions.ax
+% proved in 0.348 s
+% formerly r78_congruent_triangles_reverse_properties_1
+fof(cgr_prop_1,axiom,
+    ! [A,B,C,P,Q,R] :
+      ( ( congruentTrianglesOppositely(A,B,C,P,Q,R)
+        & (not_equal(A,B))
+        & (not_equal(A,C))
+        & (not_equal(B,C))
+        & (not_equal(P,Q))
+        & (not_equal(P,R))
+        & (not_equal(Q,R)) )
+     => similarTrianglesOppositely(A,B,C,P,Q,R) ) ).
+
+
+%----- Symmetries and permutations (7)
+% formerly ADGlib_provable.ax (moved 2026-12-09): used by proofs; GeoClProver proves it from ADGlib.ax and ADGlib_definitions.ax
+% proved in 0.063 s
+% formerly sym_congruent_triangles_directly_1
+fof(cgd_perm,axiom,
+    ! [A,B,C,D,E,F] : ( congruentTrianglesDirectly(A,B,C,D,E,F) => congruentTrianglesDirectly(B,C,A,E,F,D) ) ).
+
+% unused, from the former ADGlib.ax
+% from: Newclid built-in
+% formerly sym_congruent_triangles_oppositely_1
+fof(cgr_perm,axiom,
+    ! [A,B,C,D,E,F] : ( congruentTrianglesOppositely(A,B,C,D,E,F) => congruentTrianglesOppositely(B,C,A,E,F,D) ) ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.020 s
+% formerly sym_same_orientation_1
+fof(sor_perm_2,axiom,
+    ! [A,B,C,D,E,F] : ( sameOrientation(A,B,C,D,E,F) => sameOrientation(A,B,C,E,F,D) ) ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.296 s
+% formerly sym_similar_triangles_directly_0
+fof(simd_perm_1,axiom,
+    ! [A,B,C,D,E,F] : ( similarTrianglesDirectly(A,B,C,D,E,F) => similarTrianglesDirectly(B,A,C,E,D,F) ) ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.290 s
+% formerly sym_similar_triangles_oppositely_0
+fof(simr_perm_1,axiom,
+    ! [A,B,C,D,E,F] : ( similarTrianglesOppositely(A,B,C,D,E,F) => similarTrianglesOppositely(B,A,C,E,D,F) ) ).
+
+% formerly ADGlib_provable.ax (moved 2026-12-09): used by proofs; GeoClProver proves it from ADGlib.ax and ADGlib_definitions.ax
+% proved in 0.509 s
+% formerly sym_similar_triangles_oppositely_1
+fof(simr_perm_2,axiom,
+    ! [A,B,C,D,E,F] : ( similarTrianglesOppositely(A,B,C,D,E,F) => similarTrianglesOppositely(B,C,A,E,F,D) ) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.157 s
+% unused in any final proof of Theorems (own-axioms run, 2026-11-21)
+% from: Newclid built-in
+% formerly sym_similar_triangles_oppositely_2
+fof(simr_perm_3,axiom,
+    ! [A,B,C,D,E,F] : ( similarTrianglesOppositely(A,B,C,D,E,F) => similarTrianglesOppositely(D,E,F,A,B,C) ) ).
+
+
+%----- Non-degeneracy (2)
+% unused, from the former unused_ADGlib.ax
+% The midpoint D of an arc AB is not diametrically opposite A: O, A, D are not collinear.
+% formerly imo_arc_midpoint_not_diameter
+fof(ncoll_of_arc_midpoint,axiom,
+    ! [O,A,B,C,D] :
+      ( ( circumcenter(O,A,B,C) & congruent(O,D,O,A) & congruent(D,A,D,B) & sameOrientation(A,B,D,B,A,C) & not_collinear(A,B,C) )
+     => not_collinear(O,A,D) ) ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.019 s
+% formerly same_orientation_ncoll_1
+fof(ncoll_of_sor_2,axiom,
+    ! [A,B,C,X,Y,Z] : ( sameOrientation(A,B,C,X,Y,Z) => not_collinear(X,Y,Z) ) ).
+
+
+%----- Circles (1)
+% unused, from the former unused_ADGlib.ax
+% Radical centre: circles (centres O1, O2) meeting at X, Y; a third circle through A, M of the first and D, N of
+% the second.  The common chords AM, DN and XY are concurrent: Q on AM and XY lies on DN.  Guards (fixed
+% 2026-12-02): the two circles differ (O1 != O2), and A is neither X nor Y, so that the third circle is not
+% the second one; without them the lemma is false.
+% formerly imo_radical_center
+fof(radical_center,axiom,
+    ! [O1,O2,X,Y,A,M,D,N,Q] :
+      ( ( congruent(O1,Y,O1,X) & congruent(O1,A,O1,X) & congruent(O1,M,O1,X)
+        & congruent(O2,Y,O2,X) & congruent(O2,D,O2,X) & congruent(O2,N,O2,X)
+        & concyclic(D,A,M,N) & not_equal(X,Y) & not_equal(A,M) & not_equal(D,N) & not_collinear(A,M,N)
+        & not_equal(O1,O2) & not_equal(A,X) & not_equal(A,Y)
+        & collinear(Q,A,M) & collinear(Q,X,Y) )
+     => collinear(Q,D,N) ) ).

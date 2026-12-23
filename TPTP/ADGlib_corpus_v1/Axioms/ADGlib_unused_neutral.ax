@@ -1,0 +1,367 @@
+%------------------------------------------------------------------------------
+% File     : ADGlib_unused_neutral.ax (2026-12-17)
+% Content  : 51 axioms, not included by any conjecture,
+%            valid in neutral geometry, in any dimension (no parallel postulate, no upper dimension axiom).
+%            Split on 2026-12-17 from ADGlib_unused.ax by tools/split_adglib_by_geometry.py.
+%            An axiom is neutral if it holds in the hyperbolic plane and uses only points and their
+%            predicates; it holds in any dimension if it holds in Euclidean 3-space and uses no planar
+%            notion (orientation, directed angles, signed areas, directly/oppositely similar or congruent
+%            triangles). The axioms on numbers (length, ratio, times, signed ratio, signed area, numeric
+%            constants) are Euclidean, since the arithmetization needs the parallel postulate; so are
+%            directions, directed angles, angle constants and vectors. The category and the evidence
+%            (model checking in the Euclidean plane, Euclidean 3-space and the hyperbolic plane) of every
+%            axiom are in axiom_categories.tsv.
+%------------------------------------------------------------------------------
+
+%----- Betweenness and orientation (13)
+% unused, from the former unused_ADGlib.ax
+% from: GM
+% formerly ax_bet_strict_trans_1
+fof(bet_trans_1,axiom,
+    ![X,Y,Z,U]: ((between(X,Y,Z) & between(Y,Z,U)) => between(X,Y,U)) ).
+
+% unused, from the former unused_ADGlib.ax
+% from: GM
+% formerly ax_bet_strict_trans_2
+fof(bet_trans_2,axiom,
+    ![X,Y,Z,U]: ((between(X,Y,Z) & between(Y,Z,U)) => between(X,Z,U)) ).
+
+% moved from ADGlib.ax 2026-12-09, when betweenNonStrict was eliminated from it (replaced there by
+%      coll_of_mid: midpoint(Y,X,Z) => collinear(X,Y,Z); nos_of_bet now uses between)
+% formerly ax_midpoint_between
+fof(bets_of_mid,axiom,
+    ![X,Y,Z]: ((midpoint(Y,X,Z) => betweenNonStrict(X,Y,Z))) ).
+
+% unused, from the former ADGlib_GM.ax
+% from: GM
+% formerly ax_osides_col_os
+fof(os_along_line,axiom,
+    ![X,Y,Z,U,V]: ((oppositeSides(X,Y,Z,U) & collinear(X,Y,V) & not_equal(X,V)) => oppositeSides(X,V,Z,U)) ).
+
+% moved from ADGlib.ax 2026-12-09, when betweenNonStrict was eliminated from it
+% the former form of nos_of_bet
+% formerly ax_sides_bet_ncol1_non_strict
+fof(nos_of_bets,axiom,
+    ![X,Y,Z,U]: ((betweenNonStrict(U,Z,X) & not_equal(U,Z) & not_collinear(X,Y,Z)) => not_opposite_sides(X,Y,Z,U)) ).
+
+% formerly ADGlib_provable.ax (moved 2026-12-09): used by proofs; GeoClProver proves it from ADGlib.ax and ADGlib_definitions.ax
+% proved in 0.071 s
+% formerly ax_ssides_1
+fof(ss_of_bet,axiom,
+    ![X,Y,Z,U]: ((between(X,Y,Z) & not_collinear(U,X,Y)) => sameSide(U,X,Y,Z)) ).
+
+% unused, from the former ADGlib_GM.ax
+% from: added
+% formerly between_between_non_strict
+fof(bets_of_bet,axiom,
+    ![X,Y,Z]: (between(X,Y,Z) => betweenNonStrict(X,Y,Z)) ).
+
+% unused, from the former unused_ADGlib.ax
+% from: added (A between X and B: X is beyond A)
+%%% Unused in proved conjectures (2026-11-13)
+% formerly between_not_between_1
+fof(nbet_of_bet_1,axiom,
+    ![X,A,B]: (between(X,A,B) => not_between(A,X,B)) ).
+
+% unused, from the former unused_ADGlib.ax
+% from: added (B between A and X: X is beyond B)
+%%% Unused in proved conjectures (2026-11-13)
+% formerly between_not_between_2
+fof(nbet_of_bet_2,axiom,
+    ![X,A,B]: (between(A,B,X) => not_between(A,X,B)) ).
+
+% unused, from the former unused_ADGlib.ax
+% from: added (bridge: neither strictly between; collinearity and distinctness explicit)
+%%% Unused in proved conjectures (2026-11-13)
+% formerly not_between_same_betweenness
+fof(sbet_of_nbet,axiom,
+    ! [A,B,C,D,E,F] : ( ( not_between(A,B,C) & not_between(D,E,F)
+                          & collinear(A,B,C) & collinear(D,E,F)
+                          & not_equal(A,B) & not_equal(A,C) & not_equal(B,C)
+                          & not_equal(D,E) & not_equal(D,F) & not_equal(E,F) )
+                        => sameBetweenness(A,B,C,D,E,F) ) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.116 s
+% The diagonals separate the other two vertices.
+% from: added
+% formerly parallelogram_opposite_sides
+fof(os_of_pgram_1,axiom,
+    ![A,B,C,D]: (parallelogram(A,B,C,D) => oppositeSides(A,C,B,D)) ).
+
+% formerly ADGlib_provable.ax (moved 2026-12-09): used by proofs; GeoClProver proves it from ADGlib.ax and ADGlib_definitions.ax
+% proved in 0.248 s
+% formerly parallelogram_opposite_sides_2
+fof(os_of_pgram_2,axiom,
+    ![A,B,C,D]: (parallelogram(A,B,C,D) => oppositeSides(B,D,A,C)) ).
+
+% unused, from the former unused_ADGlib.ax
+% C and D are on the same side of line AB.
+% from: added
+% formerly parallelogram_same_side
+fof(ss_of_pgram,axiom,
+    ![A,B,C,D]: (parallelogram(A,B,C,D) => sameSide(A,B,C,D)) ).
+
+
+%----- Lines (2)
+% moved from ADGlib.ax 2026-12-09, when betweenNonStrict was eliminated from it
+% formerly ax_bet_col
+fof(coll_of_bets,axiom,
+    ![X,Y,Z]: ((betweenNonStrict(X,Y,Z) => collinear(X,Y,Z))) ).
+
+% unused, from the former unused_ADGlib.ax
+fof(inter_unique,axiom, ! [X,Y,A,B,C,D] : ( ( collinear(X,A,B) & collinear(X,C,D) & collinear(Y,A,B) & collinear(Y,C,D)
+    & not_collinear(A,B,C) & not_equal(C,D) ) => X = Y ) ).
+
+
+%----- Congruent and similar triangles (3)
+% unused, from the former unused_ADGlib.ax
+% GM: cgt_of_ssa_right (right_angle written as perpendicular, ~collinear(X,Y,Z) dropped)
+% from: GM, modified
+% formerly ax_congruent_triangles_ssa_right
+fof(cgt_of_ssa_right,axiom,
+    ![X,Y,Z,U,V,W]: ((congruent(X,Y,U,V) & perpendicular(Y,X,Y,Z) & perpendicular(V,U,V,W) & congruent(X,Z,U,W)) => congruentTriangles(X,Y,Z,U,V,W)) ).
+
+% unused, from the former unused_ADGlib.ax
+% from: GM
+% formerly ax_congruent_triangles_trans
+fof(cgt_trans,axiom,
+    ![U,V,W,X,Y,Z,R,S,T]: ((congruentTriangles(X,Y,Z,U,V,W) & congruentTriangles(U,V,W,R,S,T)) => congruentTriangles(X,Y,Z,R,S,T)) ).
+
+% unused, from the former unused_ADGlib.ax
+% SAS with right angles (no orientation needed: a right angle is its own supplement).
+% from: added
+% formerly congruent_triangles_sas_right
+fof(cgt_of_sas_right,axiom,
+    ![X,Y,Z,U,V,W]: ((perpendicular(Y,X,Y,Z) & perpendicular(V,U,V,W) & congruent(X,Y,U,V) & congruent(Y,Z,V,W)) => congruentTriangles(X,Y,Z,U,V,W)) ).
+
+
+%----- Symmetries and permutations (10)
+% formerly ADGlib_provable.ax (moved 2026-12-09): used by proofs; GeoClProver proves it from ADGlib.ax and ADGlib_definitions.ax
+% proved in 0.053 s
+% formerly ax_bet_strict_sym
+fof(bet_perm,axiom,
+    ![X,Y,Z]: (between(X,Y,Z) => between(Z,Y,X)) ).
+
+% unused, from the former unused_ADGlib.ax
+% from: GM
+% formerly ax_bet_sym
+fof(bets_perm,axiom,
+    ![X,Y,Z]: ((betweenNonStrict(X,Y,Z) => betweenNonStrict(Z,Y,X))) ).
+
+% unused, from the former unused_ADGlib.ax
+% from: GM
+% formerly ax_nosides_sym_l
+fof(nos_perm_1,axiom,
+    ![X,Y,Z,U]: (not_opposite_sides(X,Y,Z,U) => not_opposite_sides(X,Y,U,Z)) ).
+
+% formerly ADGlib_provable.ax (moved 2026-12-09): used by proofs; GeoClProver proves it from ADGlib.ax and ADGlib_definitions.ax
+% proved in 0.049 s
+% formerly ax_osides_sym_l
+fof(os_perm_1,axiom,
+    ![X,Y,Z,U]: (oppositeSides(X,Z,Y,U) => oppositeSides(Z,X,Y,U)) ).
+
+% formerly ADGlib_provable.ax (moved 2026-12-09): used by proofs; GeoClProver proves it from ADGlib.ax and ADGlib_definitions.ax
+% proved in 0.052 s
+% formerly ax_osides_sym_r
+fof(os_perm_2,axiom,
+    ![X,Y,Z,U]: (oppositeSides(X,Z,Y,U) => oppositeSides(X,Z,U,Y)) ).
+
+% unused, from the former unused_ADGlib.ax
+% from: added
+%%% Unused in proved conjectures (2026-11-13)
+% formerly not_between_sym
+fof(nbet_perm,axiom,
+    ![X,Y,Z]: (not_between(X,Y,Z) => not_between(Z,Y,X)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.113 s
+% parallelogram(A,B,C,D): AB || CD, AD || BC, A,B,C not collinear, i.e. vector AB = vector DC).
+% formerly par_cyc
+fof(pgram_perm_1,axiom, ! [A,B,C,D] : ( parallelogram(A,B,C,D) => parallelogram(B,C,D,A) ) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.126 s
+% formerly par_rev
+fof(pgram_perm_2,axiom, ! [A,B,C,D] : ( parallelogram(A,B,C,D) => parallelogram(A,D,C,B) ) ).
+
+% unused, from the former unused_ADGlib.ax
+% sameside A BC X YZ: swap B C, swap Y Z, swap the triples
+% from: Newclid built-in
+%%% unused in any proof of Theorems (2026-11-19):
+% formerly sym_same_angle_type_0
+fof(sat_perm_1,axiom,
+    ! [A,B,C,D,E,F] : ( sameAngleType(A,B,C,D,E,F) => sameAngleType(A,C,B,D,E,F) ) ).
+
+% unused, from the former unused_ADGlib.ax
+% from: Newclid built-in
+%%% unused in any proof of Theorems (2026-11-19):
+% formerly sym_same_angle_type_1
+fof(sat_perm_2,axiom,
+    ! [A,B,C,D,E,F] : ( sameAngleType(A,B,C,D,E,F) => sameAngleType(A,B,C,D,F,E) ) ).
+
+
+%----- Non-degeneracy (10)
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.047 s
+% formerly ax_bet_strict_distinct3
+fof(diff_of_bet_3,axiom,
+    ![X,Y,Z]: (between(X,Y,Z) => (not_equal(Y,Z))) ).
+
+% unused, from the former unused_ADGlib.ax
+% Points strictly inside three consecutive sides of a parallelogram are not collinear.
+% from: GM
+% formerly ax_para_
+fof(ncoll_of_pgram_sides,axiom,
+    ![A,B,C,D,X,Y,Z]: ((parallelogram(A,B,C,D) & between(A,X,B) & between(B,Y,C) & between(C,Z,D)) => not_collinear(X,Y,Z)) ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.048 s
+% formerly imo_midpoint_differs
+fof(diff_of_mid,axiom,
+    ! [M,A,B] : ( ( midpoint(M,A,B) & not_equal(A,B) ) => not_equal(M,A) ) ).
+
+% unused, from the former unused_ADGlib.ax
+% A point J of the line through O parallel to AD differs from A when O is not on the line AD.
+% formerly imo_parallel_line_off_point
+fof(diff_of_para_off_line,axiom,
+    ! [O,J,A,D] : ( ( parallel(O,J,A,D) & not_collinear(O,A,D) ) => not_equal(J,A) ) ).
+
+% unused, from the former unused_ADGlib.ax
+% The line through O (on BC, O != C) parallel to AD meets other lines in points different from C when AD is not
+% parallel to BC (B != C added 2026-12-02).
+% formerly imo_parallel_through_differs
+fof(diff_of_para_through,axiom,
+    ! [O,J,A,D,B,C] :
+      ( ( parallel(O,J,A,D) & collinear(O,B,C) & not_parallel(A,D,B,C) & not_equal(O,C) & not_equal(B,C) )
+     => not_equal(J,C) ) ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.058 s
+% formerly imo_two_lines_differ
+fof(diff_of_two_lines,axiom,
+    ! [P,R,A,B,E] : ( ( collinear(P,A,B) & collinear(R,A,E) & not_equal(P,A) & not_collinear(A,B,E) ) => not_equal(P,R) ) ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.055 s
+% formerly imo_two_sides_differ
+fof(diff_of_two_sides,axiom,
+    ! [A,B,C,P,Q] : ( ( between(C,P,A) & between(A,Q,B) & not_collinear(A,B,C) ) => not_equal(P,Q) ) ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.049 s
+% formerly ncoll4_from_abc
+fof(ncoll4_of_abc,axiom,
+    ! [A,B,C,D] : ( not_collinear(A,B,C) => not_collinear4(A,B,C,D) ) ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.054 s
+% formerly ncoll4_from_abd
+fof(ncoll4_of_abd,axiom,
+    ! [A,B,C,D] : ( not_collinear(A,B,D) => not_collinear4(A,B,C,D) ) ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.046 s
+% formerly ncoll4_from_bcd
+fof(ncoll4_of_bcd,axiom,
+    ! [A,B,C,D] : ( not_collinear(B,C,D) => not_collinear4(A,B,C,D) ) ).
+
+
+%----- Lengths and ratios (3)
+% unused, from the former unused_ADGlib.ax
+% from: GM
+% formerly ax_cong_diff
+fof(congruent_diff,axiom,
+    ![X,Y,Z,U,V,W] : ((betweenNonStrict(X,Y,Z) & betweenNonStrict(U,V,W) & congruent(X,Y,U,V) & congruent(X,Z,U,W)) => congruent(Y,Z,V,W)) ).
+
+% unused, from the former unused_ADGlib.ax
+% from: GM
+% formerly ax_cong_sum
+fof(congruent_sum,axiom,
+    ![X,Y,Z,U,V,W] : ((betweenNonStrict(X,Y,Z) & betweenNonStrict(U,V,W) & congruent(X,Y,U,V) & congruent(Y,Z,V,W)) => congruent(X,Z,U,W)) ).
+
+% unused, from the former unused_ADGlib.ax
+% Two pairs symmetric about the same foot: O is equidistant from R and C, and from P and Q, all four on one line.
+% Both pairs are symmetric about the foot of O on the line, so RP = CQ.
+% formerly imo_symmetric_pairs
+fof(congruent_of_symmetric_pairs,axiom,
+    ! [O,R,C,P,Q] :
+      ( ( congruent(O,R,O,C)
+        & congruent(O,P,O,Q)
+        & collinear(P,R,C)
+        & collinear(Q,R,C)
+        & not_equal(R,C)
+        & not_equal(P,Q) )
+     => congruent(R,P,C,Q) ) ).
+
+
+%----- Midpoints, parallelograms, quadrilaterals (8)
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.080 s
+% from: GM
+% formerly ax_midpoint_cons
+fof(mid_of_coll_congruent,axiom,
+    ![X,Y,Z]: ((not_equal(Y,Z) & congruent(X,Y,X,Z) & collinear(X,Y,Z)) => midpoint(X,Y,Z)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.074 s
+% from: GM
+% formerly ax_midpoint_def
+fof(mid_of_bet_congruent,axiom,
+    ![X,Y,Z]: ((between(X,Z,Y) & congruent(X,Z,Z,Y)) => midpoint(Z,X,Y)) ).
+
+% unused, from the former ADGlib_GM.ax
+% Midpoint theorem and its converse.
+% from: GM
+% formerly ax_midpoint_thm
+fof(midline_para_2,axiom,
+    ![X,Y,Z,U,V]: ((midpoint(U,X,Y) & midpoint(V,X,Z) & not_equal(Y,Z) ) => parallel(Y,Z,U,V)) ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.056 s
+% formerly ax_midppoint_cong
+fof(congruent_of_mid,axiom,
+    ![X,Y,Z]: (midpoint(X,Y,Z) => congruent(X,Y,X,Z)) ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.294 s
+% formerly ax_parallelogram_cong__
+fof(pgram_of_congruent_para,axiom,
+    ![X,Y,Z,W]: (( congruent(W,X,Y,Z) & parallel(W,X,Y,Z) & oppositeSides(W,Y,X,Z) & not_collinear(W,X,Y)) => parallelogram(W,X,Y,Z)) ).
+
+% unused, from the former unused_ADGlib.ax
+% Midpoint theorem with distinct midpoints (then the outer vertices are distinct too).
+% from: added
+% formerly midpoint_thm_2
+fof(midline_para_3,axiom,
+    ![X,Y,Z,U,V]: ((midpoint(U,X,Y) & midpoint(V,X,Z) & not_equal(U,V)) => parallel(Y,Z,U,V)) ).
+
+% unused, from the former unused_ADGlib.ax
+% Uniqueness of the midpoint:
+% formerly midpoint_unique
+fof(mid_unique,axiom,
+    ! [M,N,A,B] : ( ( midpoint(M,A,B) & midpoint(N,A,B) ) => M = N ) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.025 s
+% GM: ax_square_right_angles1 (right_angle written as perpendicular)
+% from: GM, modified
+% formerly square_perpendicular_1
+fof(sq_perp_1,axiom,
+    ![A,B,C,D]: (square(A,B,C,D) => perpendicular(A,B,B,C)) ).
+
+
+%----- Circles (2)
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.087 s
+% formerly circumcenter_transfer
+fof(circ_transfer,axiom,
+    ! [O,D,A,B,C] : ( ( circumcenter(O,A,B,C) & concyclic(D,A,B,C) & not_collinear(A,B,C) & not_collinear(A,B,D) )
+                      => circumcenter(O,A,B,D) ) ).
+
+% unused, from the former unused_ADGlib.ax
+% from: added
+%%% Unused in proved conjectures (2026-11-13)
+% formerly circumcenter_unique
+fof(circ_unique,axiom,
+    ! [O,P,A,B,C] : ( ( circumcenter(O,A,B,C) & circumcenter(P,A,B,C) & not_collinear(A,B,C) ) => O = P ) ).

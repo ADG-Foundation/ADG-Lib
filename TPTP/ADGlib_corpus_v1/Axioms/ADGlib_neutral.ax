@@ -1,0 +1,566 @@
+%------------------------------------------------------------------------------
+% File     : ADGlib_neutral.ax (2026-12-17)
+% Content  : 101 axioms, included by every conjecture,
+%            valid in neutral geometry, in any dimension (no parallel postulate, no upper dimension axiom).
+%            Split on 2026-12-17 from ADGlib.ax and ADGlib_definitions.ax by tools/split_adglib_by_geometry.py.
+%            An axiom is neutral if it holds in the hyperbolic plane and uses only points and their
+%            predicates; it holds in any dimension if it holds in Euclidean 3-space and uses no planar
+%            notion (orientation, directed angles, signed areas, directly/oppositely similar or congruent
+%            triangles). The axioms on numbers (length, ratio, times, signed ratio, signed area, numeric
+%            constants) are Euclidean, since the arithmetization needs the parallel postulate; so are
+%            directions, directed angles, angle constants and vectors. The category and the evidence
+%            (model checking in the Euclidean plane, Euclidean 3-space and the hyperbolic plane) of every
+%            axiom are in axiom_categories.tsv.
+%------------------------------------------------------------------------------
+
+%----- Betweenness and orientation (5)
+% formerly ax_side
+fof(os_transfer,axiom,
+    ![X,Y,Z,U,V]: ((not_collinear(X,Y,V) & not_opposite_sides(X,Y,U,V) & oppositeSides(X,Y,Z,U)) => oppositeSides(Y,X,Z,V)) ).
+
+% 2026-12-09: between(U,Z,X) instead of betweenNonStrict(U,Z,X) & not_equal(U,Z) (Z = X is excluded by not_collinear)
+% formerly ax_sides_bet_ncol1
+fof(nos_of_bet,axiom,
+    ![X,Y,Z,U]: ((between(U,Z,X) & not_collinear(X,Y,Z)) => not_opposite_sides(X,Y,Z,U)) ).
+
+% 2026-12-09: replaces bets_of_mid (midpoint => betweenNonStrict) and coll_of_bets (betweenNonStrict => collinear)
+% formerly ax_midpoint_col
+fof(coll_of_mid,axiom,
+    ![X,Y,Z]: (midpoint(Y,X,Z) => collinear(X,Y,Z)) ).
+
+% formerly ax_midpoint_between_strict
+fof(bet_of_mid,axiom,
+    ![X,Y,Z]: ((midpoint(Z,X,Y) & not_equal(X,Y)) => between(X,Z,Y)) ).
+
+% formerly imo_tangent_outside_chord
+fof(nbet_of_tangent,axiom,
+    ! [O,A,B,C,S] :
+      ( ( perpendicular(O,C,C,S) & circumcenter(O,A,B,C) & collinear(S,A,B) & not_collinear(A,B,C) )
+     => not_between(A,S,B) ) ).
+
+
+%----- Lines (7)
+fof(coll_triv,axiom,
+    ! [A,B] : collinear(A,A,B) ).
+
+fof(coll_trans,axiom,
+    ! [A,B,C,D] : ( ( collinear(C,A,B) & collinear(D,A,B) & not_equal(A,B) ) => collinear(D,A,C) ) ).
+
+% formerly diagonals_bisect_parallel
+fof(para_of_bisect_diags,axiom,
+    ! [A,H,C,J,D] :
+      ( ( midpoint(A,H,C)
+        & midpoint(A,J,D)
+        & not_equal(H,J)
+        & not_equal(C,D) )
+     => parallel(H,J,D,C) ) ).
+
+% formerly ax_bet_strict_col
+fof(coll_of_bet,axiom,
+    ![X,Y,Z]: (between(X,Y,Z) => collinear(X,Y,Z)) ).
+
+% formerly imo_touch_chord
+fof(perp_touch_chord,axiom,
+    ! [A,B,C,J,K,L,M,F] :
+      ( ( not_collinear(A,B,C)
+        & foot(M,J,B,C)
+        & foot(L,J,C,A)
+        & foot(K,J,A,B)
+        & congruent(J,M,J,K)
+        & congruent(J,M,J,L)
+        & collinear(F,L,M)
+        & collinear(F,B,J)
+        & not_equal(L,M)
+        & not_equal(B,J) )
+     => perpendicular(A,F,B,J) ) ).
+
+% formerly imo_foot_on_line
+fof(coll_of_foot,axiom,
+    ! [X,Y,U,Z] : ( ( foot(X,Y,U,Z) & not_equal(U,Z) ) => collinear(X,U,Z) ) ).
+
+% formerly imo_orthocenter
+fof(orthocenter_perp_2,axiom,
+    ! [A,B,C,H] :
+      ( ( perpendicular(A,H,B,C) & perpendicular(B,H,C,A) & not_collinear(A,B,C) & not_equal(C,H) )
+     => perpendicular(C,H,A,B) ) ).
+
+
+%----- Congruent and similar triangles (1)
+% formerly ax_congruent_triangles_circular
+fof(cgt_perm_1,axiom,
+    ![X,Y,Z,U,V,W]: (congruentTriangles(X,Y,Z,U,V,W) => congruentTriangles(Z,X,Y,W,U,V)) ).
+
+
+%----- Symmetries and permutations (20)
+fof(coll_perm_1,axiom,
+    ! [A,B,C] : ( collinear(A,B,C) => collinear(A,C,B) ) ).
+
+fof(coll_perm_2,axiom,
+    ! [A,B,C] : ( collinear(A,B,C) => collinear(B,A,C) ) ).
+
+% formerly mid_sym
+fof(mid_perm,axiom,
+    ! [M,A,B] : ( midpoint(M,A,B) => midpoint(M,B,A) ) ).
+
+% formerly concyclic_perm_1
+fof(cyc_perm_1,axiom,
+    ! [X,A,B,C] : ( concyclic(X,A,B,C) => concyclic(X,B,A,C) ) ).
+
+% formerly concyclic_perm_2
+fof(cyc_perm_2,axiom,
+    ! [X,A,B,C] : ( concyclic(X,A,B,C) => concyclic(X,A,C,B) ) ).
+
+% formerly circumcenter_perm_1
+fof(circ_perm_1,axiom,
+    ! [O,A,B,C] : ( circumcenter(O,A,B,C) => circumcenter(O,B,A,C) ) ).
+
+% formerly circumcenter_perm_2
+fof(circ_perm_2,axiom,
+    ! [O,A,B,C] : ( circumcenter(O,A,B,C) => circumcenter(O,A,C,B) ) ).
+
+% formerly diff_sym
+fof(diff_perm,axiom,
+    ! [A,B] : ( not_equal(A,B) => not_equal(B,A) ) ).
+
+% formerly sym_ncoll_0
+fof(ncoll_perm_1,axiom,
+    ! [A,B,C] : ( not_collinear(A,B,C) => not_collinear(B,A,C) ) ).
+
+% formerly sym_ncoll_1
+fof(ncoll_perm_2,axiom,
+    ! [A,B,C] : ( not_collinear(A,B,C) => not_collinear(A,C,B) ) ).
+
+% formerly ncoll4_sym_0
+fof(ncoll4_perm_1,axiom,
+    ! [A,B,C,D] : ( not_collinear4(A,B,C,D) => not_collinear4(B,A,C,D) ) ).
+
+% formerly ncoll4_sym_1
+fof(ncoll4_perm_2,axiom,
+    ! [A,B,C,D] : ( not_collinear4(A,B,C,D) => not_collinear4(B,C,D,A) ) ).
+
+% formerly sym_npara_0
+fof(npara_perm_1,axiom,
+    ! [A,B,C,D] : ( not_parallel(A,B,C,D) => not_parallel(B,A,C,D) ) ).
+
+% formerly sym_npara_1
+fof(npara_perm_2,axiom,
+    ! [A,B,C,D] : ( not_parallel(A,B,C,D) => not_parallel(C,D,A,B) ) ).
+
+% formerly sym_nperp_1
+fof(nperp_perm,axiom,
+    ! [A,B,C,D] : ( not_perpendicular(A,B,C,D) => not_perpendicular(C,D,A,B) ) ).
+
+% formerly sym_same_betweenness_0
+fof(sbet_perm_1,axiom,
+    ! [A,B,C,D,E,F] : ( sameBetweenness(A,B,C,D,E,F) => sameBetweenness(C,B,A,D,E,F) ) ).
+
+% formerly sym_same_betweenness_1
+fof(sbet_perm_2,axiom,
+    ! [A,B,C,D,E,F] : ( sameBetweenness(A,B,C,D,E,F) => sameBetweenness(A,B,C,F,E,D) ) ).
+
+% formerly ax_nosides_sym_r
+fof(nos_perm_2,axiom,
+    ![X,Y,Z,U]: (not_opposite_sides(X,Y,Z,U) => not_opposite_sides(Y,X,U,Z)) ).
+
+% formerly ax_congruent_triangles_sym
+fof(cgt_perm_2,axiom,
+    ![X,Y,Z,U,V,W]: (congruentTriangles(X,Y,Z,U,V,W) => congruentTriangles(U,V,W,X,Y,Z)) ).
+
+% formerly imo_foot_sym
+fof(foot_perm,axiom,
+    ! [X,Y,U,Z] : ( foot(X,Y,U,Z) => foot(X,Y,Z,U) ) ).
+
+
+%----- Non-degeneracy (20)
+% formerly circumcenter_differs_a
+fof(diff_of_circ_1,axiom,
+    ! [O,A,B,C] : ( ( circumcenter(O,A,B,C) & not_collinear(A,B,C) ) => not_equal(O,A) ) ).
+
+% formerly circumcenter_differs_b
+fof(diff_of_circ_2,axiom,
+    ! [O,A,B,C] : ( ( circumcenter(O,A,B,C) & not_collinear(A,B,C) ) => not_equal(O,B) ) ).
+
+% formerly circumcenter_differs_c
+fof(diff_of_circ_3,axiom,
+    ! [O,A,B,C] : ( ( circumcenter(O,A,B,C) & not_collinear(A,B,C) ) => not_equal(O,C) ) ).
+
+% formerly ncoll_diff_1
+fof(diff_of_ncoll_1,axiom,
+    ! [A,B,C] :
+      ( not_collinear(A,B,C)
+     => not_equal(A,B) ) ).
+
+% formerly ncoll_diff_2
+fof(diff_of_ncoll_2,axiom,
+    ! [A,B,C] :
+      ( not_collinear(A,B,C)
+     => not_equal(A,C) ) ).
+
+% formerly ncoll_diff_3
+fof(diff_of_ncoll_3,axiom,
+    ! [A,B,C] :
+      ( not_collinear(A,B,C)
+     => not_equal(B,C) ) ).
+
+% formerly ncoll_of_perpendicular
+fof(ncoll_of_perp,axiom,
+    ! [A,B,C] : ( ( perpendicular(A,B,B,C) & not_equal(A,B) & not_equal(B,C) ) => not_collinear(A,B,C) ) ).
+
+% formerly ncoll4_from_acd
+fof(ncoll4_of_acd,axiom,
+    ! [A,B,C,D] : ( not_collinear(A,C,D) => not_collinear4(A,B,C,D) ) ).
+
+% formerly ncoll_not_parallel
+fof(npara_of_ncoll,axiom,
+    ! [A,B,C] : ( not_collinear(A,B,C) => not_parallel(A,B,A,C) ) ).
+
+% formerly ax_bet_strict_distinct1
+fof(diff_of_bet_1,axiom,
+    ![X,Y,Z]: (between(X,Y,Z) => (not_equal(X,Y))) ).
+
+% formerly ax_bet_strict_distinct2
+fof(diff_of_bet_2,axiom,
+    ![X,Y,Z]: (between(X,Y,Z) => (not_equal(X,Z))) ).
+
+% formerly ax_col9
+fof(ncoll_of_coll,axiom,
+    ![A,B,C,D]: ((not_collinear(A,B,C) & collinear(A,B,D) & not_equal(A,D)) => not_collinear(A,D,C)) ).
+
+% formerly imo_off_line_differ
+fof(diff_off_line,axiom,
+    ! [X,A,B,C] : ( ( collinear(X,B,C) & not_collinear(A,B,C) ) => not_equal(X,A) ) ).
+
+% formerly imo_tangent_off_circle
+fof(diff_of_tangent,axiom,
+    ! [O,C,S,X] : ( ( perpendicular(O,C,C,S) & congruent(O,X,O,C) & not_equal(X,C) ) => not_equal(S,X) ) ).
+
+% formerly imo_on_circle_not_center
+fof(diff_of_on_circle,axiom,
+    ! [O,A,X] : ( ( congruent(O,X,O,A) & not_equal(O,A) ) => not_equal(O,X) ) ).
+
+% formerly imo_feet_circle_off_side
+fof(ncoll_of_feet_circle,axiom,
+    ! [A,B,C,O,M,N,R] :
+      ( ( midpoint(O,B,C) & congruent(O,M,O,B) & congruent(O,N,O,B) & between(A,M,B) & between(A,N,C)
+        & concyclic(R,A,M,N) )
+     => not_collinear(R,B,C) ) ).
+
+% formerly imo_equidistant_differs
+fof(diff_of_equidistant,axiom,
+    ! [R,M,N] : ( ( congruent(R,M,R,N) & not_equal(M,N) ) => not_equal(R,M) ) ).
+
+% formerly imo_midpoints_differ
+fof(diff_of_mids,axiom,
+    ! [M,K,P,Q,B] : ( ( midpoint(M,P,Q) & midpoint(K,P,B) & not_equal(Q,B) ) => not_equal(M,K) ) ).
+
+% formerly imo_lines_meet_once
+fof(ncoll_lines_meet_once,axiom,
+    ! [Z,X,Y,B,C,P] :
+      ( ( collinear(Z,X,Y) & collinear(Z,B,C) & collinear(P,X,Y) & not_equal(P,Z) & not_collinear(X,B,C) & not_equal(X,Y) )
+     => not_collinear(P,B,C) ) ).
+
+% formerly imo_midpoint_ends_differ
+fof(diff_of_mid_ends,axiom,
+    ! [M,A,B] : ( ( midpoint(M,A,B) & not_equal(M,A) ) => not_equal(A,B) ) ).
+
+
+%----- Lengths and ratios (3)
+% formerly ax_midpoint_twice
+fof(congruent_of_mid_halves,axiom,
+    ![X,Y,Z,U,V,W] : ((midpoint(Y,X,Z) & midpoint(V,U,W) & congruent(X,Z,U,W)) => congruent(X,Y,U,V)) ).
+
+% formerly imo_perp_bisector
+fof(congruent_of_perp_bisector,axiom,
+    ! [A,S,F,B,J] :
+      ( ( midpoint(F,A,S)
+        & collinear(F,B,J)
+        & perpendicular(A,F,B,J)
+        & not_equal(B,J) )
+     => congruent(J,A,J,S) ) ).
+
+% formerly imo_perp_through_center
+fof(congruent_of_perp_center,axiom,
+    ! [O,K,L,M] : ( ( congruent(O,K,O,L) & perpendicular(K,L,O,M) ) => congruent(M,K,M,L) ) ).
+
+
+%----- Midpoints, parallelograms, quadrilaterals (2)
+% formerly parallelogram_quadrilateral
+fof(quad_of_pgram,axiom,
+    ![A,B,C,D]: (parallelogram(A,B,C,D) => quadrilateral(A,B,C,D)) ).
+
+% formerly imo_equidistant_foot_midpoint
+fof(mid_of_equidistant_foot,axiom,
+    ! [J,M,B,C,S,T] :
+      ( ( foot(M,J,B,C)
+        & congruent(J,S,J,T)
+        & collinear(S,B,C)
+        & collinear(T,B,C)
+        & not_equal(S,T) )
+     => midpoint(M,S,T) ) ).
+
+
+%----- Circles (2)
+% formerly concyclic_swap
+fof(cyc_swap,axiom,
+    ! [X,A,B,C] : ( ( concyclic(X,A,B,C) & not_collinear(A,B,C) & not_collinear(X,B,C) ) => concyclic(A,X,B,C) ) ).
+
+% formerly concyclic_trans
+fof(cyc_trans,axiom,
+    ! [D,E,A,B,C] : ( ( concyclic(D,A,B,C) & concyclic(E,A,B,C) & not_collinear(A,B,C) & not_collinear(A,B,D) )
+                      => concyclic(E,A,B,D) ) ).
+
+
+%----- Definitions: midpoint: elimination (1)
+% formerly r56_midpoint_coll_properties
+% formerly midpoint_elim_2
+fof(mid_elim_2,axiom,
+    ! [M,A,B] :
+      ( ( midpoint(M,A,B)
+        & (not_equal(A,B)) )
+     => ( (collinear(B,M,A)) ) ) ).
+
+
+%----- Definitions: foot: introduction (1)
+% formerly foot_intro
+fof(foot_intro,axiom,
+    ! [X,Y,U,Z] : ( ( collinear(X,U,Z) & perpendicular(X,Y,U,Z) & not_equal(X,Y) & not_equal(U,Z) ) => foot(X,Y,U,Z) ) ).
+
+
+%----- Definitions: foot: elimination (1)
+% formerly foot_def
+fof(foot_elim,axiom,
+    ! [X,Y,U,Z] : ( ( foot(X,Y,U,Z) & not_equal(X,Y) & not_equal(U,Z) )
+                    => perpendicular(X,Y,U,Z) ) ).
+
+
+%----- Definitions: concyclic: elimination (2)
+% formerly concyclic_not_collinear
+% formerly concyclic_elim_5
+fof(cyc_elim_5,axiom,
+    ! [X,A,B,C] : ( ( concyclic(X,A,B,C) & not_equal(A,B) & not_equal(A,C) & not_equal(B,C) ) => not_collinear(A,B,C) ) ).
+
+% formerly concyclic_not_collinear_2
+% formerly concyclic_elim_6
+fof(cyc_elim_6,axiom,
+    ! [X,A,B,C] : ( ( concyclic(X,A,B,C) & not_collinear(A,B,C) & not_equal(X,A) & not_equal(X,B) )
+                    => not_collinear(X,A,B) ) ).
+
+
+%----- Definitions: triangleNdg: introduction (1)
+% formerly tri_intro
+% formerly triangle_intro
+fof(tri_intro,axiom, ![A,B,C]: (not_collinear(A,B,C) => triangleNdg(A,B,C)) ).
+
+
+%----- Definitions: triangleNdg: elimination (1)
+% formerly triangle_not_collinear
+% formerly triangle_elim
+fof(tri_elim,axiom,
+    ![A,B,C]: (triangleNdg(A,B,C) => not_collinear(A,B,C)) ).
+
+
+%----- Definitions: isoscelesStrict: introduction (1)
+% formerly iso_intro
+% formerly isosceles_intro
+fof(iso_intro,axiom, ![X,Y,Z]: ((congruent(X,Y,Y,Z) & not_collinear(X,Y,Z)) => isoscelesStrict(X,Y,Z)) ).
+
+
+%----- Definitions: isoscelesStrict: elimination (1)
+% formerly ax_isosceles_destruct
+% formerly isosceles_elim
+fof(iso_elim,axiom,
+    ![X,Y,Z]: (isoscelesStrict(X,Y,Z) => congruent(X,Y,Y,Z)) ).
+
+
+%----- Definitions: rightAngle: introduction (1)
+% formerly rt_intro
+% formerly right_angle_intro
+fof(rt_intro,axiom, ![X,Y,Z]: ((perpendicular(X,Y,Y,Z) & not_equal(X,Y) & not_equal(Y,Z)) => rightAngle(X,Y,Z)) ).
+
+
+%----- Definitions: rightAngle: elimination (1)
+% formerly right_angle_perpendicular
+% formerly right_angle_elim
+fof(rt_elim,axiom,
+    ![X,Y,Z]: ((rightAngle(X,Y,Z) & not_equal(X,Y) & not_equal(Y,Z)) => perpendicular(X,Y,Y,Z)) ).
+
+
+%----- Definitions: quadrilateral: introduction (1)
+% formerly quad_intro
+% formerly quadrilateral_intro
+fof(quad_intro,axiom, ![X,Y,Z,U]: ((not_collinear(X,Y,Z) & not_collinear(Y,Z,U) & not_collinear(Z,U,X) & not_collinear(U,X,Y)) => quadrilateral(X,Y,Z,U)) ).
+
+
+%----- Definitions: quadrilateral: elimination (4)
+% formerly ax_quadrilateral_def_1
+% formerly quadrilateral_elim_1
+fof(quad_elim_1,axiom,
+    ![X,Y,Z,U] : (quadrilateral(X,Y,Z,U) => not_collinear(X,Y,Z)) ).
+
+% formerly ax_quadrilateral_def_2
+% formerly quadrilateral_elim_2
+fof(quad_elim_2,axiom,
+    ![X,Y,Z,U] : (quadrilateral(X,Y,Z,U) => not_collinear(Y,Z,U)) ).
+
+% formerly ax_quadrilateral_def_3
+% formerly quadrilateral_elim_3
+fof(quad_elim_3,axiom,
+    ![X,Y,Z,U] : (quadrilateral(X,Y,Z,U) => not_collinear(Z,U,X)) ).
+
+% formerly ax_quadrilateral_def_4
+% formerly quadrilateral_elim_4
+fof(quad_elim_4,axiom,
+    ![X,Y,Z,U] : (quadrilateral(X,Y,Z,U) => not_collinear(U,X,Y)) ).
+
+
+%----- Definitions: parallelogram: introduction (1)
+% formerly pgram_intro
+% formerly parallelogram_intro
+fof(pgram_intro,axiom,
+    ![A,B,C,D]: ((parallel(A,B,C,D) & parallel(A,D,B,C) & not_collinear(A,B,C)) => parallelogram(A,B,C,D)) ).
+
+
+%----- Definitions: parallelogram: elimination (2)
+% formerly parallelogram_parallel_1
+% formerly parallelogram_elim_1
+fof(pgram_elim_1,axiom,
+    ![A,B,C,D]: (parallelogram(A,B,C,D) => parallel(A,B,C,D)) ).
+
+% formerly parallelogram_parallel_2
+% formerly parallelogram_elim_2
+fof(pgram_elim_2,axiom,
+    ![A,B,C,D]: (parallelogram(A,B,C,D) => parallel(A,D,B,C)) ).
+
+
+%----- Definitions: rectangle: introduction (1)
+% from: added
+% formerly rect_intro
+% formerly rectangle_intro
+fof(rect_intro,axiom,
+    ![A,B,C,D]: ((parallelogram(A,B,C,D) & perpendicular(A,B,B,C)) => rectangle(A,B,C,D)) ).
+
+
+%----- Definitions: rectangle: elimination (2)
+% formerly rectangle_parallelogram
+% formerly rectangle_elim_1
+fof(rect_elim_1,axiom,
+    ![A,B,C,D]: (rectangle(A,B,C,D) => parallelogram(A,B,C,D)) ).
+
+% formerly rectangle_perpendicular
+% formerly rectangle_elim_2
+fof(rect_elim_2,axiom,
+    ![A,B,C,D]: (rectangle(A,B,C,D) => perpendicular(A,B,B,C)) ).
+
+
+%----- Definitions: square: introduction (1)
+% from: added
+% formerly sq_intro
+% formerly square_intro
+fof(sq_intro,axiom,
+    ![A,B,C,D]: ((rectangle(A,B,C,D) & congruent(A,B,B,C)) => square(A,B,C,D)) ).
+
+
+%----- Definitions: square: elimination (2)
+% formerly ax_square_rectangle
+% formerly square_elim_1
+fof(sq_elim_1,axiom,
+    ![A,B,C,D]: (square(A,B,C,D) => rectangle(A,B,C,D)) ).
+
+% formerly ax_square_cong
+% formerly square_elim_2
+fof(sq_elim_2,axiom,
+    ![A,B,C,D]: (square(A,B,C,D) => congruent(A,B,B,C)) ).
+
+
+%----- Definitions: between_4: introduction (1)
+% formerly bet4_intro
+% formerly between_4_intro
+fof(bet4_intro,axiom, ![X,Y,Z,U]: ((between(X,Y,Z) & between(X,Y,U) & between(X,Z,U) & between(Y,Z,U)) => between_4(X,Y,Z,U)) ).
+
+
+%----- Definitions: between_4: elimination (4)
+% formerly ax_bet_strict4_1
+% formerly between_4_elim_1
+fof(bet4_elim_1,axiom,
+    ![X,Y,Z,U]: (between_4(X,Y,Z,U) => between(X,Y,Z)) ).
+
+% formerly ax_bet_strict4_2
+% formerly between_4_elim_2
+fof(bet4_elim_2,axiom,
+    ![X,Y,Z,U]: (between_4(X,Y,Z,U) => between(X,Y,U)) ).
+
+% formerly ax_bet_strict4_3
+% formerly between_4_elim_3
+fof(bet4_elim_3,axiom,
+    ![X,Y,Z,U]: (between_4(X,Y,Z,U) => between(X,Z,U)) ).
+
+% formerly ax_bet_strict4_4
+% formerly between_4_elim_4
+fof(bet4_elim_4,axiom,
+    ![X,Y,Z,U]: (between_4(X,Y,Z,U) => between(Y,Z,U)) ).
+
+
+%----- Definitions: sameBetweenness: introduction (2)
+% formerly sbet_intro_1
+% formerly same_betweenness_intro_1
+fof(sbet_intro_1,axiom,
+    ! [A,B,C,D,E,F] : ( ( between(A,B,C) & between(D,E,F) ) => sameBetweenness(A,B,C,D,E,F) ) ).
+
+% formerly sbet_intro_2
+% formerly same_betweenness_intro_2
+fof(sbet_intro_2,axiom,
+    ! [A,B,C,D,E,F] : ( ( collinear(A,B,C) & collinear(D,E,F) & not_between(A,B,C) & not_between(D,E,F)
+                        & not_equal(A,B) & not_equal(B,C) & not_equal(D,E) & not_equal(E,F) ) => sameBetweenness(A,B,C,D,E,F) ) ).
+
+
+%----- Definitions: sameBetweenness: elimination (4)
+% formerly same_betweenness_between_1
+% formerly same_betweenness_elim_1
+fof(sbet_elim_1,axiom,
+    ! [A,B,C,D,E,F] : ( ( sameBetweenness(A,B,C,D,E,F) & between(A,B,C) & collinear(D,E,F) ) => between(D,E,F) ) ).
+
+% formerly same_betweenness_between_2
+% formerly same_betweenness_elim_2
+fof(sbet_elim_2,axiom,
+    ! [A,B,C,D,E,F] : ( ( sameBetweenness(A,B,C,D,E,F) & between(D,E,F) & collinear(A,B,C) ) => between(A,B,C) ) ).
+
+% formerly same_betweenness_not_between_1
+% formerly same_betweenness_elim_3
+fof(sbet_elim_3,axiom,
+    ! [A,B,C,D,E,F] : ( ( sameBetweenness(A,B,C,D,E,F) & not_between(A,B,C) & collinear(A,B,C) & not_equal(A,B) & not_equal(B,C) ) => not_between(D,E,F) ) ).
+
+% formerly same_betweenness_not_between_2
+% formerly same_betweenness_elim_4
+fof(sbet_elim_4,axiom,
+    ! [A,B,C,D,E,F] : ( ( sameBetweenness(A,B,C,D,E,F) & not_between(D,E,F) & collinear(D,E,F) & not_equal(D,E) & not_equal(E,F) ) => not_between(A,B,C) ) ).
+
+
+%----- Definitions: congruentTriangles: introduction (1)
+% formerly ax_congruent_triangles_sss
+% formerly congruent_triangles_intro
+fof(cgt_intro,axiom,
+    ![X,Y,Z,U,V,W]: ((not_collinear(X,Y,Z) & congruent(X,Y,U,V) & congruent(Y,Z,V,W) & congruent(Z,X,W,U)) => congruentTriangles(X,Y,Z,U,V,W)) ).
+
+
+%----- Definitions: congruentTriangles: elimination (3)
+% formerly ax_congruent_triangles_destruct1
+% formerly congruent_triangles_elim_1
+fof(cgt_elim_1,axiom,
+    ![U,V,W,X,Y,Z]: (congruentTriangles(U,V,W,X,Y,Z) => congruent(U,V,X,Y)) ).
+
+% formerly ax_congruent_triangles_destruct2
+% formerly congruent_triangles_elim_2
+fof(cgt_elim_2,axiom,
+    ![U,V,W,X,Y,Z]: (congruentTriangles(U,V,W,X,Y,Z) => congruent(U,W,X,Z)) ).
+
+% formerly ax_congruent_triangles_destruct3
+% formerly congruent_triangles_elim_3
+fof(cgt_elim_3,axiom,
+    ![U,V,W,X,Y,Z]: (congruentTriangles(U,V,W,X,Y,Z) => congruent(V,W,Y,Z)) ).
+
+
+%----- Definitions: similarTriangles: elimination (1)
+% formerly similar_not_collinear
+% formerly similar_triangles_elim_3
+fof(sim_elim_3,axiom,
+    ! [A,B,C,P,Q,R] : ( similarTriangles(A,B,C,P,Q,R) => not_collinear(A,B,C) ) ).

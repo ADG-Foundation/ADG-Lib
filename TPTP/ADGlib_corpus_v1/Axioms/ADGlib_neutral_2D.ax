@@ -1,0 +1,209 @@
+%------------------------------------------------------------------------------
+% File     : ADGlib_neutral_2D.ax (2026-12-17)
+% Content  : 34 axioms, included by every conjecture,
+%            valid in neutral plane geometry (no parallel postulate), but not in higher dimension.
+%            Split on 2026-12-17 from ADGlib.ax and ADGlib_definitions.ax by tools/split_adglib_by_geometry.py.
+%            An axiom is neutral if it holds in the hyperbolic plane and uses only points and their
+%            predicates; it holds in any dimension if it holds in Euclidean 3-space and uses no planar
+%            notion (orientation, directed angles, signed areas, directly/oppositely similar or congruent
+%            triangles). The axioms on numbers (length, ratio, times, signed ratio, signed area, numeric
+%            constants) are Euclidean, since the arithmetization needs the parallel postulate; so are
+%            directions, directed angles, angle constants and vectors. The category and the evidence
+%            (model checking in the Euclidean plane, Euclidean 3-space and the hyperbolic plane) of every
+%            axiom are in axiom_categories.tsv.
+%------------------------------------------------------------------------------
+
+%----- Betweenness and orientation (5)
+% formerly isosceles_apex_side
+fof(ss_of_iso_apex,axiom,
+    ![A,B,C,E]: ((congruent(B,A,B,C) & perpendicular(A,E,A,C) & not_equal(A,C)) => sameSide(A,E,B,C)) ).
+
+% formerly same_orientation_trans
+fof(sor_trans,axiom,
+    ![A,B,C,D,E,F,G,H,I]: ((sameOrientation(A,B,C,D,E,F) & sameOrientation(D,E,F,G,H,I)) => sameOrientation(A,B,C,G,H,I)) ).
+
+% formerly imo_orientation_segment_1
+fof(sor_of_bet_1,axiom,
+    ! [X,P,Y,Z] : ( ( between(X,P,Y) & not_collinear(X,Y,Z) ) => sameOrientation(X,P,Z,X,Y,Z) ) ).
+
+% formerly imo_orientation_along_line
+fof(sor_along_line,axiom,
+    ! [A,B,C,R,K] :
+      ( ( sameOrientation(A,B,R,A,R,C) & collinear(K,A,R) & not_equal(K,A) & not_collinear(A,B,K)
+        & not_collinear(A,K,C) )
+     => sameOrientation(A,B,K,A,K,C) ) ).
+
+% formerly imo_opposite_side
+fof(sor_of_opposite_side,axiom,
+    ! [A,P,M,X,Y] : ( ( between(A,P,M) & collinear(P,X,Y) & not_collinear(X,Y,A) ) => sameOrientation(X,Y,M,Y,X,A) ) ).
+
+
+%----- Symmetries and permutations (4)
+% formerly sym_similar_triangles_directly_1
+fof(simd_perm_2,axiom,
+    ! [A,B,C,D,E,F] : ( similarTrianglesDirectly(A,B,C,D,E,F) => similarTrianglesDirectly(B,C,A,E,F,D) ) ).
+
+% formerly sym_same_orientation_0
+fof(sor_perm_1,axiom,
+    ! [A,B,C,D,E,F] : ( sameOrientation(A,B,C,D,E,F) => sameOrientation(B,C,A,D,E,F) ) ).
+
+% formerly sym_same_orientation_2
+fof(sor_perm_3,axiom,
+    ! [A,B,C,D,E,F] : ( sameOrientation(A,B,C,D,E,F) => sameOrientation(D,E,F,A,B,C) ) ).
+
+% formerly sym_same_orientation_3
+fof(sor_perm_4,axiom,
+    ! [A,B,C,D,E,F] : ( sameOrientation(A,B,C,D,E,F) => sameOrientation(A,C,B,D,F,E) ) ).
+
+
+%----- Non-degeneracy (4)
+% formerly same_orientation_ncoll_0
+fof(ncoll_of_sor_1,axiom,
+    ! [A,B,C,X,Y,Z] : ( sameOrientation(A,B,C,X,Y,Z) => not_collinear(A,B,C) ) ).
+
+% formerly imo_two_reflections_differ
+fof(diff_of_reflections,axiom,
+    ! [A,S,T,F,G,B,C,J] :
+      ( ( midpoint(F,A,S)
+        & midpoint(G,A,T)
+        & collinear(F,B,J)
+        & collinear(G,C,J)
+        & perpendicular(A,F,B,J)
+        & perpendicular(A,G,C,J)
+        & not_collinear(B,C,J) )
+     => not_equal(S,T) ) ).
+
+% formerly imo_chords_interior_point
+fof(diff_of_chords,axiom,
+    ! [O,A,B,C,P,K,L] :
+      ( ( circumcenter(O,A,B,C)
+        & sameOrientation(A,B,P,A,B,C)
+        & sameOrientation(B,C,P,A,B,C)
+        & sameOrientation(C,A,P,A,B,C)
+        & collinear(K,A,P) & congruent(O,K,O,A) & not_equal(K,A)
+        & collinear(L,B,P) & congruent(O,L,O,A) & not_equal(L,B) )
+     => not_equal(K,L) ) ).
+
+% formerly imo_feet_differ
+fof(diff_of_feet,axiom,
+    ! [A,B,C,D,P,Q] : ( ( foot(P,D,B,C) & foot(Q,D,C,A) & not_collinear(A,B,C) & not_equal(D,C) ) => not_equal(P,Q) ) ).
+
+
+%----- Definitions: sameSide: introduction (1)
+% formerly ss_intro
+% formerly same_side_intro
+fof(ss_intro,axiom, ![X,Y,P,Q]: (sameOrientation(P,X,Y,Q,X,Y) => sameSide(X,Y,P,Q)) ).
+
+
+%----- Definitions: sameSide: elimination (1)
+% formerly same_side_same_orientation
+% formerly same_side_elim
+fof(ss_elim,axiom,
+    ![X,Y,P,Q]: (sameSide(X,Y,P,Q) => sameOrientation(P,X,Y,Q,X,Y)) ).
+
+
+%----- Definitions: oppositeSides: introduction (1)
+% formerly os_intro
+% formerly opposite_sides_intro
+fof(os_intro,axiom, ![X,Y,P,Q]: (sameOrientation(P,X,Y,Q,Y,X) => oppositeSides(X,Y,P,Q)) ).
+
+
+%----- Definitions: oppositeSides: elimination (1)
+% formerly opposite_sides_same_orientation
+% formerly opposite_sides_elim
+fof(os_elim,axiom,
+    ![X,Y,P,Q]: (oppositeSides(X,Y,P,Q) => sameOrientation(P,X,Y,Q,Y,X)) ).
+
+
+%----- Definitions: congruentTrianglesDirectly: introduction (1)
+% formerly cgd_intro
+% formerly congruent_triangles_directly_intro
+fof(cgd_intro,axiom,
+    ! [A,B,C,P,Q,R] : ( ( congruent(A,B,P,Q) & congruent(B,C,Q,R) & congruent(C,A,R,P) & sameOrientation(A,B,C,P,Q,R) ) => congruentTrianglesDirectly(A,B,C,P,Q,R) ) ).
+
+
+%----- Definitions: congruentTrianglesDirectly: elimination (5)
+% formerly congruent_triangles_directly_cong_1
+% formerly congruent_triangles_directly_elim_1
+fof(cgd_elim_1,axiom, ! [A,B,C,P,Q,R] : ( congruentTrianglesDirectly(A,B,C,P,Q,R) => congruent(A,B,P,Q) ) ).
+
+% formerly congruent_triangles_directly_cong_2
+% formerly congruent_triangles_directly_elim_2
+fof(cgd_elim_2,axiom, ! [A,B,C,P,Q,R] : ( congruentTrianglesDirectly(A,B,C,P,Q,R) => congruent(B,C,Q,R) ) ).
+
+% formerly congruent_triangles_directly_cong_3
+% formerly congruent_triangles_directly_elim_3
+fof(cgd_elim_3,axiom, ! [A,B,C,P,Q,R] : ( congruentTrianglesDirectly(A,B,C,P,Q,R) => congruent(C,A,R,P) ) ).
+
+% formerly congruent_triangles_directly_orientation
+% formerly congruent_triangles_directly_elim_4
+fof(cgd_elim_4,axiom, ! [A,B,C,P,Q,R] : ( congruentTrianglesDirectly(A,B,C,P,Q,R) => sameOrientation(A,B,C,P,Q,R) ) ).
+
+% from: added
+% formerly congruent_triangles_directly_congruent_triangles
+% formerly congruent_triangles_directly_elim_5
+fof(cgd_elim_5,axiom,
+    ![A,B,C,D,E,F]: (congruentTrianglesDirectly(A,B,C,D,E,F) => congruentTriangles(A,B,C,D,E,F)) ).
+
+
+%----- Definitions: congruentTrianglesOppositely: introduction (1)
+% formerly cgr_intro
+% formerly congruent_triangles_oppositely_intro
+fof(cgr_intro,axiom,
+    ! [A,B,C,P,Q,R] : ( ( congruent(A,B,P,Q) & congruent(B,C,Q,R) & congruent(C,A,R,P) & sameOrientation(A,B,C,P,R,Q) ) => congruentTrianglesOppositely(A,B,C,P,Q,R) ) ).
+
+
+%----- Definitions: congruentTrianglesOppositely: elimination (4)
+% formerly congruent_triangles_oppositely_cong_1
+% formerly congruent_triangles_oppositely_elim_1
+fof(cgr_elim_1,axiom, ! [A,B,C,P,Q,R] : ( congruentTrianglesOppositely(A,B,C,P,Q,R) => congruent(A,B,P,Q) ) ).
+
+% formerly congruent_triangles_oppositely_cong_2
+% formerly congruent_triangles_oppositely_elim_2
+fof(cgr_elim_2,axiom, ! [A,B,C,P,Q,R] : ( congruentTrianglesOppositely(A,B,C,P,Q,R) => congruent(B,C,Q,R) ) ).
+
+% formerly congruent_triangles_oppositely_cong_3
+% formerly congruent_triangles_oppositely_elim_3
+fof(cgr_elim_3,axiom, ! [A,B,C,P,Q,R] : ( congruentTrianglesOppositely(A,B,C,P,Q,R) => congruent(C,A,R,P) ) ).
+
+% formerly congruent_triangles_oppositely_orientation
+% formerly congruent_triangles_oppositely_elim_4
+fof(cgr_elim_4,axiom, ! [A,B,C,P,Q,R] : ( congruentTrianglesOppositely(A,B,C,P,Q,R) => sameOrientation(A,B,C,P,R,Q) ) ).
+
+
+%----- Definitions: similarTrianglesDirectly: introduction (1)
+% formerly similar_similar_triangles_directly
+% formerly similar_triangles_directly_intro
+fof(simd_intro,axiom,
+    ! [A,B,C,P,Q,R] : ( ( similarTriangles(A,B,C,P,Q,R) & sameOrientation(A,B,C,P,Q,R) ) => similarTrianglesDirectly(A,B,C,P,Q,R) ) ).
+
+
+%----- Definitions: similarTrianglesDirectly: elimination (2)
+% from: added
+% formerly similar_triangles_directly_similar
+% formerly similar_triangles_directly_elim_1
+fof(simd_elim_1,axiom,
+    ! [A,B,C,P,Q,R] : ( similarTrianglesDirectly(A,B,C,P,Q,R) => similarTriangles(A,B,C,P,Q,R) ) ).
+
+% formerly similar_triangles_directly_orientation
+% formerly similar_triangles_directly_elim_2
+fof(simd_elim_2,axiom, ! [A,B,C,P,Q,R] : ( similarTrianglesDirectly(A,B,C,P,Q,R) => sameOrientation(A,B,C,P,Q,R) ) ).
+
+
+%----- Definitions: similarTrianglesOppositely: introduction (1)
+% from: added
+% formerly similar_similar_triangles_oppositely
+% formerly similar_triangles_oppositely_intro
+fof(simr_intro,axiom,
+    ! [A,B,C,P,Q,R] : ( ( similarTriangles(A,B,C,P,Q,R) & sameOrientation(A,B,C,P,R,Q) ) => similarTrianglesOppositely(A,B,C,P,Q,R) ) ).
+
+
+%----- Definitions: similarTrianglesOppositely: elimination (2)
+% formerly similar_triangles_oppositely_similar
+% formerly similar_triangles_oppositely_elim_1
+fof(simr_elim_1,axiom,
+    ! [A,B,C,P,Q,R] : ( similarTrianglesOppositely(A,B,C,P,Q,R) => similarTriangles(A,B,C,P,Q,R) ) ).
+
+% formerly similar_triangles_oppositely_orientation
+% formerly similar_triangles_oppositely_elim_2
+fof(simr_elim_2,axiom, ! [A,B,C,P,Q,R] : ( similarTrianglesOppositely(A,B,C,P,Q,R) => sameOrientation(A,B,C,P,R,Q) ) ).

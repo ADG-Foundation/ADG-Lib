@@ -1,0 +1,1889 @@
+%------------------------------------------------------------------------------
+% File     : ADGlib_unused_euclidean.ax (2026-12-17)
+% Content  : 388 axioms, not included by any conjecture,
+%            valid in Euclidean geometry, in any dimension, but not in neutral geometry.
+%            Split on 2026-12-17 from ADGlib_unused.ax by tools/split_adglib_by_geometry.py.
+%            An axiom is neutral if it holds in the hyperbolic plane and uses only points and their
+%            predicates; it holds in any dimension if it holds in Euclidean 3-space and uses no planar
+%            notion (orientation, directed angles, signed areas, directly/oppositely similar or congruent
+%            triangles). The axioms on numbers (length, ratio, times, signed ratio, signed area, numeric
+%            constants) are Euclidean, since the arithmetization needs the parallel postulate; so are
+%            directions, directed angles, angle constants and vectors. The category and the evidence
+%            (model checking in the Euclidean plane, Euclidean 3-space and the hyperbolic plane) of every
+%            axiom are in axiom_categories.tsv.
+%------------------------------------------------------------------------------
+
+%----- Betweenness and orientation (1)
+% unused, from the former unused_ADGlib.ax
+% formerly harmonic_one_inside
+fof(nbet_of_harm,axiom,
+    ! [A,B,C,D] : ( ( harmonic(A,B,C,D) & between(A,C,B) ) => not_between(A,D,B) ) ).
+
+
+%----- Lines (2)
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.021 s
+% formerly r82_para_of_coll_1
+fof(dir_of_coll3_1,axiom,
+    ! [A,B,C] :
+      ( ( (collinear(C,A,B))
+        & (not_equal(A,B))
+        & (not_equal(A,C))
+        & (not_equal(B,C)) )
+     => direction(A,B) = direction(B,C) ) ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.021 s
+% formerly r82_para_of_coll_2
+fof(dir_of_coll3_2,axiom,
+    ! [A,B,C] :
+      ( ( (collinear(C,A,B))
+        & (not_equal(A,B))
+        & (not_equal(A,C))
+        & (not_equal(B,C)) )
+     => direction(A,B) = direction(A,C) ) ).
+
+
+%----- Congruent and similar triangles (3)
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.241 s
+% formerly ax_congruent_triangles_parallelogram
+fof(cgt_of_pgram,axiom,
+    ![X,Y,U,V]: ((not_collinear(V,U,X) & parallel(V,U,X,Y) & parallel(V,Y,U,X)) => congruentTriangles(V,U,X,X,Y,V)) ).
+
+% unused, from the former ADGlib.ax
+% from: added (side ratios)
+% formerly similar_ratio_1
+fof(sim_ratio_1,axiom,
+    ! [A,B,C,P,Q,R] : ( ( similarTriangles(A,B,C,P,Q,R) & not_equal(B,C) & not_equal(Q,R) )
+                        => ratio(length(A,B),length(B,C)) = ratio(length(P,Q),length(Q,R)) ) ).
+
+% formerly ADGlib_provable.ax (moved 2026-12-09): used by proofs; GeoClProver proves it from ADGlib.ax and ADGlib_definitions.ax
+% proved in 0.395 s
+% formerly similar_ratio_2
+fof(sim_ratio_2,axiom,
+    ! [A,B,C,P,Q,R] : ( ( similarTriangles(A,B,C,P,Q,R) & not_equal(C,A) & not_equal(R,P) )
+                        => ratio(length(B,C),length(C,A)) = ratio(length(Q,R),length(R,P)) ) ).
+
+
+%----- Symmetries and permutations (4)
+% unused, from the former ADGlib_area_method.ax
+% nonzero is kept by the sign change
+% formerly nonzero_negate
+fof(nz_of_negate,axiom, ! [X] : ( nonzero(X) => nonzero(negate(X)) ) ).
+
+% unused, from the former unused_ADGlib.ax
+% formerly sym_harmonic_0
+fof(harm_perm_1,axiom,
+    ! [A,B,C,D] : ( harmonic(A,B,C,D) => harmonic(B,A,C,D) ) ).
+
+% unused, from the former unused_ADGlib.ax
+% formerly sym_harmonic_1
+fof(harm_perm_2,axiom,
+    ! [A,B,C,D] : ( harmonic(A,B,C,D) => harmonic(A,B,D,C) ) ).
+
+% unused, from the former unused_ADGlib.ax
+% formerly sym_harmonic_2
+fof(harm_perm_3,axiom,
+    ! [A,B,C,D] : ( harmonic(A,B,C,D) => harmonic(C,D,A,B) ) ).
+
+
+%----- Non-degeneracy (3)
+% unused, from the former ADGlib_area_method.ax
+% nonzero (non-zero and finite) is kept by ratios and products
+% formerly nonzero_ratio
+fof(nz_of_ratio,axiom, ! [X,Y] : ( ( nonzero(X) & nonzero(Y) ) => nonzero(ratio(X,Y)) ) ).
+
+% unused, from the former unused_ADGlib_area_method.ax
+% formerly nonzero_times
+fof(nz_of_times,axiom, ! [X,Y] : ( ( nonzero(X) & nonzero(Y) ) => nonzero(times(X,Y)) ) ).
+
+% unused, from the former ADGlib_area_method.ax
+% the signed ratio of the two parts of a segment divided by a point other than its ends is non-zero (only this
+% form: the general one, for any two parallel segments, made the guarded sign rules fire everywhere and slowed
+% down even Thales from 0.1 s to a timeout)
+% formerly sr_nonzero_parts
+fof(nz_of_sr_parts,axiom, ! [A,B,C] : ( ( collinear(A,B,C) & not_equal(A,B) & not_equal(B,C) )
+    => nonzero(signedRatio(A,B,B,C)) ) ).
+
+
+%----- Lengths and ratios (12)
+% unused, from the former unused_ADGlib.ax
+% Algebra of ratios: X1/Y1 = Z/W1, X2/Y2 = Z/W2 and Y1/Y2 = W1/W2 give X1 = X2 (all denominators non-zero).
+% formerly imo_ratio_cancel
+fof(ratio_cancel,axiom,
+    ! [X11,X12,Y11,Y12,X21,X22,Y21,Y22,Z1,Z2,W11,W12,W21,W22] :
+      ( ( ratio(length(X11,X12),length(Y11,Y12)) = ratio(length(Z1,Z2),length(W11,W12))
+        & ratio(length(X21,X22),length(Y21,Y22)) = ratio(length(Z1,Z2),length(W21,W22))
+        & ratio(length(Y11,Y12),length(Y21,Y22)) = ratio(length(W11,W12),length(W21,W22))
+        & nonzero(length(Y11,Y12)) & nonzero(length(Y21,Y22)) & nonzero(length(W11,W12)) & nonzero(length(W21,W22)) )
+     => length(X11,X12) = length(X21,X22) ) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 5.010 s
+% Algebra of ratios (reverse of ratio_cancel): X1 = X2, X1/Y1 = Z/W1, X2/Y2 = Z/W2 give Y1/Y2 = W1/W2.
+% formerly imo_ratio_cancel_rev
+fof(ratio_cancel_rev,axiom,
+    ! [X11,X12,Y11,Y12,X21,X22,Y21,Y22,Z1,Z2,W11,W12,W21,W22] :
+      ( ( length(X11,X12) = length(X21,X22)
+        & ratio(length(X11,X12),length(Y11,Y12)) = ratio(length(Z1,Z2),length(W11,W12))
+        & ratio(length(X21,X22),length(Y21,Y22)) = ratio(length(Z1,Z2),length(W21,W22))
+        & nonzero(length(X11,X12)) & nonzero(length(Y11,Y12)) & nonzero(length(Y21,Y22)) & nonzero(length(Z1,Z2)) & nonzero(length(W11,W12)) & nonzero(length(W21,W22)) )
+     => ratio(length(Y11,Y12),length(Y21,Y22)) = ratio(length(W11,W12),length(W21,W22)) ) ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.115 s
+% formerly r07_thales_theorem_1_3
+fof(thales_1_3,axiom,
+    ! [A,B,C,D,O] :
+      ( ( direction(A,B) = direction(C,D)
+        & (collinear(C,O,A))
+        & (collinear(D,O,B))
+        & not_collinear(O,A,B)
+        & (not_equal(A,C))
+        & (not_equal(B,D))
+        & (not_equal(C,D))
+        & (not_equal(C,O))
+        & (not_equal(D,O)) )
+     => ratio(length(O,C),length(A,C)) = ratio(length(O,D),length(B,D)) ) ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.497 s
+% formerly r31_denominator_cancelling
+fof(ratio_denom_cancel,axiom,
+    ! [A,B,P,Q,C,D,U,V] :
+      ( ( ratio(length(A,B),length(P,Q)) = ratio(length(C,D),length(U,V))
+        & length(P,Q) = length(U,V)
+        & (not_equal(A,B))
+        & (not_equal(C,D))
+        & (not_equal(P,Q))
+        & (not_equal(U,V)) )
+     => ( length(A,B) = length(C,D) ) ) ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.046 s
+fof(ratio_inv,axiom,
+    ! [X1,X2,Y1,Y2] : ratio(length(Y1,Y2),length(X1,X2)) = reciprocal(ratio(length(X1,X2),length(Y1,Y2))) ).
+
+% unused, from the former unused_ADGlib.ax
+% formerly ratio_one_general
+fof(ratio_one_gen,axiom,
+    ! [X,Y] : ( ratio(X,Y) = one => X = Y ) ).
+
+% unused, from the former ADGlib_area_method.ax
+% formerly ratio_self_general
+fof(ratio_self_gen,axiom,
+    ! [X] : ratio(X,X) = one ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.079 s
+% formerly ratio_swap_means_general
+fof(ratio_swap_means_gen,axiom,
+    ! [X,Y,Z,W] : ( ( ratio(X,Y) = ratio(Z,W) & nonzero(Y) & nonzero(Z) ) => ratio(X,Z) = ratio(Y,W) ) ).
+
+% unused, from the former unused_ADGlib_area_method.ax
+fof(times_assoc,axiom, ! [X,Y,Z] : ( ( nonzero(X) & nonzero(Y) & nonzero(Z) ) => times(times(X,Y),Z) = times(X,times(Y,Z)) ) ).
+
+% unused, from the former unused_ADGlib.ax
+% times_comm, times_assoc moved to ADGlib_area_method.ax (2026-11-22); times_inv kept here: false for a zero ratio
+% times_one moved to ADGlib_area_method.ax (2026-11-22)
+fof(times_inv,axiom, ! [X] : times(X,reciprocal(X)) = one ).
+
+% unused, from the former ADGlib_area_method.ax
+fof(times_one,axiom, ! [X] : times(X,one) = X ).
+
+% unused, from the former ADGlib_area_method.ax
+% a non-zero number times its reciprocal is one (guarded like the sign rules)
+% formerly times_reciprocal
+fof(times_recip,axiom, ! [X] : ( nonzero(X) => times(X,reciprocal(X)) = one ) ).
+
+
+%----- Midpoints, parallelograms, quadrilaterals (11)
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.426 s
+% from: GM
+% formerly ax_converse_midpoint_thm
+fof(midline_converse,axiom,
+    ![X,Y,Z,U,V]: ((midpoint(U,X,Y) & not_collinear(Z,X,Y) & parallel(Y,Z,U,V) & collinear(X,Z,V)) => midpoint(V,X,Z)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.152 s
+% Thales: M on the circle with diameter AC (centre O the midpoint of AC), M != A, C; then AM is perpendicular to MC.
+% formerly imo_thales
+fof(thales_circle_perp,axiom,
+    ! [O,A,C,M] : ( ( midpoint(O,A,C) & congruent(O,M,O,A) & not_equal(M,A) & not_equal(M,C) ) => perpendicular(A,M,M,C) ) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.196 s
+% Point reflection: the line through C and the midpoint F of BD meets the parallel to BC through D
+% at the reflection of C in F.
+% from: added
+% formerly midpoint_reflection
+fof(mid_of_reflection,axiom,
+    ![B,C,D,F,K]: ((midpoint(F,B,D) & parallel(D,K,B,C) & collinear(C,F,K) & not_collinear(B,C,D)) => midpoint(F,C,K)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.341 s
+% the diagonals of a parallelogram bisect each other
+% formerly parallelogram_midpoints
+fof(mid_of_pgram_diags,axiom,
+    ! [A,B,C,D,M] :
+      ( ( parallel(A,B,C,D)
+        & parallel(A,D,B,C)
+        & not_collinear(A,B,C)
+        & midpoint(M,A,C) )
+     => midpoint(M,B,D) ) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.062 s
+% r29: Midpoint is an eqratio
+% Newclid: midp M A B, midp N C D => eqratio M A A B N C C D
+% Relaxed: midp M A B, midp N C D, diff A B, diff C D => eqratio M A A B N C C D
+% (side conditions relaxed)
+% from: Newclid redundant rule
+%%% unused in any proof of Theorems (2026-11-19):
+% formerly r29_midpoint_is_an_eqratio
+fof(mid_eqratio,axiom,
+    ! [M,A,B,N,C,D] :
+      ( ( midpoint(M,A,B)
+        & midpoint(N,C,D)
+        & (not_equal(A,B))
+        & (not_equal(C,D)) )
+     => ( ratio(length(M,A),length(A,B)) = ratio(length(N,C),length(C,D)) ) ) ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.325 s
+% formerly square_cong_2
+fof(sq_congruent_2,axiom,
+    ![A,B,C,D]: (square(A,B,C,D) => congruent(B,C,C,D)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.049 s
+% from: added
+% formerly square_cong_3
+fof(sq_congruent_3,axiom,
+    ![A,B,C,D]: (square(A,B,C,D) => congruent(C,D,D,A)) ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.180 s
+% formerly square_cong_4
+fof(sq_congruent_4,axiom,
+    ![A,B,C,D]: (square(A,B,C,D) => congruent(D,A,A,B)) ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.251 s
+% formerly square_perpendicular_2
+fof(sq_perp_2,axiom,
+    ![A,B,C,D]: (square(A,B,C,D) => perpendicular(B,C,C,D)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.300 s
+% GM: ax_square_right_angles3 (right_angle written as perpendicular)
+% from: GM, modified
+% formerly square_perpendicular_3
+fof(sq_perp_3,axiom,
+    ![A,B,C,D]: (square(A,B,C,D) => perpendicular(C,D,D,A)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.129 s
+% GM: ax_square_right_angles4 (right_angle written as perpendicular)
+% from: GM, modified
+% formerly square_perpendicular_4
+fof(sq_perp_4,axiom,
+    ![A,B,C,D]: (square(A,B,C,D) => perpendicular(D,A,A,B)) ).
+
+
+%----- Circles (4)
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.459 s
+% used by: 2022 P4
+% formerly imo_chords_converse
+fof(cyc_of_chords,axiom,
+    ! [T,C,Q,D,S] :
+      ( ( between(C,T,Q) & between(D,T,S) & ratio(length(T,Q),length(T,D)) = ratio(length(T,S),length(T,C))
+        & not_collinear(C,T,D) )
+     => concyclic(Q,C,D,S) ) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.065 s
+% formerly imo_pedal_ratio_2
+fof(pedal_ratio_2,axiom,
+    ! [A,B,C,D,P,Q] :
+      ( ( concyclic(D,A,B,C) & foot(P,D,B,C) & foot(Q,D,C,A)
+        & not_equal(A,B) & not_equal(D,A) & not_equal(D,B) & not_equal(D,C) )
+     => ratio(length(P,Q),length(B,A)) = ratio(length(D,P),length(D,B)) ) ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.503 s
+% formerly imo_tangent_secant
+fof(tangent_secant_ratio,axiom,
+    ! [O,A,B,C,S] :
+      ( ( perpendicular(O,C,C,S)
+        & circumcenter(O,A,B,C)
+        & collinear(S,A,B)
+        & not_collinear(A,B,C)
+        & not_equal(S,A)
+        & not_equal(S,B) )
+     => ratio(length(S,C),length(S,A)) = ratio(length(S,B),length(S,C)) ) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.063 s
+% r49: Recognize center of circle (cyclic)
+% Newclid: circle O A B C, cyclic A B C D => congruent O A O D
+% Relaxed: circle O A B C, cyclic A B C D, ncoll A B C, diff A D, diff A O, diff B D, diff B O, diff C D, diff C O => congruent O A O D
+% (side conditions relaxed)
+% from: Newclid default rule
+%%% Unused in proved conjectures (2026-11-13)
+% formerly r49_recognize_center_of_circle_cyclic
+fof(cyc_circ_congruent,axiom,
+    ! [O,A,B,C,D] :
+      ( ( (circumcenter(O,A,B,C))
+        & (concyclic(D,A,B,C))
+        & not_collinear(A,B,C)
+        & (not_equal(A,D))
+        & (not_equal(A,O))
+        & (not_equal(B,D))
+        & (not_equal(B,O))
+        & (not_equal(C,D))
+        & (not_equal(C,O)) )
+     => ( length(O,A) = length(O,D) ) ) ).
+
+
+%----- Area method (25)
+% unused, from the former unused_ADGlib.ax
+% harmonic division and signed ratios: (A,B;C,D) = -1 iff AC/CB = -(AD/DB) as signed ratios
+% formerly harmonic_signed_ratio
+fof(sr_of_harm,axiom,
+    ! [A,B,C,D] : ( ( harmonic(A,B,C,D) & not_equal(C,B) & not_equal(D,B) )
+                    => signedRatio(A,C,C,B) = negate(signedRatio(A,D,D,B)) ) ).
+
+% unused, from the former ADGlib_area_method.ax
+% negate: the sign change of a signed ratio; products pull the sign out (orientable rewrite rules)
+fof(negate_negate,axiom, ! [X] : negate(negate(X)) = X ).
+
+% unused, from the former ADGlib_area_method.ax
+% formerly par_from_sr
+fof(pgram_of_sr,axiom, ! [A,B,C,D] : ( ( signedRatio(A,B,D,C) = one & not_collinear(A,B,C) ) => parallelogram(A,B,C,D) ) ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.048 s
+% formerly parallelogram_vector
+fof(sr_of_pgram_sides,axiom,
+    ! [A,B,C,D] :
+      ( ( parallel(A,B,C,D)
+        & parallel(A,D,B,C)
+        & not_collinear(A,B,C) )
+     => signedRatio(A,B,D,C) = one ) ).
+
+% unused, from the former unused_ADGlib.ax
+% formerly signed_ratio_harmonic
+fof(harm_of_sr,axiom,
+    ! [A,B,C,D] : ( ( signedRatio(A,C,C,B) = negate(signedRatio(A,D,D,B)) & collinear(A,B,C) & collinear(A,B,D)
+                      & not_equal(A,B) & not_equal(C,B) & not_equal(D,B) & not_equal(C,D) )
+                    => harmonic(A,B,C,D) ) ).
+
+% unused, from the former unused_ADGlib.ax
+% the same base point: signedRatio(O,A,O,B) = OA/OB, negative iff O is between A and B
+fof(sr_base_between,axiom,
+    ! [O,A,B] : ( between(A,O,B) => signedRatio(O,A,O,B) = negate(ratio(length(O,A),length(O,B))) ) ).
+
+% unused, from the former unused_ADGlib.ax
+fof(sr_base_same_1,axiom,
+    ! [O,A,B] : ( between(O,A,B) => signedRatio(O,A,O,B) = ratio(length(O,A),length(O,B)) ) ).
+
+% unused, from the former unused_ADGlib.ax
+fof(sr_base_same_2,axiom,
+    ! [O,A,B] : ( between(O,B,A) => signedRatio(O,A,O,B) = ratio(length(O,A),length(O,B)) ) ).
+
+% unused, from the former ADGlib_area_method.ax
+% three points on a line: signedRatio(X,Y,Y,Z) = XY/YZ, positive iff Y is between X and Z
+fof(sr_between,axiom,
+    ! [X,Y,Z] : ( between(X,Y,Z) => signedRatio(X,Y,Y,Z) = ratio(length(X,Y),length(Y,Z)) ) ).
+
+% unused, from the former unused_ADGlib.ax
+% midpoints and vector equalities
+fof(sr_midpoint,axiom,
+    ! [M,A,B] : ( ( midpoint(M,A,B) & not_equal(A,B) ) => signedRatio(A,M,M,B) = one ) ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.145 s
+fof(sr_one_swap,axiom,
+    ! [A,B,C,D] :
+      ( ( signedRatio(A,B,D,C) = one
+        & not_equal(D,C)
+        & not_equal(B,C) )
+     => signedRatio(A,D,B,C) = one ) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.083 s
+% Transitivity of equal vectors:
+fof(sr_one_trans,axiom,
+    ! [A,B,C,D,E,F] :
+      ( ( signedRatio(A,B,C,D) = one
+        & signedRatio(C,D,E,F) = one
+        & not_equal(C,D)
+        & not_equal(E,F) )
+     => signedRatio(A,B,E,F) = one ) ).
+
+% unused, from the former unused_ADGlib.ax
+fof(sr_outside_1,axiom,
+    ! [X,Y,Z] : ( between(Y,X,Z) => signedRatio(X,Y,Y,Z) = negate(ratio(length(X,Y),length(Y,Z))) ) ).
+
+% unused, from the former unused_ADGlib.ax
+fof(sr_outside_2,axiom,
+    ! [X,Y,Z] : ( between(X,Z,Y) => signedRatio(X,Y,Y,Z) = negate(ratio(length(X,Y),length(Y,Z))) ) ).
+
+% unused, from the former unused_ADGlib.ax
+% triangles with pairwise parallel sides: the same signed ratio for all sides (homothety or translation)
+fof(sr_parallel_triangles,axiom, ! [A,B,C,X,Y,Z] : ( ( parallel(A,B,X,Y) & parallel(A,C,X,Z) & parallel(B,C,Y,Z)
+    & not_collinear(A,B,C) & not_collinear(X,Y,Z) )
+    => signedRatio(A,C,X,Z) = signedRatio(A,B,X,Y) ) ).
+
+% unused, from the former unused_ADGlib.ax
+% equal multiples of the same vector are equal vectors
+fof(sr_same_vec,axiom, ! [X,Y,Z,W,A,B] : ( ( signedRatio(X,Y,A,B) = signedRatio(Z,W,A,B) & parallel(X,Y,A,B) & parallel(Z,W,A,B)
+    & not_equal(A,B) ) => vec(X,Y) = vec(Z,W) ) ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.054 s
+fof(sr_self,axiom,
+    ! [A,B] : ( not_equal(A,B) => signedRatio(A,B,A,B) = one ) ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.070 s
+fof(sr_thales,axiom,
+    ! [O,A,B,C,D] :
+      ( ( collinear(O,A,B)
+        & collinear(O,C,D)
+        & parallel(A,C,B,D)
+        & not_collinear(O,A,C)
+        & not_equal(O,A)
+        & not_equal(O,B)
+        & not_equal(O,C)
+        & not_equal(O,D) )
+     => signedRatio(O,A,O,B) = signedRatio(O,C,O,D) ) ).
+
+% unused, from the former unused_ADGlib.ax
+% converse of the signed intercept theorem: the homothety with centre T that maps A to A1 maps H to O
+fof(sr_thales_converse,axiom, ! [T,A,A1,H,O] : ( ( collinear(T,A,A1) & parallel(A,H,A1,O)
+    & signedRatio(A,H,A1,O) = signedRatio(T,A,T,A1) & not_equal(T,A1) & not_equal(A1,O) & not_collinear(T,A,H) )
+    => collinear(T,H,O) ) ).
+
+% unused, from the former unused_ADGlib.ax
+%    intersection of the legs and of the diagonals bisects the base); the library has no addition of scalars.
+% signed intercept theorem, parts form: FD/DA = FC/CB for D on FA, C on FB and DC parallel to AB
+fof(sr_thales_parts,axiom, ! [F,D,A,C,B] : ( ( collinear(F,D,A) & collinear(F,C,B) & parallel(D,C,A,B)
+    & not_collinear(F,D,C) & not_equal(D,A) & not_equal(C,B) & not_equal(F,D) & not_equal(F,C) )
+    => signedRatio(F,D,D,A) = signedRatio(F,C,C,B) ) ).
+
+% unused, from the former unused_ADGlib.ax
+fof(sr_vector,axiom,
+    ! [A,B,C,D,M] : ( ( midpoint(M,A,C) & midpoint(M,B,D) & not_equal(D,C) ) => signedRatio(A,B,D,C) = one ) ).
+
+% unused, from the former unused_ADGlib_area_method.ax
+%    nor by the in-parts proofs of Example49, MenelausGen and Ceva, nor by the step proofs of the other in-parts conjectures
+%    (checked 2026-12-06: times_one and r1_1_times_r1_1 were moved back, used by Harmonic step 21)
+fof(times_negate_left,axiom, ! [X,Y] : ( ( nonzero(X) & nonzero(Y) ) => times(negate(X),Y) = negate(times(X,Y)) ) ).
+
+% unused, from the former ADGlib_area_method.ax
+fof(times_negate_right,axiom, ! [X,Y] : ( ( nonzero(X) & nonzero(Y) ) => times(X,negate(Y)) = negate(times(X,Y)) ) ).
+
+% unused, from the former unused_ADGlib_area_method.ax
+fof(vec_null,axiom, ! [A] : vec(A,A) = vzero ).
+
+% unused, from the former unused_ADGlib_area_method.ax
+fof(vplus_zero,axiom, ! [X] : vplus(X,vzero) = X ).
+
+
+%----- Constants: length and ratio values (134)
+% unused, from the former unused_ADGlib_constants.ax
+%    and not by the step proofs of the in-parts conjectures (checked 2026-12-06: r1_1_times_r1_1 and times_one were moved
+%    back, used by Harmonic step 21)
+% formerly constants_0002
+fof(recip_r1_3,axiom, reciprocal(r_1_3) = r_3_1 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% Not used by any proof of Theorems in the final casc run (f639042) nor in the 24-strategy portfolio run (2026-12-04); moved 2026-12-04.
+% formerly constants_0004
+fof(recip_r3_1,axiom, reciprocal(r_3_1) = r_1_3 ).
+
+% unused, from the former ADGlib_constants.ax
+% The ratio lemmas for the length constants l_m_n (formerly ADGlib_lconst.ax, merged 2026-12-03):
+% every instance in which each quantity is length(P,Q) or a length constant, except the one with lengths only
+% (that one is in ADGlib.ax); for ratio_mul at most two constants.  Formerly included only by the conjectures with length constants.
+% formerly nonzero_l_2_1
+fof(nz_l2,axiom, nonzero(l_2_1) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly nonzero_l_8_1
+fof(nz_l8,axiom, nonzero(l_8_1) ).
+
+% unused, from the former ADGlib_constants.ax
+% formerly nonzero_l_16_1
+fof(nz_l16,axiom, nonzero(l_16_1) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.060 s
+% formerly ratio_inv_lc23
+fof(ratio_l2_l2_inv,axiom, ratio(l_2_1,l_2_1) = reciprocal(ratio(l_2_1,l_2_1)) ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.044 s
+% formerly ratio_inv_lc24
+fof(ratio_l3_l2_inv,axiom, ratio(l_3_1,l_2_1) = reciprocal(ratio(l_2_1,l_3_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.059 s
+% formerly ratio_inv_lc25
+fof(ratio_l4_l2_inv,axiom, ratio(l_4_1,l_2_1) = reciprocal(ratio(l_2_1,l_4_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.058 s
+% formerly ratio_inv_lc26
+fof(ratio_l6_l2_inv,axiom, ratio(l_6_1,l_2_1) = reciprocal(ratio(l_2_1,l_6_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.057 s
+% formerly ratio_inv_lc27
+fof(ratio_l8_l2_inv,axiom, ratio(l_8_1,l_2_1) = reciprocal(ratio(l_2_1,l_8_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.060 s
+% formerly ratio_inv_lc28
+fof(ratio_l12_l2_inv,axiom, ratio(l_12_1,l_2_1) = reciprocal(ratio(l_2_1,l_12_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.058 s
+% formerly ratio_inv_lc29
+fof(ratio_l16_l2_inv,axiom, ratio(l_16_1,l_2_1) = reciprocal(ratio(l_2_1,l_16_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.057 s
+% formerly ratio_inv_lc31
+fof(ratio_l2_l3_inv,axiom, ratio(l_2_1,l_3_1) = reciprocal(ratio(l_3_1,l_2_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.025 s
+% formerly ratio_inv_lc32
+fof(ratio_l3_l3_inv,axiom, ratio(l_3_1,l_3_1) = reciprocal(ratio(l_3_1,l_3_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.058 s
+% formerly ratio_inv_lc33
+fof(ratio_l4_l3_inv,axiom, ratio(l_4_1,l_3_1) = reciprocal(ratio(l_3_1,l_4_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.059 s
+% formerly ratio_inv_lc34
+fof(ratio_l6_l3_inv,axiom, ratio(l_6_1,l_3_1) = reciprocal(ratio(l_3_1,l_6_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.061 s
+% formerly ratio_inv_lc35
+fof(ratio_l8_l3_inv,axiom, ratio(l_8_1,l_3_1) = reciprocal(ratio(l_3_1,l_8_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.058 s
+% formerly ratio_inv_lc36
+fof(ratio_l12_l3_inv,axiom, ratio(l_12_1,l_3_1) = reciprocal(ratio(l_3_1,l_12_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.057 s
+% formerly ratio_inv_lc37
+fof(ratio_l16_l3_inv,axiom, ratio(l_16_1,l_3_1) = reciprocal(ratio(l_3_1,l_16_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.058 s
+% formerly ratio_inv_lc39
+fof(ratio_l2_l4_inv,axiom, ratio(l_2_1,l_4_1) = reciprocal(ratio(l_4_1,l_2_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.059 s
+% formerly ratio_inv_lc40
+fof(ratio_l3_l4_inv,axiom, ratio(l_3_1,l_4_1) = reciprocal(ratio(l_4_1,l_3_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.058 s
+% formerly ratio_inv_lc41
+fof(ratio_l4_l4_inv,axiom, ratio(l_4_1,l_4_1) = reciprocal(ratio(l_4_1,l_4_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.058 s
+% formerly ratio_inv_lc42
+fof(ratio_l6_l4_inv,axiom, ratio(l_6_1,l_4_1) = reciprocal(ratio(l_4_1,l_6_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.058 s
+% formerly ratio_inv_lc43
+fof(ratio_l8_l4_inv,axiom, ratio(l_8_1,l_4_1) = reciprocal(ratio(l_4_1,l_8_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.025 s
+% formerly ratio_inv_lc44
+fof(ratio_l12_l4_inv,axiom, ratio(l_12_1,l_4_1) = reciprocal(ratio(l_4_1,l_12_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.057 s
+% formerly ratio_inv_lc45
+fof(ratio_l16_l4_inv,axiom, ratio(l_16_1,l_4_1) = reciprocal(ratio(l_4_1,l_16_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.059 s
+% formerly ratio_inv_lc47
+fof(ratio_l2_l6_inv,axiom, ratio(l_2_1,l_6_1) = reciprocal(ratio(l_6_1,l_2_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.025 s
+% formerly ratio_inv_lc48
+fof(ratio_l3_l6_inv,axiom, ratio(l_3_1,l_6_1) = reciprocal(ratio(l_6_1,l_3_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.056 s
+% formerly ratio_inv_lc49
+fof(ratio_l4_l6_inv,axiom, ratio(l_4_1,l_6_1) = reciprocal(ratio(l_6_1,l_4_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.058 s
+% formerly ratio_inv_lc50
+fof(ratio_l6_l6_inv,axiom, ratio(l_6_1,l_6_1) = reciprocal(ratio(l_6_1,l_6_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.024 s
+% formerly ratio_inv_lc51
+fof(ratio_l8_l6_inv,axiom, ratio(l_8_1,l_6_1) = reciprocal(ratio(l_6_1,l_8_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.059 s
+% formerly ratio_inv_lc52
+fof(ratio_l12_l6_inv,axiom, ratio(l_12_1,l_6_1) = reciprocal(ratio(l_6_1,l_12_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.059 s
+% formerly ratio_inv_lc53
+fof(ratio_l16_l6_inv,axiom, ratio(l_16_1,l_6_1) = reciprocal(ratio(l_6_1,l_16_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.057 s
+% formerly ratio_inv_lc55
+fof(ratio_l2_l8_inv,axiom, ratio(l_2_1,l_8_1) = reciprocal(ratio(l_8_1,l_2_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.057 s
+% formerly ratio_inv_lc56
+fof(ratio_l3_l8_inv,axiom, ratio(l_3_1,l_8_1) = reciprocal(ratio(l_8_1,l_3_1)) ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.046 s
+% formerly ratio_inv_lc57
+fof(ratio_l4_l8_inv,axiom, ratio(l_4_1,l_8_1) = reciprocal(ratio(l_8_1,l_4_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.059 s
+% formerly ratio_inv_lc58
+fof(ratio_l6_l8_inv,axiom, ratio(l_6_1,l_8_1) = reciprocal(ratio(l_8_1,l_6_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.025 s
+% formerly ratio_inv_lc59
+fof(ratio_l8_l8_inv,axiom, ratio(l_8_1,l_8_1) = reciprocal(ratio(l_8_1,l_8_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.057 s
+% formerly ratio_inv_lc60
+fof(ratio_l12_l8_inv,axiom, ratio(l_12_1,l_8_1) = reciprocal(ratio(l_8_1,l_12_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.058 s
+% formerly ratio_inv_lc61
+fof(ratio_l16_l8_inv,axiom, ratio(l_16_1,l_8_1) = reciprocal(ratio(l_8_1,l_16_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.058 s
+% formerly ratio_inv_lc63
+fof(ratio_l2_l12_inv,axiom, ratio(l_2_1,l_12_1) = reciprocal(ratio(l_12_1,l_2_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.036 s
+% formerly ratio_inv_lc64
+fof(ratio_l3_l12_inv,axiom, ratio(l_3_1,l_12_1) = reciprocal(ratio(l_12_1,l_3_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.057 s
+% formerly ratio_inv_lc65
+fof(ratio_l4_l12_inv,axiom, ratio(l_4_1,l_12_1) = reciprocal(ratio(l_12_1,l_4_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.058 s
+% formerly ratio_inv_lc66
+fof(ratio_l6_l12_inv,axiom, ratio(l_6_1,l_12_1) = reciprocal(ratio(l_12_1,l_6_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.060 s
+% formerly ratio_inv_lc67
+fof(ratio_l8_l12_inv,axiom, ratio(l_8_1,l_12_1) = reciprocal(ratio(l_12_1,l_8_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.058 s
+% formerly ratio_inv_lc68
+fof(ratio_l12_l12_inv,axiom, ratio(l_12_1,l_12_1) = reciprocal(ratio(l_12_1,l_12_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.056 s
+% formerly ratio_inv_lc69
+fof(ratio_l16_l12_inv,axiom, ratio(l_16_1,l_12_1) = reciprocal(ratio(l_12_1,l_16_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.057 s
+% formerly ratio_inv_lc71
+fof(ratio_l2_l16_inv,axiom, ratio(l_2_1,l_16_1) = reciprocal(ratio(l_16_1,l_2_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.058 s
+% formerly ratio_inv_lc72
+fof(ratio_l3_l16_inv,axiom, ratio(l_3_1,l_16_1) = reciprocal(ratio(l_16_1,l_3_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.056 s
+% formerly ratio_inv_lc73
+fof(ratio_l4_l16_inv,axiom, ratio(l_4_1,l_16_1) = reciprocal(ratio(l_16_1,l_4_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.058 s
+% formerly ratio_inv_lc74
+fof(ratio_l6_l16_inv,axiom, ratio(l_6_1,l_16_1) = reciprocal(ratio(l_16_1,l_6_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.059 s
+% formerly ratio_inv_lc75
+fof(ratio_l8_l16_inv,axiom, ratio(l_8_1,l_16_1) = reciprocal(ratio(l_16_1,l_8_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.058 s
+% formerly ratio_inv_lc76
+fof(ratio_l12_l16_inv,axiom, ratio(l_12_1,l_16_1) = reciprocal(ratio(l_16_1,l_12_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.057 s
+% formerly ratio_inv_lc77
+fof(ratio_l16_l16_inv,axiom, ratio(l_16_1,l_16_1) = reciprocal(ratio(l_16_1,l_16_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.059 s
+% formerly ratio_one_lc86
+fof(len_l2_l2_of_one,axiom, ( ratio(l_2_1,l_2_1) = one => l_2_1 = l_2_1 ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc87
+fof(len_l2_l3_of_one,axiom, ( ratio(l_2_1,l_3_1) = one => l_2_1 = l_3_1 ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc88
+fof(len_l2_l4_of_one,axiom, ( ratio(l_2_1,l_4_1) = one => l_2_1 = l_4_1 ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc89
+fof(len_l2_l6_of_one,axiom, ( ratio(l_2_1,l_6_1) = one => l_2_1 = l_6_1 ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc90
+fof(len_l2_l8_of_one,axiom, ( ratio(l_2_1,l_8_1) = one => l_2_1 = l_8_1 ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc91
+fof(len_l2_l12_of_one,axiom, ( ratio(l_2_1,l_12_1) = one => l_2_1 = l_12_1 ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc92
+fof(len_l2_l16_of_one,axiom, ( ratio(l_2_1,l_16_1) = one => l_2_1 = l_16_1 ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc94
+fof(len_l3_l2_of_one,axiom, ( ratio(l_3_1,l_2_1) = one => l_3_1 = l_2_1 ) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.025 s
+% formerly ratio_one_lc95
+fof(len_l3_l3_of_one,axiom, ( ratio(l_3_1,l_3_1) = one => l_3_1 = l_3_1 ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc96
+fof(len_l3_l4_of_one,axiom, ( ratio(l_3_1,l_4_1) = one => l_3_1 = l_4_1 ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc97
+fof(len_l3_l6_of_one,axiom, ( ratio(l_3_1,l_6_1) = one => l_3_1 = l_6_1 ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc98
+fof(len_l3_l8_of_one,axiom, ( ratio(l_3_1,l_8_1) = one => l_3_1 = l_8_1 ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc99
+fof(len_l3_l12_of_one,axiom, ( ratio(l_3_1,l_12_1) = one => l_3_1 = l_12_1 ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc100
+fof(len_l3_l16_of_one,axiom, ( ratio(l_3_1,l_16_1) = one => l_3_1 = l_16_1 ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc102
+fof(len_l4_l2_of_one,axiom, ( ratio(l_4_1,l_2_1) = one => l_4_1 = l_2_1 ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc103
+fof(len_l4_l3_of_one,axiom, ( ratio(l_4_1,l_3_1) = one => l_4_1 = l_3_1 ) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.057 s
+% formerly ratio_one_lc104
+fof(len_l4_l4_of_one,axiom, ( ratio(l_4_1,l_4_1) = one => l_4_1 = l_4_1 ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc105
+fof(len_l4_l6_of_one,axiom, ( ratio(l_4_1,l_6_1) = one => l_4_1 = l_6_1 ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc106
+fof(len_l4_l8_of_one,axiom, ( ratio(l_4_1,l_8_1) = one => l_4_1 = l_8_1 ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc107
+fof(len_l4_l12_of_one,axiom, ( ratio(l_4_1,l_12_1) = one => l_4_1 = l_12_1 ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc108
+fof(len_l4_l16_of_one,axiom, ( ratio(l_4_1,l_16_1) = one => l_4_1 = l_16_1 ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc110
+fof(len_l6_l2_of_one,axiom, ( ratio(l_6_1,l_2_1) = one => l_6_1 = l_2_1 ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc111
+fof(len_l6_l3_of_one,axiom, ( ratio(l_6_1,l_3_1) = one => l_6_1 = l_3_1 ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc112
+fof(len_l6_l4_of_one,axiom, ( ratio(l_6_1,l_4_1) = one => l_6_1 = l_4_1 ) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.055 s
+% formerly ratio_one_lc113
+fof(len_l6_l6_of_one,axiom, ( ratio(l_6_1,l_6_1) = one => l_6_1 = l_6_1 ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc114
+fof(len_l6_l8_of_one,axiom, ( ratio(l_6_1,l_8_1) = one => l_6_1 = l_8_1 ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc115
+fof(len_l6_l12_of_one,axiom, ( ratio(l_6_1,l_12_1) = one => l_6_1 = l_12_1 ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc116
+fof(len_l6_l16_of_one,axiom, ( ratio(l_6_1,l_16_1) = one => l_6_1 = l_16_1 ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc118
+fof(len_l8_l2_of_one,axiom, ( ratio(l_8_1,l_2_1) = one => l_8_1 = l_2_1 ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc119
+fof(len_l8_l3_of_one,axiom, ( ratio(l_8_1,l_3_1) = one => l_8_1 = l_3_1 ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc120
+fof(len_l8_l4_of_one,axiom, ( ratio(l_8_1,l_4_1) = one => l_8_1 = l_4_1 ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc121
+fof(len_l8_l6_of_one,axiom, ( ratio(l_8_1,l_6_1) = one => l_8_1 = l_6_1 ) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.057 s
+% formerly ratio_one_lc122
+fof(len_l8_l8_of_one,axiom, ( ratio(l_8_1,l_8_1) = one => l_8_1 = l_8_1 ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc123
+fof(len_l8_l12_of_one,axiom, ( ratio(l_8_1,l_12_1) = one => l_8_1 = l_12_1 ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc124
+fof(len_l8_l16_of_one,axiom, ( ratio(l_8_1,l_16_1) = one => l_8_1 = l_16_1 ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc126
+fof(len_l12_l2_of_one,axiom, ( ratio(l_12_1,l_2_1) = one => l_12_1 = l_2_1 ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc127
+fof(len_l12_l3_of_one,axiom, ( ratio(l_12_1,l_3_1) = one => l_12_1 = l_3_1 ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc128
+fof(len_l12_l4_of_one,axiom, ( ratio(l_12_1,l_4_1) = one => l_12_1 = l_4_1 ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc129
+fof(len_l12_l6_of_one,axiom, ( ratio(l_12_1,l_6_1) = one => l_12_1 = l_6_1 ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc130
+fof(len_l12_l8_of_one,axiom, ( ratio(l_12_1,l_8_1) = one => l_12_1 = l_8_1 ) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.058 s
+% formerly ratio_one_lc131
+fof(len_l12_l12_of_one,axiom, ( ratio(l_12_1,l_12_1) = one => l_12_1 = l_12_1 ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc132
+fof(len_l12_l16_of_one,axiom, ( ratio(l_12_1,l_16_1) = one => l_12_1 = l_16_1 ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc134
+fof(len_l16_l2_of_one,axiom, ( ratio(l_16_1,l_2_1) = one => l_16_1 = l_2_1 ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc135
+fof(len_l16_l3_of_one,axiom, ( ratio(l_16_1,l_3_1) = one => l_16_1 = l_3_1 ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc136
+fof(len_l16_l4_of_one,axiom, ( ratio(l_16_1,l_4_1) = one => l_16_1 = l_4_1 ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc137
+fof(len_l16_l6_of_one,axiom, ( ratio(l_16_1,l_6_1) = one => l_16_1 = l_6_1 ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc138
+fof(len_l16_l8_of_one,axiom, ( ratio(l_16_1,l_8_1) = one => l_16_1 = l_8_1 ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc139
+fof(len_l16_l12_of_one,axiom, ( ratio(l_16_1,l_12_1) = one => l_16_1 = l_12_1 ) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.058 s
+% formerly ratio_one_lc140
+fof(len_l16_l16_of_one,axiom, ( ratio(l_16_1,l_16_1) = one => l_16_1 = l_16_1 ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_self_lc8
+fof(ratio_l2_l2_one,axiom, ratio(l_2_1,l_2_1) = one ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.036 s
+% formerly ratio_self_lc9
+fof(ratio_l3_l3_one,axiom, ratio(l_3_1,l_3_1) = one ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.072 s
+% formerly ratio_self_lc10
+fof(ratio_l4_l4_one,axiom, ratio(l_4_1,l_4_1) = one ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.055 s
+% formerly ratio_self_lc11
+fof(ratio_l6_l6_one,axiom, ratio(l_6_1,l_6_1) = one ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_self_lc12
+fof(ratio_l8_l8_one,axiom, ratio(l_8_1,l_8_1) = one ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.071 s
+% formerly ratio_self_lc13
+fof(ratio_l12_l12_one,axiom, ratio(l_12_1,l_12_1) = one ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.059 s
+% from: Newclid built-in
+%%% unused in any proof of Theorems (2026-11-19):
+% formerly rules_constants_7
+fof(recip_r1_1,axiom,
+    reciprocal(r_1_1) = r_1_1 ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.047 s
+% formerly rules_constants_8
+fof(recip_r1_2,axiom,
+    reciprocal(r_1_2) = r_2_1 ).
+
+% unused, from the former unused_ADGlib.ax
+% from: Newclid built-in
+%%% Unused in proved conjectures (2026-11-13)
+% formerly rules_constants_10
+fof(recip_r4_1,axiom,
+    reciprocal(r_4_1) = r_1_4 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly tables_0345
+fof(ratio_l2_l2,axiom, ratio(l_2_1,l_2_1) = r_1_1 ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.062 s
+% formerly tables_0347
+fof(ratio_l2_l4,axiom, ratio(l_2_1,l_4_1) = r_1_2 ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.071 s
+% formerly tables_0350
+fof(ratio_l3_l3,axiom, ratio(l_3_1,l_3_1) = r_1_1 ).
+
+% unused, from the former ADGlib_constants.ax
+% formerly tables_0351
+fof(ratio_l3_l4,axiom, ratio(l_3_1,l_4_1) = r_3_4 ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.071 s
+% formerly tables_0356
+fof(ratio_l4_l4,axiom, ratio(l_4_1,l_4_1) = r_1_1 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly tables_0363
+fof(ratio_l6_l8,axiom, ratio(l_6_1,l_8_1) = r_3_4 ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.071 s
+% formerly tables_0368
+fof(ratio_l12_l12,axiom, ratio(l_12_1,l_12_1) = r_1_1 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly tables_0374
+fof(r1_4_times_r1_1,axiom, times(r_1_4,r_1_1) = r_1_4 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly tables_0383
+fof(r1_3_times_r1_1,axiom, times(r_1_3,r_1_1) = r_1_3 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly tables_0390
+fof(r1_3_times_r3_1,axiom, times(r_1_3,r_3_1) = r_1_1 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly tables_0423
+fof(r1_2_times_r1_1,axiom, times(r_1_2,r_1_1) = r_1_2 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly tables_0492
+fof(r1_1_times_r1_4,axiom, times(r_1_1,r_1_4) = r_1_4 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly tables_0494
+fof(r1_1_times_r1_3,axiom, times(r_1_1,r_1_3) = r_1_3 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% Not used by any proof in the runs of 2026-12-02/03/04 (moved 2026-12-04; r1_1_times_r1_2 from ADGlib.ax).
+% formerly tables_0497
+fof(r1_1_times_r1_2,axiom, times(r_1_1,r_1_2) = r_1_2 ).
+
+% unused, from the former ADGlib_constants.ax
+% formerly tables_0502
+fof(r1_1_times_r1_1,axiom, times(r_1_1,r_1_1) = r_1_1 ).
+
+% unused, from the former ADGlib_constants.ax
+% formerly tables_0507
+fof(r1_1_times_r2_1,axiom, times(r_1_1,r_2_1) = r_2_1 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly tables_0510
+fof(r1_1_times_r3_1,axiom, times(r_1_1,r_3_1) = r_3_1 ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.057 s
+% formerly tables_0571
+fof(r2_1_times_r1_4,axiom, times(r_2_1,r_1_4) = r_1_2 ).
+
+% formerly ADGlib_provable.ax: used by proofs; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.021 s
+% formerly tables_0576
+fof(r2_1_times_r1_2,axiom, times(r_2_1,r_1_2) = r_1_1 ).
+
+% unused, from the former ADGlib_constants.ax
+% formerly tables_0581
+fof(r2_1_times_r1_1,axiom, times(r_2_1,r_1_1) = r_2_1 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly tables_0614
+fof(r3_1_times_r1_3,axiom, times(r_3_1,r_1_3) = r_1_1 ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly tables_0621
+fof(r3_1_times_r1_1,axiom, times(r_3_1,r_1_1) = r_3_1 ).
+
+
+%----- Constants: rules for particular length constants (189)
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.060 s
+% formerly ratio_inv_lc15
+fof(ratio_l2_x_inv,axiom, ! [X1,X2] : ratio(l_2_1,length(X1,X2)) = reciprocal(ratio(length(X1,X2),l_2_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.061 s
+% formerly ratio_inv_lc16
+fof(ratio_l3_x_inv,axiom, ! [X1,X2] : ratio(l_3_1,length(X1,X2)) = reciprocal(ratio(length(X1,X2),l_3_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.026 s
+% formerly ratio_inv_lc17
+fof(ratio_l4_x_inv,axiom, ! [X1,X2] : ratio(l_4_1,length(X1,X2)) = reciprocal(ratio(length(X1,X2),l_4_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.059 s
+% formerly ratio_inv_lc18
+fof(ratio_l6_x_inv,axiom, ! [X1,X2] : ratio(l_6_1,length(X1,X2)) = reciprocal(ratio(length(X1,X2),l_6_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.063 s
+% formerly ratio_inv_lc19
+fof(ratio_l8_x_inv,axiom, ! [X1,X2] : ratio(l_8_1,length(X1,X2)) = reciprocal(ratio(length(X1,X2),l_8_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.059 s
+% formerly ratio_inv_lc20
+fof(ratio_l12_x_inv,axiom, ! [X1,X2] : ratio(l_12_1,length(X1,X2)) = reciprocal(ratio(length(X1,X2),l_12_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.060 s
+% formerly ratio_inv_lc21
+fof(ratio_l16_x_inv,axiom, ! [X1,X2] : ratio(l_16_1,length(X1,X2)) = reciprocal(ratio(length(X1,X2),l_16_1)) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.059 s
+% formerly ratio_inv_lc22
+fof(ratio_x_l2_inv,axiom, ! [Y1,Y2] : ratio(length(Y1,Y2),l_2_1) = reciprocal(ratio(l_2_1,length(Y1,Y2))) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.060 s
+% formerly ratio_inv_lc30
+fof(ratio_x_l3_inv,axiom, ! [Y1,Y2] : ratio(length(Y1,Y2),l_3_1) = reciprocal(ratio(l_3_1,length(Y1,Y2))) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.025 s
+% formerly ratio_inv_lc38
+fof(ratio_x_l4_inv,axiom, ! [Y1,Y2] : ratio(length(Y1,Y2),l_4_1) = reciprocal(ratio(l_4_1,length(Y1,Y2))) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.058 s
+% formerly ratio_inv_lc46
+fof(ratio_x_l6_inv,axiom, ! [Y1,Y2] : ratio(length(Y1,Y2),l_6_1) = reciprocal(ratio(l_6_1,length(Y1,Y2))) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.060 s
+% formerly ratio_inv_lc54
+fof(ratio_x_l8_inv,axiom, ! [Y1,Y2] : ratio(length(Y1,Y2),l_8_1) = reciprocal(ratio(l_8_1,length(Y1,Y2))) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.058 s
+% formerly ratio_inv_lc62
+fof(ratio_x_l12_inv,axiom, ! [Y1,Y2] : ratio(length(Y1,Y2),l_12_1) = reciprocal(ratio(l_12_1,length(Y1,Y2))) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.025 s
+% formerly ratio_inv_lc70
+fof(ratio_x_l16_inv,axiom, ! [Y1,Y2] : ratio(length(Y1,Y2),l_16_1) = reciprocal(ratio(l_16_1,length(Y1,Y2))) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc142
+fof(ratio_mul_x_x_l3,axiom, ! [X1,X2,Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(length(X1,X2),length(Y1,Y2)),ratio(length(Y1,Y2),l_3_1)) = ratio(length(X1,X2),l_3_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc143
+fof(ratio_mul_x_x_l4,axiom, ! [X1,X2,Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(length(X1,X2),length(Y1,Y2)),ratio(length(Y1,Y2),l_4_1)) = ratio(length(X1,X2),l_4_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc144
+fof(ratio_mul_x_x_l6,axiom, ! [X1,X2,Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(length(X1,X2),length(Y1,Y2)),ratio(length(Y1,Y2),l_6_1)) = ratio(length(X1,X2),l_6_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc145
+fof(ratio_mul_x_x_l8,axiom, ! [X1,X2,Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(length(X1,X2),length(Y1,Y2)),ratio(length(Y1,Y2),l_8_1)) = ratio(length(X1,X2),l_8_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc146
+fof(ratio_mul_x_x_l12,axiom, ! [X1,X2,Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(length(X1,X2),length(Y1,Y2)),ratio(length(Y1,Y2),l_12_1)) = ratio(length(X1,X2),l_12_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc147
+fof(ratio_mul_x_x_l16,axiom, ! [X1,X2,Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(length(X1,X2),length(Y1,Y2)),ratio(length(Y1,Y2),l_16_1)) = ratio(length(X1,X2),l_16_1) ) ).
+
+% unused, from the former ADGlib_constants.ax
+% formerly ratio_mul_lc148
+fof(ratio_mul_x_l2_x,axiom, ! [X1,X2,Z1,Z2] : ( nonzero(l_2_1) => times(ratio(length(X1,X2),l_2_1),ratio(l_2_1,length(Z1,Z2))) = ratio(length(X1,X2),length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc149
+fof(ratio_mul_x_l2_l2,axiom, ! [X1,X2] : ( nonzero(l_2_1) => times(ratio(length(X1,X2),l_2_1),ratio(l_2_1,l_2_1)) = ratio(length(X1,X2),l_2_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc150
+fof(ratio_mul_x_l2_l3,axiom, ! [X1,X2] : ( nonzero(l_2_1) => times(ratio(length(X1,X2),l_2_1),ratio(l_2_1,l_3_1)) = ratio(length(X1,X2),l_3_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc151
+fof(ratio_mul_x_l2_l4,axiom, ! [X1,X2] : ( nonzero(l_2_1) => times(ratio(length(X1,X2),l_2_1),ratio(l_2_1,l_4_1)) = ratio(length(X1,X2),l_4_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc152
+fof(ratio_mul_x_l2_l6,axiom, ! [X1,X2] : ( nonzero(l_2_1) => times(ratio(length(X1,X2),l_2_1),ratio(l_2_1,l_6_1)) = ratio(length(X1,X2),l_6_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc153
+fof(ratio_mul_x_l2_l8,axiom, ! [X1,X2] : ( nonzero(l_2_1) => times(ratio(length(X1,X2),l_2_1),ratio(l_2_1,l_8_1)) = ratio(length(X1,X2),l_8_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc154
+fof(ratio_mul_x_l2_l12,axiom, ! [X1,X2] : ( nonzero(l_2_1) => times(ratio(length(X1,X2),l_2_1),ratio(l_2_1,l_12_1)) = ratio(length(X1,X2),l_12_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc155
+fof(ratio_mul_x_l2_l16,axiom, ! [X1,X2] : ( nonzero(l_2_1) => times(ratio(length(X1,X2),l_2_1),ratio(l_2_1,l_16_1)) = ratio(length(X1,X2),l_16_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc156
+fof(ratio_mul_x_l3_x,axiom, ! [X1,X2,Z1,Z2] : ( nonzero(l_3_1) => times(ratio(length(X1,X2),l_3_1),ratio(l_3_1,length(Z1,Z2))) = ratio(length(X1,X2),length(Z1,Z2)) ) ).
+
+% unused, from the former ADGlib_constants.ax
+% formerly ratio_mul_lc157
+fof(ratio_mul_x_l3_l2,axiom, ! [X1,X2] : ( nonzero(l_3_1) => times(ratio(length(X1,X2),l_3_1),ratio(l_3_1,l_2_1)) = ratio(length(X1,X2),l_2_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc158
+fof(ratio_mul_x_l3_l3,axiom, ! [X1,X2] : ( nonzero(l_3_1) => times(ratio(length(X1,X2),l_3_1),ratio(l_3_1,l_3_1)) = ratio(length(X1,X2),l_3_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc159
+fof(ratio_mul_x_l3_l4,axiom, ! [X1,X2] : ( nonzero(l_3_1) => times(ratio(length(X1,X2),l_3_1),ratio(l_3_1,l_4_1)) = ratio(length(X1,X2),l_4_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc160
+fof(ratio_mul_x_l3_l6,axiom, ! [X1,X2] : ( nonzero(l_3_1) => times(ratio(length(X1,X2),l_3_1),ratio(l_3_1,l_6_1)) = ratio(length(X1,X2),l_6_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc161
+fof(ratio_mul_x_l3_l8,axiom, ! [X1,X2] : ( nonzero(l_3_1) => times(ratio(length(X1,X2),l_3_1),ratio(l_3_1,l_8_1)) = ratio(length(X1,X2),l_8_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc162
+fof(ratio_mul_x_l3_l12,axiom, ! [X1,X2] : ( nonzero(l_3_1) => times(ratio(length(X1,X2),l_3_1),ratio(l_3_1,l_12_1)) = ratio(length(X1,X2),l_12_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc163
+fof(ratio_mul_x_l3_l16,axiom, ! [X1,X2] : ( nonzero(l_3_1) => times(ratio(length(X1,X2),l_3_1),ratio(l_3_1,l_16_1)) = ratio(length(X1,X2),l_16_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc164
+fof(ratio_mul_x_l4_x,axiom, ! [X1,X2,Z1,Z2] : ( nonzero(l_4_1) => times(ratio(length(X1,X2),l_4_1),ratio(l_4_1,length(Z1,Z2))) = ratio(length(X1,X2),length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc165
+fof(ratio_mul_x_l4_l2,axiom, ! [X1,X2] : ( nonzero(l_4_1) => times(ratio(length(X1,X2),l_4_1),ratio(l_4_1,l_2_1)) = ratio(length(X1,X2),l_2_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc166
+fof(ratio_mul_x_l4_l3,axiom, ! [X1,X2] : ( nonzero(l_4_1) => times(ratio(length(X1,X2),l_4_1),ratio(l_4_1,l_3_1)) = ratio(length(X1,X2),l_3_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc167
+fof(ratio_mul_x_l4_l4,axiom, ! [X1,X2] : ( nonzero(l_4_1) => times(ratio(length(X1,X2),l_4_1),ratio(l_4_1,l_4_1)) = ratio(length(X1,X2),l_4_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc168
+fof(ratio_mul_x_l4_l6,axiom, ! [X1,X2] : ( nonzero(l_4_1) => times(ratio(length(X1,X2),l_4_1),ratio(l_4_1,l_6_1)) = ratio(length(X1,X2),l_6_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc170
+fof(ratio_mul_x_l4_l12,axiom, ! [X1,X2] : ( nonzero(l_4_1) => times(ratio(length(X1,X2),l_4_1),ratio(l_4_1,l_12_1)) = ratio(length(X1,X2),l_12_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc171
+fof(ratio_mul_x_l4_l16,axiom, ! [X1,X2] : ( nonzero(l_4_1) => times(ratio(length(X1,X2),l_4_1),ratio(l_4_1,l_16_1)) = ratio(length(X1,X2),l_16_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc172
+fof(ratio_mul_x_l6_x,axiom, ! [X1,X2,Z1,Z2] : ( nonzero(l_6_1) => times(ratio(length(X1,X2),l_6_1),ratio(l_6_1,length(Z1,Z2))) = ratio(length(X1,X2),length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc173
+fof(ratio_mul_x_l6_l2,axiom, ! [X1,X2] : ( nonzero(l_6_1) => times(ratio(length(X1,X2),l_6_1),ratio(l_6_1,l_2_1)) = ratio(length(X1,X2),l_2_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc174
+fof(ratio_mul_x_l6_l3,axiom, ! [X1,X2] : ( nonzero(l_6_1) => times(ratio(length(X1,X2),l_6_1),ratio(l_6_1,l_3_1)) = ratio(length(X1,X2),l_3_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc176
+fof(ratio_mul_x_l6_l6,axiom, ! [X1,X2] : ( nonzero(l_6_1) => times(ratio(length(X1,X2),l_6_1),ratio(l_6_1,l_6_1)) = ratio(length(X1,X2),l_6_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc177
+fof(ratio_mul_x_l6_l8,axiom, ! [X1,X2] : ( nonzero(l_6_1) => times(ratio(length(X1,X2),l_6_1),ratio(l_6_1,l_8_1)) = ratio(length(X1,X2),l_8_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc178
+fof(ratio_mul_x_l6_l12,axiom, ! [X1,X2] : ( nonzero(l_6_1) => times(ratio(length(X1,X2),l_6_1),ratio(l_6_1,l_12_1)) = ratio(length(X1,X2),l_12_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc179
+fof(ratio_mul_x_l6_l16,axiom, ! [X1,X2] : ( nonzero(l_6_1) => times(ratio(length(X1,X2),l_6_1),ratio(l_6_1,l_16_1)) = ratio(length(X1,X2),l_16_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc180
+fof(ratio_mul_x_l8_x,axiom, ! [X1,X2,Z1,Z2] : ( nonzero(l_8_1) => times(ratio(length(X1,X2),l_8_1),ratio(l_8_1,length(Z1,Z2))) = ratio(length(X1,X2),length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc181
+fof(ratio_mul_x_l8_l2,axiom, ! [X1,X2] : ( nonzero(l_8_1) => times(ratio(length(X1,X2),l_8_1),ratio(l_8_1,l_2_1)) = ratio(length(X1,X2),l_2_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc182
+fof(ratio_mul_x_l8_l3,axiom, ! [X1,X2] : ( nonzero(l_8_1) => times(ratio(length(X1,X2),l_8_1),ratio(l_8_1,l_3_1)) = ratio(length(X1,X2),l_3_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc183
+fof(ratio_mul_x_l8_l4,axiom, ! [X1,X2] : ( nonzero(l_8_1) => times(ratio(length(X1,X2),l_8_1),ratio(l_8_1,l_4_1)) = ratio(length(X1,X2),l_4_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc184
+fof(ratio_mul_x_l8_l6,axiom, ! [X1,X2] : ( nonzero(l_8_1) => times(ratio(length(X1,X2),l_8_1),ratio(l_8_1,l_6_1)) = ratio(length(X1,X2),l_6_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc185
+fof(ratio_mul_x_l8_l8,axiom, ! [X1,X2] : ( nonzero(l_8_1) => times(ratio(length(X1,X2),l_8_1),ratio(l_8_1,l_8_1)) = ratio(length(X1,X2),l_8_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc186
+fof(ratio_mul_x_l8_l12,axiom, ! [X1,X2] : ( nonzero(l_8_1) => times(ratio(length(X1,X2),l_8_1),ratio(l_8_1,l_12_1)) = ratio(length(X1,X2),l_12_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc187
+fof(ratio_mul_x_l8_l16,axiom, ! [X1,X2] : ( nonzero(l_8_1) => times(ratio(length(X1,X2),l_8_1),ratio(l_8_1,l_16_1)) = ratio(length(X1,X2),l_16_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc188
+fof(ratio_mul_x_l12_x,axiom, ! [X1,X2,Z1,Z2] : ( nonzero(l_12_1) => times(ratio(length(X1,X2),l_12_1),ratio(l_12_1,length(Z1,Z2))) = ratio(length(X1,X2),length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc189
+fof(ratio_mul_x_l12_l2,axiom, ! [X1,X2] : ( nonzero(l_12_1) => times(ratio(length(X1,X2),l_12_1),ratio(l_12_1,l_2_1)) = ratio(length(X1,X2),l_2_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc190
+fof(ratio_mul_x_l12_l3,axiom, ! [X1,X2] : ( nonzero(l_12_1) => times(ratio(length(X1,X2),l_12_1),ratio(l_12_1,l_3_1)) = ratio(length(X1,X2),l_3_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc191
+fof(ratio_mul_x_l12_l4,axiom, ! [X1,X2] : ( nonzero(l_12_1) => times(ratio(length(X1,X2),l_12_1),ratio(l_12_1,l_4_1)) = ratio(length(X1,X2),l_4_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc192
+fof(ratio_mul_x_l12_l6,axiom, ! [X1,X2] : ( nonzero(l_12_1) => times(ratio(length(X1,X2),l_12_1),ratio(l_12_1,l_6_1)) = ratio(length(X1,X2),l_6_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc193
+fof(ratio_mul_x_l12_l8,axiom, ! [X1,X2] : ( nonzero(l_12_1) => times(ratio(length(X1,X2),l_12_1),ratio(l_12_1,l_8_1)) = ratio(length(X1,X2),l_8_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc194
+fof(ratio_mul_x_l12_l12,axiom, ! [X1,X2] : ( nonzero(l_12_1) => times(ratio(length(X1,X2),l_12_1),ratio(l_12_1,l_12_1)) = ratio(length(X1,X2),l_12_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc195
+fof(ratio_mul_x_l12_l16,axiom, ! [X1,X2] : ( nonzero(l_12_1) => times(ratio(length(X1,X2),l_12_1),ratio(l_12_1,l_16_1)) = ratio(length(X1,X2),l_16_1) ) ).
+
+% unused, from the former ADGlib_constants.ax
+% formerly ratio_mul_lc196
+fof(ratio_mul_x_l16_x,axiom, ! [X1,X2,Z1,Z2] : ( nonzero(l_16_1) => times(ratio(length(X1,X2),l_16_1),ratio(l_16_1,length(Z1,Z2))) = ratio(length(X1,X2),length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc197
+fof(ratio_mul_x_l16_l2,axiom, ! [X1,X2] : ( nonzero(l_16_1) => times(ratio(length(X1,X2),l_16_1),ratio(l_16_1,l_2_1)) = ratio(length(X1,X2),l_2_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc198
+fof(ratio_mul_x_l16_l3,axiom, ! [X1,X2] : ( nonzero(l_16_1) => times(ratio(length(X1,X2),l_16_1),ratio(l_16_1,l_3_1)) = ratio(length(X1,X2),l_3_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc199
+fof(ratio_mul_x_l16_l4,axiom, ! [X1,X2] : ( nonzero(l_16_1) => times(ratio(length(X1,X2),l_16_1),ratio(l_16_1,l_4_1)) = ratio(length(X1,X2),l_4_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc200
+fof(ratio_mul_x_l16_l6,axiom, ! [X1,X2] : ( nonzero(l_16_1) => times(ratio(length(X1,X2),l_16_1),ratio(l_16_1,l_6_1)) = ratio(length(X1,X2),l_6_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc201
+fof(ratio_mul_x_l16_l8,axiom, ! [X1,X2] : ( nonzero(l_16_1) => times(ratio(length(X1,X2),l_16_1),ratio(l_16_1,l_8_1)) = ratio(length(X1,X2),l_8_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc202
+fof(ratio_mul_x_l16_l12,axiom, ! [X1,X2] : ( nonzero(l_16_1) => times(ratio(length(X1,X2),l_16_1),ratio(l_16_1,l_12_1)) = ratio(length(X1,X2),l_12_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc203
+fof(ratio_mul_x_l16_l16,axiom, ! [X1,X2] : ( nonzero(l_16_1) => times(ratio(length(X1,X2),l_16_1),ratio(l_16_1,l_16_1)) = ratio(length(X1,X2),l_16_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc204
+fof(ratio_mul_l2_x_x,axiom, ! [Y1,Y2,Z1,Z2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_2_1,length(Y1,Y2)),ratio(length(Y1,Y2),length(Z1,Z2))) = ratio(l_2_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc205
+fof(ratio_mul_l2_x_l2,axiom, ! [Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_2_1,length(Y1,Y2)),ratio(length(Y1,Y2),l_2_1)) = ratio(l_2_1,l_2_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc206
+fof(ratio_mul_l2_x_l3,axiom, ! [Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_2_1,length(Y1,Y2)),ratio(length(Y1,Y2),l_3_1)) = ratio(l_2_1,l_3_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc207
+fof(ratio_mul_l2_x_l4,axiom, ! [Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_2_1,length(Y1,Y2)),ratio(length(Y1,Y2),l_4_1)) = ratio(l_2_1,l_4_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc208
+fof(ratio_mul_l2_x_l6,axiom, ! [Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_2_1,length(Y1,Y2)),ratio(length(Y1,Y2),l_6_1)) = ratio(l_2_1,l_6_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc209
+fof(ratio_mul_l2_x_l8,axiom, ! [Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_2_1,length(Y1,Y2)),ratio(length(Y1,Y2),l_8_1)) = ratio(l_2_1,l_8_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc210
+fof(ratio_mul_l2_x_l12,axiom, ! [Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_2_1,length(Y1,Y2)),ratio(length(Y1,Y2),l_12_1)) = ratio(l_2_1,l_12_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc211
+fof(ratio_mul_l2_x_l16,axiom, ! [Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_2_1,length(Y1,Y2)),ratio(length(Y1,Y2),l_16_1)) = ratio(l_2_1,l_16_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc212
+fof(ratio_mul_l2_l2_x,axiom, ! [Z1,Z2] : ( nonzero(l_2_1) => times(ratio(l_2_1,l_2_1),ratio(l_2_1,length(Z1,Z2))) = ratio(l_2_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc213
+fof(ratio_mul_l2_l3_x,axiom, ! [Z1,Z2] : ( nonzero(l_3_1) => times(ratio(l_2_1,l_3_1),ratio(l_3_1,length(Z1,Z2))) = ratio(l_2_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc214
+fof(ratio_mul_l2_l4_x,axiom, ! [Z1,Z2] : ( nonzero(l_4_1) => times(ratio(l_2_1,l_4_1),ratio(l_4_1,length(Z1,Z2))) = ratio(l_2_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc215
+fof(ratio_mul_l2_l6_x,axiom, ! [Z1,Z2] : ( nonzero(l_6_1) => times(ratio(l_2_1,l_6_1),ratio(l_6_1,length(Z1,Z2))) = ratio(l_2_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc216
+fof(ratio_mul_l2_l8_x,axiom, ! [Z1,Z2] : ( nonzero(l_8_1) => times(ratio(l_2_1,l_8_1),ratio(l_8_1,length(Z1,Z2))) = ratio(l_2_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc217
+fof(ratio_mul_l2_l12_x,axiom, ! [Z1,Z2] : ( nonzero(l_12_1) => times(ratio(l_2_1,l_12_1),ratio(l_12_1,length(Z1,Z2))) = ratio(l_2_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc218
+fof(ratio_mul_l2_l16_x,axiom, ! [Z1,Z2] : ( nonzero(l_16_1) => times(ratio(l_2_1,l_16_1),ratio(l_16_1,length(Z1,Z2))) = ratio(l_2_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc219
+fof(ratio_mul_l3_x_x,axiom, ! [Y1,Y2,Z1,Z2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_3_1,length(Y1,Y2)),ratio(length(Y1,Y2),length(Z1,Z2))) = ratio(l_3_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc220
+fof(ratio_mul_l3_x_l2,axiom, ! [Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_3_1,length(Y1,Y2)),ratio(length(Y1,Y2),l_2_1)) = ratio(l_3_1,l_2_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc221
+fof(ratio_mul_l3_x_l3,axiom, ! [Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_3_1,length(Y1,Y2)),ratio(length(Y1,Y2),l_3_1)) = ratio(l_3_1,l_3_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc222
+fof(ratio_mul_l3_x_l4,axiom, ! [Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_3_1,length(Y1,Y2)),ratio(length(Y1,Y2),l_4_1)) = ratio(l_3_1,l_4_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc223
+fof(ratio_mul_l3_x_l6,axiom, ! [Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_3_1,length(Y1,Y2)),ratio(length(Y1,Y2),l_6_1)) = ratio(l_3_1,l_6_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc224
+fof(ratio_mul_l3_x_l8,axiom, ! [Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_3_1,length(Y1,Y2)),ratio(length(Y1,Y2),l_8_1)) = ratio(l_3_1,l_8_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc225
+fof(ratio_mul_l3_x_l12,axiom, ! [Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_3_1,length(Y1,Y2)),ratio(length(Y1,Y2),l_12_1)) = ratio(l_3_1,l_12_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc226
+fof(ratio_mul_l3_x_l16,axiom, ! [Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_3_1,length(Y1,Y2)),ratio(length(Y1,Y2),l_16_1)) = ratio(l_3_1,l_16_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc227
+fof(ratio_mul_l3_l2_x,axiom, ! [Z1,Z2] : ( nonzero(l_2_1) => times(ratio(l_3_1,l_2_1),ratio(l_2_1,length(Z1,Z2))) = ratio(l_3_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc228
+fof(ratio_mul_l3_l3_x,axiom, ! [Z1,Z2] : ( nonzero(l_3_1) => times(ratio(l_3_1,l_3_1),ratio(l_3_1,length(Z1,Z2))) = ratio(l_3_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc229
+fof(ratio_mul_l3_l4_x,axiom, ! [Z1,Z2] : ( nonzero(l_4_1) => times(ratio(l_3_1,l_4_1),ratio(l_4_1,length(Z1,Z2))) = ratio(l_3_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc230
+fof(ratio_mul_l3_l6_x,axiom, ! [Z1,Z2] : ( nonzero(l_6_1) => times(ratio(l_3_1,l_6_1),ratio(l_6_1,length(Z1,Z2))) = ratio(l_3_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc231
+fof(ratio_mul_l3_l8_x,axiom, ! [Z1,Z2] : ( nonzero(l_8_1) => times(ratio(l_3_1,l_8_1),ratio(l_8_1,length(Z1,Z2))) = ratio(l_3_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc232
+fof(ratio_mul_l3_l12_x,axiom, ! [Z1,Z2] : ( nonzero(l_12_1) => times(ratio(l_3_1,l_12_1),ratio(l_12_1,length(Z1,Z2))) = ratio(l_3_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc233
+fof(ratio_mul_l3_l16_x,axiom, ! [Z1,Z2] : ( nonzero(l_16_1) => times(ratio(l_3_1,l_16_1),ratio(l_16_1,length(Z1,Z2))) = ratio(l_3_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc234
+fof(ratio_mul_l4_x_x,axiom, ! [Y1,Y2,Z1,Z2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_4_1,length(Y1,Y2)),ratio(length(Y1,Y2),length(Z1,Z2))) = ratio(l_4_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc235
+fof(ratio_mul_l4_x_l2,axiom, ! [Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_4_1,length(Y1,Y2)),ratio(length(Y1,Y2),l_2_1)) = ratio(l_4_1,l_2_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc236
+fof(ratio_mul_l4_x_l3,axiom, ! [Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_4_1,length(Y1,Y2)),ratio(length(Y1,Y2),l_3_1)) = ratio(l_4_1,l_3_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc237
+fof(ratio_mul_l4_x_l4,axiom, ! [Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_4_1,length(Y1,Y2)),ratio(length(Y1,Y2),l_4_1)) = ratio(l_4_1,l_4_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc238
+fof(ratio_mul_l4_x_l6,axiom, ! [Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_4_1,length(Y1,Y2)),ratio(length(Y1,Y2),l_6_1)) = ratio(l_4_1,l_6_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc239
+fof(ratio_mul_l4_x_l8,axiom, ! [Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_4_1,length(Y1,Y2)),ratio(length(Y1,Y2),l_8_1)) = ratio(l_4_1,l_8_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc240
+fof(ratio_mul_l4_x_l12,axiom, ! [Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_4_1,length(Y1,Y2)),ratio(length(Y1,Y2),l_12_1)) = ratio(l_4_1,l_12_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc241
+fof(ratio_mul_l4_x_l16,axiom, ! [Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_4_1,length(Y1,Y2)),ratio(length(Y1,Y2),l_16_1)) = ratio(l_4_1,l_16_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc242
+fof(ratio_mul_l4_l2_x,axiom, ! [Z1,Z2] : ( nonzero(l_2_1) => times(ratio(l_4_1,l_2_1),ratio(l_2_1,length(Z1,Z2))) = ratio(l_4_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc243
+fof(ratio_mul_l4_l3_x,axiom, ! [Z1,Z2] : ( nonzero(l_3_1) => times(ratio(l_4_1,l_3_1),ratio(l_3_1,length(Z1,Z2))) = ratio(l_4_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc244
+fof(ratio_mul_l4_l4_x,axiom, ! [Z1,Z2] : ( nonzero(l_4_1) => times(ratio(l_4_1,l_4_1),ratio(l_4_1,length(Z1,Z2))) = ratio(l_4_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc245
+fof(ratio_mul_l4_l6_x,axiom, ! [Z1,Z2] : ( nonzero(l_6_1) => times(ratio(l_4_1,l_6_1),ratio(l_6_1,length(Z1,Z2))) = ratio(l_4_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc246
+fof(ratio_mul_l4_l8_x,axiom, ! [Z1,Z2] : ( nonzero(l_8_1) => times(ratio(l_4_1,l_8_1),ratio(l_8_1,length(Z1,Z2))) = ratio(l_4_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc247
+fof(ratio_mul_l4_l12_x,axiom, ! [Z1,Z2] : ( nonzero(l_12_1) => times(ratio(l_4_1,l_12_1),ratio(l_12_1,length(Z1,Z2))) = ratio(l_4_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc248
+fof(ratio_mul_l4_l16_x,axiom, ! [Z1,Z2] : ( nonzero(l_16_1) => times(ratio(l_4_1,l_16_1),ratio(l_16_1,length(Z1,Z2))) = ratio(l_4_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc249
+fof(ratio_mul_l6_x_x,axiom, ! [Y1,Y2,Z1,Z2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_6_1,length(Y1,Y2)),ratio(length(Y1,Y2),length(Z1,Z2))) = ratio(l_6_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc250
+fof(ratio_mul_l6_x_l2,axiom, ! [Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_6_1,length(Y1,Y2)),ratio(length(Y1,Y2),l_2_1)) = ratio(l_6_1,l_2_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc251
+fof(ratio_mul_l6_x_l3,axiom, ! [Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_6_1,length(Y1,Y2)),ratio(length(Y1,Y2),l_3_1)) = ratio(l_6_1,l_3_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc252
+fof(ratio_mul_l6_x_l4,axiom, ! [Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_6_1,length(Y1,Y2)),ratio(length(Y1,Y2),l_4_1)) = ratio(l_6_1,l_4_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc253
+fof(ratio_mul_l6_x_l6,axiom, ! [Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_6_1,length(Y1,Y2)),ratio(length(Y1,Y2),l_6_1)) = ratio(l_6_1,l_6_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc254
+fof(ratio_mul_l6_x_l8,axiom, ! [Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_6_1,length(Y1,Y2)),ratio(length(Y1,Y2),l_8_1)) = ratio(l_6_1,l_8_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc255
+fof(ratio_mul_l6_x_l12,axiom, ! [Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_6_1,length(Y1,Y2)),ratio(length(Y1,Y2),l_12_1)) = ratio(l_6_1,l_12_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc256
+fof(ratio_mul_l6_x_l16,axiom, ! [Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_6_1,length(Y1,Y2)),ratio(length(Y1,Y2),l_16_1)) = ratio(l_6_1,l_16_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc257
+fof(ratio_mul_l6_l2_x,axiom, ! [Z1,Z2] : ( nonzero(l_2_1) => times(ratio(l_6_1,l_2_1),ratio(l_2_1,length(Z1,Z2))) = ratio(l_6_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc258
+fof(ratio_mul_l6_l3_x,axiom, ! [Z1,Z2] : ( nonzero(l_3_1) => times(ratio(l_6_1,l_3_1),ratio(l_3_1,length(Z1,Z2))) = ratio(l_6_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc259
+fof(ratio_mul_l6_l4_x,axiom, ! [Z1,Z2] : ( nonzero(l_4_1) => times(ratio(l_6_1,l_4_1),ratio(l_4_1,length(Z1,Z2))) = ratio(l_6_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc260
+fof(ratio_mul_l6_l6_x,axiom, ! [Z1,Z2] : ( nonzero(l_6_1) => times(ratio(l_6_1,l_6_1),ratio(l_6_1,length(Z1,Z2))) = ratio(l_6_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc261
+fof(ratio_mul_l6_l8_x,axiom, ! [Z1,Z2] : ( nonzero(l_8_1) => times(ratio(l_6_1,l_8_1),ratio(l_8_1,length(Z1,Z2))) = ratio(l_6_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc262
+fof(ratio_mul_l6_l12_x,axiom, ! [Z1,Z2] : ( nonzero(l_12_1) => times(ratio(l_6_1,l_12_1),ratio(l_12_1,length(Z1,Z2))) = ratio(l_6_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc263
+fof(ratio_mul_l6_l16_x,axiom, ! [Z1,Z2] : ( nonzero(l_16_1) => times(ratio(l_6_1,l_16_1),ratio(l_16_1,length(Z1,Z2))) = ratio(l_6_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc264
+fof(ratio_mul_l8_x_x,axiom, ! [Y1,Y2,Z1,Z2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_8_1,length(Y1,Y2)),ratio(length(Y1,Y2),length(Z1,Z2))) = ratio(l_8_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc265
+fof(ratio_mul_l8_x_l2,axiom, ! [Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_8_1,length(Y1,Y2)),ratio(length(Y1,Y2),l_2_1)) = ratio(l_8_1,l_2_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc266
+fof(ratio_mul_l8_x_l3,axiom, ! [Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_8_1,length(Y1,Y2)),ratio(length(Y1,Y2),l_3_1)) = ratio(l_8_1,l_3_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc267
+fof(ratio_mul_l8_x_l4,axiom, ! [Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_8_1,length(Y1,Y2)),ratio(length(Y1,Y2),l_4_1)) = ratio(l_8_1,l_4_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc268
+fof(ratio_mul_l8_x_l6,axiom, ! [Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_8_1,length(Y1,Y2)),ratio(length(Y1,Y2),l_6_1)) = ratio(l_8_1,l_6_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc269
+fof(ratio_mul_l8_x_l8,axiom, ! [Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_8_1,length(Y1,Y2)),ratio(length(Y1,Y2),l_8_1)) = ratio(l_8_1,l_8_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc270
+fof(ratio_mul_l8_x_l12,axiom, ! [Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_8_1,length(Y1,Y2)),ratio(length(Y1,Y2),l_12_1)) = ratio(l_8_1,l_12_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc271
+fof(ratio_mul_l8_x_l16,axiom, ! [Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_8_1,length(Y1,Y2)),ratio(length(Y1,Y2),l_16_1)) = ratio(l_8_1,l_16_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc272
+fof(ratio_mul_l8_l2_x,axiom, ! [Z1,Z2] : ( nonzero(l_2_1) => times(ratio(l_8_1,l_2_1),ratio(l_2_1,length(Z1,Z2))) = ratio(l_8_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc273
+fof(ratio_mul_l8_l3_x,axiom, ! [Z1,Z2] : ( nonzero(l_3_1) => times(ratio(l_8_1,l_3_1),ratio(l_3_1,length(Z1,Z2))) = ratio(l_8_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc274
+fof(ratio_mul_l8_l4_x,axiom, ! [Z1,Z2] : ( nonzero(l_4_1) => times(ratio(l_8_1,l_4_1),ratio(l_4_1,length(Z1,Z2))) = ratio(l_8_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc275
+fof(ratio_mul_l8_l6_x,axiom, ! [Z1,Z2] : ( nonzero(l_6_1) => times(ratio(l_8_1,l_6_1),ratio(l_6_1,length(Z1,Z2))) = ratio(l_8_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc276
+fof(ratio_mul_l8_l8_x,axiom, ! [Z1,Z2] : ( nonzero(l_8_1) => times(ratio(l_8_1,l_8_1),ratio(l_8_1,length(Z1,Z2))) = ratio(l_8_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc277
+fof(ratio_mul_l8_l12_x,axiom, ! [Z1,Z2] : ( nonzero(l_12_1) => times(ratio(l_8_1,l_12_1),ratio(l_12_1,length(Z1,Z2))) = ratio(l_8_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc278
+fof(ratio_mul_l8_l16_x,axiom, ! [Z1,Z2] : ( nonzero(l_16_1) => times(ratio(l_8_1,l_16_1),ratio(l_16_1,length(Z1,Z2))) = ratio(l_8_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc279
+fof(ratio_mul_l12_x_x,axiom, ! [Y1,Y2,Z1,Z2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_12_1,length(Y1,Y2)),ratio(length(Y1,Y2),length(Z1,Z2))) = ratio(l_12_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc280
+fof(ratio_mul_l12_x_l2,axiom, ! [Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_12_1,length(Y1,Y2)),ratio(length(Y1,Y2),l_2_1)) = ratio(l_12_1,l_2_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc281
+fof(ratio_mul_l12_x_l3,axiom, ! [Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_12_1,length(Y1,Y2)),ratio(length(Y1,Y2),l_3_1)) = ratio(l_12_1,l_3_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc282
+fof(ratio_mul_l12_x_l4,axiom, ! [Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_12_1,length(Y1,Y2)),ratio(length(Y1,Y2),l_4_1)) = ratio(l_12_1,l_4_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc283
+fof(ratio_mul_l12_x_l6,axiom, ! [Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_12_1,length(Y1,Y2)),ratio(length(Y1,Y2),l_6_1)) = ratio(l_12_1,l_6_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc284
+fof(ratio_mul_l12_x_l8,axiom, ! [Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_12_1,length(Y1,Y2)),ratio(length(Y1,Y2),l_8_1)) = ratio(l_12_1,l_8_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc285
+fof(ratio_mul_l12_x_l12,axiom, ! [Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_12_1,length(Y1,Y2)),ratio(length(Y1,Y2),l_12_1)) = ratio(l_12_1,l_12_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc286
+fof(ratio_mul_l12_x_l16,axiom, ! [Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_12_1,length(Y1,Y2)),ratio(length(Y1,Y2),l_16_1)) = ratio(l_12_1,l_16_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc287
+fof(ratio_mul_l12_l2_x,axiom, ! [Z1,Z2] : ( nonzero(l_2_1) => times(ratio(l_12_1,l_2_1),ratio(l_2_1,length(Z1,Z2))) = ratio(l_12_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc288
+fof(ratio_mul_l12_l3_x,axiom, ! [Z1,Z2] : ( nonzero(l_3_1) => times(ratio(l_12_1,l_3_1),ratio(l_3_1,length(Z1,Z2))) = ratio(l_12_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc289
+fof(ratio_mul_l12_l4_x,axiom, ! [Z1,Z2] : ( nonzero(l_4_1) => times(ratio(l_12_1,l_4_1),ratio(l_4_1,length(Z1,Z2))) = ratio(l_12_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc290
+fof(ratio_mul_l12_l6_x,axiom, ! [Z1,Z2] : ( nonzero(l_6_1) => times(ratio(l_12_1,l_6_1),ratio(l_6_1,length(Z1,Z2))) = ratio(l_12_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc291
+fof(ratio_mul_l12_l8_x,axiom, ! [Z1,Z2] : ( nonzero(l_8_1) => times(ratio(l_12_1,l_8_1),ratio(l_8_1,length(Z1,Z2))) = ratio(l_12_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc292
+fof(ratio_mul_l12_l12_x,axiom, ! [Z1,Z2] : ( nonzero(l_12_1) => times(ratio(l_12_1,l_12_1),ratio(l_12_1,length(Z1,Z2))) = ratio(l_12_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc293
+fof(ratio_mul_l12_l16_x,axiom, ! [Z1,Z2] : ( nonzero(l_16_1) => times(ratio(l_12_1,l_16_1),ratio(l_16_1,length(Z1,Z2))) = ratio(l_12_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc295
+fof(ratio_mul_l16_x_l2,axiom, ! [Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_16_1,length(Y1,Y2)),ratio(length(Y1,Y2),l_2_1)) = ratio(l_16_1,l_2_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc296
+fof(ratio_mul_l16_x_l3,axiom, ! [Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_16_1,length(Y1,Y2)),ratio(length(Y1,Y2),l_3_1)) = ratio(l_16_1,l_3_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc297
+fof(ratio_mul_l16_x_l4,axiom, ! [Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_16_1,length(Y1,Y2)),ratio(length(Y1,Y2),l_4_1)) = ratio(l_16_1,l_4_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc298
+fof(ratio_mul_l16_x_l6,axiom, ! [Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_16_1,length(Y1,Y2)),ratio(length(Y1,Y2),l_6_1)) = ratio(l_16_1,l_6_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc299
+fof(ratio_mul_l16_x_l8,axiom, ! [Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_16_1,length(Y1,Y2)),ratio(length(Y1,Y2),l_8_1)) = ratio(l_16_1,l_8_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc300
+fof(ratio_mul_l16_x_l12,axiom, ! [Y1,Y2] : ( nonzero(length(Y1,Y2)) => times(ratio(l_16_1,length(Y1,Y2)),ratio(length(Y1,Y2),l_12_1)) = ratio(l_16_1,l_12_1) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc302
+fof(ratio_mul_l16_l2_x,axiom, ! [Z1,Z2] : ( nonzero(l_2_1) => times(ratio(l_16_1,l_2_1),ratio(l_2_1,length(Z1,Z2))) = ratio(l_16_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc303
+fof(ratio_mul_l16_l3_x,axiom, ! [Z1,Z2] : ( nonzero(l_3_1) => times(ratio(l_16_1,l_3_1),ratio(l_3_1,length(Z1,Z2))) = ratio(l_16_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc304
+fof(ratio_mul_l16_l4_x,axiom, ! [Z1,Z2] : ( nonzero(l_4_1) => times(ratio(l_16_1,l_4_1),ratio(l_4_1,length(Z1,Z2))) = ratio(l_16_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc305
+fof(ratio_mul_l16_l6_x,axiom, ! [Z1,Z2] : ( nonzero(l_6_1) => times(ratio(l_16_1,l_6_1),ratio(l_6_1,length(Z1,Z2))) = ratio(l_16_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc306
+fof(ratio_mul_l16_l8_x,axiom, ! [Z1,Z2] : ( nonzero(l_8_1) => times(ratio(l_16_1,l_8_1),ratio(l_8_1,length(Z1,Z2))) = ratio(l_16_1,length(Z1,Z2)) ) ).
+
+% unused, from the former ADGlib_constants.ax
+% formerly ratio_mul_lc307
+fof(ratio_mul_l16_l12_x,axiom, ! [Z1,Z2] : ( nonzero(l_12_1) => times(ratio(l_16_1,l_12_1),ratio(l_12_1,length(Z1,Z2))) = ratio(l_16_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_mul_lc308
+fof(ratio_mul_l16_l16_x,axiom, ! [Z1,Z2] : ( nonzero(l_16_1) => times(ratio(l_16_1,l_16_1),ratio(l_16_1,length(Z1,Z2))) = ratio(l_16_1,length(Z1,Z2)) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc78
+fof(len_x_l2_of_one,axiom, ! [X1,X2] : ( ratio(length(X1,X2),l_2_1) = one => length(X1,X2) = l_2_1 ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc79
+fof(len_x_l3_of_one,axiom, ! [X1,X2] : ( ratio(length(X1,X2),l_3_1) = one => length(X1,X2) = l_3_1 ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc80
+fof(len_x_l4_of_one,axiom, ! [X1,X2] : ( ratio(length(X1,X2),l_4_1) = one => length(X1,X2) = l_4_1 ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc81
+fof(len_x_l6_of_one,axiom, ! [X1,X2] : ( ratio(length(X1,X2),l_6_1) = one => length(X1,X2) = l_6_1 ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc83
+fof(len_x_l12_of_one,axiom, ! [X1,X2] : ( ratio(length(X1,X2),l_12_1) = one => length(X1,X2) = l_12_1 ) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.034 s
+% formerly ratio_one_lc84
+fof(len_x_l16_of_one,axiom, ! [X1,X2] : ( ratio(length(X1,X2),l_16_1) = one => length(X1,X2) = l_16_1 ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc85
+fof(len_l2_x_of_one,axiom, ! [Y1,Y2] : ( ratio(l_2_1,length(Y1,Y2)) = one => l_2_1 = length(Y1,Y2) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc93
+fof(len_l3_x_of_one,axiom, ! [Y1,Y2] : ( ratio(l_3_1,length(Y1,Y2)) = one => l_3_1 = length(Y1,Y2) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc101
+fof(len_l4_x_of_one,axiom, ! [Y1,Y2] : ( ratio(l_4_1,length(Y1,Y2)) = one => l_4_1 = length(Y1,Y2) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc109
+fof(len_l6_x_of_one,axiom, ! [Y1,Y2] : ( ratio(l_6_1,length(Y1,Y2)) = one => l_6_1 = length(Y1,Y2) ) ).
+
+% formerly ADGlib_unused_provable.ax: unused; GeoClProver proves it from ADGlib.ax
+% proved from ADGlib.ax in 0.076 s
+% formerly ratio_one_lc117
+fof(len_l8_x_of_one,axiom, ! [Y1,Y2] : ( ratio(l_8_1,length(Y1,Y2)) = one => l_8_1 = length(Y1,Y2) ) ).
+
+% unused, from the former unused_ADGlib_constants.ax
+% formerly ratio_one_lc125
+fof(len_l12_x_of_one,axiom, ! [Y1,Y2] : ( ratio(l_12_1,length(Y1,Y2)) = one => l_12_1 = length(Y1,Y2) ) ).

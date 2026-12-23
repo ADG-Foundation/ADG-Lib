@@ -1,0 +1,216 @@
+%------------------------------------------------------------------------------
+% File     : imo_sl_2022_g4 (original name: imo_sl_2022_g4, imo_102_requires_aux.txt) : TPTP-ADGlib (2026-11-17).
+% Domain   : Euclidean plane geometry
+% Problem  : IMO Shortlist 2022, G4
+% Version  : ADGlib axioms (ADGlib.ax, ADGlib_definitions.ax, ADGlib_constants.ax).
+% English  : Assume that $U$ is the circumcenter of $AXY$; $Y$, $A$, $B$ are collinear; $X$, $A$, $C$ are
+%            collinear; $W$, $A$, $O$ are collinear; $D$, $B$, $C$ are collinear; $X$, $D$, $W$ are collinear;
+%            $Y$, $D$, $W$ are collinear; $BO = AO$; $CO = BO$; $OW = DO$; $OZ = AO$; $UZ = AU$;
+%            $BC \perp DW$. Non-degeneracy: $A$, $B$, $D$, $W$ are not all collinear, $A$, $C$, $D$, $W$ are
+%            not all collinear, $AB \nparallel DW$, \ldots (160 in all). Then $DZ \perp UZ$.
+%
+% Refs     : [SXF+24] Sicca et al., Newclid: A User-Friendly Replacement for AlphaGeometry, 2024;
+%            https://github.com/Newclid/Newclid (commit ac65507).
+% Source   : [SXF+24] newclid/problems_datasets/imo_102_requires_aux.txt, entry imo_sl_2022_g4
+%
+% Status   : Unknown
+% Syntax   : Number of points        :   10
+%            Number of premises      :  173 (  13 main;  160 non-degeneracy;    0 order/orientation)
+%            Predicates used         : circumcenter, collinear, congruent, not_collinear4, not_parallel,
+%                                      perpendicular, not_collinear, not_equal
+%
+% Comments : Source: Newclid.
+%          : Newclid dataset imo_102_requires_aux.txt: 102 problems from larger_imo_eval.txt that could not be
+%            solved by DDAR alone. They were used as a large benchmark for the developing of LLMs that
+%            recommend auxiliary constructions to aid DDAR solutions.
+%          : Newclid dataset imo_102_requires_aux.txt: Collection of 172 problems from old IMO exams or IMO
+%            shortlists gathered by the Harmonic and Newclid teams in the past. This was used for a larger
+%            benchmark of problems for the new system. The ones that could not be solved by DDAR alone were
+%            filtered and added to the imo_102_requires_aux benchmark for the LLMs.
+%          : Newclid statement: b c = segment b c; d = on_line d b c; o = on_bline o b c; w = on_tline w d b
+%            c, eqdistance w o d o; a = on_line a o w, on_circle a o b; x = intersection_ll x d w a c; y =
+%            intersection_ll y d w a b; u = circle u a x y; z = intersection_cc z o u a ? perp d z u z
+%          : Newclid diagram seed: 0
+%          : Built by Newclid's JGEXProblemBuilder, translated automatically.
+%------------------------------------------------------------------------------
+include('Axioms/ADGlib_neutral.ax').
+include('Axioms/ADGlib_neutral_2D.ax').
+include('Axioms/ADGlib_euclidean.ax').
+include('Axioms/ADGlib_euclidean_2D.ax').
+
+fof(imo_sl_2022_g4,conjecture,
+    ! [U,A,X,Y,B,C,W,O,D,Z] :
+      ( ( (circumcenter(U,A,X,Y))
+        & collinear(Y,A,B)
+        & collinear(X,A,C)
+        & collinear(W,A,O)
+        & collinear(D,B,C)
+        & collinear(X,D,W)
+        & collinear(Y,D,W)
+        & congruent(B,O,A,O)
+        & congruent(C,O,B,O)
+        & congruent(O,W,D,O)
+        & congruent(O,Z,A,O)
+        & congruent(U,Z,A,U)
+        & not_collinear4(A,B,D,W)
+        & not_collinear4(A,C,D,W)
+        & not_parallel(A,B,D,W)
+        & not_parallel(A,C,D,W)
+        & perpendicular(B,C,D,W)
+        & not_collinear(A,O,U)
+        & not_collinear(A,X,Y)
+        & not_collinear(A,B,C)
+        & not_collinear(A,B,D)
+        & not_collinear(A,B,O)
+        & not_collinear(A,B,U)
+        & not_collinear(A,B,W)
+        & not_collinear(A,B,X)
+        & not_collinear(A,B,Z)
+        & not_collinear(A,C,D)
+        & not_collinear(A,C,O)
+        & not_collinear(A,C,U)
+        & not_collinear(A,C,W)
+        & not_collinear(A,C,Y)
+        & not_collinear(A,C,Z)
+        & not_collinear(A,D,O)
+        & not_collinear(A,D,U)
+        & not_collinear(A,D,W)
+        & not_collinear(A,D,X)
+        & not_collinear(A,D,Y)
+        & not_collinear(A,D,Z)
+        & not_collinear(A,O,X)
+        & not_collinear(A,O,Y)
+        & not_collinear(A,O,Z)
+        & not_collinear(A,U,W)
+        & not_collinear(A,U,X)
+        & not_collinear(A,U,Y)
+        & not_collinear(A,U,Z)
+        & not_collinear(A,W,X)
+        & not_collinear(A,W,Y)
+        & not_collinear(A,W,Z)
+        & not_collinear(A,X,Z)
+        & not_collinear(A,Y,Z)
+        & not_collinear(B,C,O)
+        & not_collinear(B,C,U)
+        & not_collinear(B,C,W)
+        & not_collinear(B,C,X)
+        & not_collinear(B,C,Y)
+        & not_collinear(B,C,Z)
+        & not_collinear(B,D,O)
+        & not_collinear(B,D,U)
+        & not_collinear(B,D,W)
+        & not_collinear(B,D,X)
+        & not_collinear(B,D,Y)
+        & not_collinear(B,D,Z)
+        & not_collinear(B,O,U)
+        & not_collinear(B,O,W)
+        & not_collinear(B,O,X)
+        & not_collinear(B,O,Y)
+        & not_collinear(B,O,Z)
+        & not_collinear(B,U,W)
+        & not_collinear(B,U,X)
+        & not_collinear(B,U,Y)
+        & not_collinear(B,U,Z)
+        & not_collinear(B,W,X)
+        & not_collinear(B,W,Y)
+        & not_collinear(B,W,Z)
+        & not_collinear(B,X,Y)
+        & not_collinear(B,X,Z)
+        & not_collinear(B,Y,Z)
+        & not_collinear(C,D,O)
+        & not_collinear(C,D,U)
+        & not_collinear(C,D,W)
+        & not_collinear(C,D,X)
+        & not_collinear(C,D,Y)
+        & not_collinear(C,D,Z)
+        & not_collinear(C,O,U)
+        & not_collinear(C,O,W)
+        & not_collinear(C,O,X)
+        & not_collinear(C,O,Y)
+        & not_collinear(C,O,Z)
+        & not_collinear(C,U,W)
+        & not_collinear(C,U,X)
+        & not_collinear(C,U,Y)
+        & not_collinear(C,U,Z)
+        & not_collinear(C,W,X)
+        & not_collinear(C,W,Y)
+        & not_collinear(C,W,Z)
+        & not_collinear(C,X,Y)
+        & not_collinear(C,X,Z)
+        & not_collinear(C,Y,Z)
+        & not_collinear(D,O,U)
+        & not_collinear(D,O,W)
+        & not_collinear(D,O,X)
+        & not_collinear(D,O,Y)
+        & not_collinear(D,U,W)
+        & not_collinear(D,U,X)
+        & not_collinear(D,U,Y)
+        & not_collinear(D,U,Z)
+        & not_collinear(D,W,Z)
+        & not_collinear(D,X,Z)
+        & not_collinear(D,Y,Z)
+        & not_collinear(O,U,W)
+        & not_collinear(O,U,X)
+        & not_collinear(O,U,Y)
+        & not_collinear(O,U,Z)
+        & not_collinear(O,W,X)
+        & not_collinear(O,W,Y)
+        & not_collinear(O,W,Z)
+        & not_collinear(O,X,Y)
+        & not_collinear(O,X,Z)
+        & not_collinear(O,Y,Z)
+        & not_collinear(U,W,X)
+        & not_collinear(U,W,Y)
+        & not_collinear(U,W,Z)
+        & not_collinear(U,X,Y)
+        & not_collinear(U,X,Z)
+        & not_collinear(U,Y,Z)
+        & not_collinear(W,X,Z)
+        & not_collinear(W,Y,Z)
+        & not_collinear(X,Y,Z)
+        & not_equal(A,B)
+        & not_equal(A,C)
+        & not_equal(A,O)
+        & not_equal(B,C)
+        & not_equal(D,W)
+        & (not_equal(B,O))
+        & (not_equal(D,O))
+        & (not_equal(O,W))
+        & not_equal(A,D)
+        & not_equal(A,U)
+        & not_equal(A,W)
+        & not_equal(A,X)
+        & not_equal(A,Y)
+        & not_equal(A,Z)
+        & not_equal(B,D)
+        & not_equal(B,U)
+        & not_equal(B,W)
+        & not_equal(B,X)
+        & not_equal(B,Y)
+        & not_equal(B,Z)
+        & not_equal(C,D)
+        & not_equal(C,O)
+        & not_equal(C,U)
+        & not_equal(C,W)
+        & not_equal(C,X)
+        & not_equal(C,Y)
+        & not_equal(C,Z)
+        & not_equal(D,U)
+        & not_equal(D,X)
+        & not_equal(D,Y)
+        & not_equal(D,Z)
+        & not_equal(O,U)
+        & not_equal(O,X)
+        & not_equal(O,Y)
+        & not_equal(O,Z)
+        & not_equal(U,W)
+        & not_equal(U,X)
+        & not_equal(U,Y)
+        & not_equal(U,Z)
+        & not_equal(W,X)
+        & not_equal(W,Y)
+        & not_equal(W,Z)
+        & not_equal(X,Y)
+        & not_equal(X,Z)
+        & not_equal(Y,Z) )
+     => ( perpendicular(D,Z,U,Z) ) ) ).

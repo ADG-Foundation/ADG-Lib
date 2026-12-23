@@ -1,0 +1,580 @@
+%------------------------------------------------------------------------------
+% File     : ADGlib_euclidean_2D.ax (2026-12-17)
+% Content  : 88 axioms, included by every conjecture,
+%            valid in Euclidean plane geometry only.
+%            Split on 2026-12-17 from ADGlib.ax and ADGlib_definitions.ax by tools/split_adglib_by_geometry.py.
+%            An axiom is neutral if it holds in the hyperbolic plane and uses only points and their
+%            predicates; it holds in any dimension if it holds in Euclidean 3-space and uses no planar
+%            notion (orientation, directed angles, signed areas, directly/oppositely similar or congruent
+%            triangles). The axioms on numbers (length, ratio, times, signed ratio, signed area, numeric
+%            constants) are Euclidean, since the arithmetization needs the parallel postulate; so are
+%            directions, directed angles, angle constants and vectors. The category and the evidence
+%            (model checking in the Euclidean plane, Euclidean 3-space and the hyperbolic plane) of every
+%            axiom are in axiom_categories.tsv.
+%------------------------------------------------------------------------------
+
+%----- Betweenness and orientation (1)
+% formerly imo_bisector_foot_between
+fof(bet_of_bisector_foot,axiom,
+    ! [A,B,C,K] :
+      ( ( fullAngle(A,B,A,K) = fullAngle(A,K,A,C) & sameOrientation(A,B,K,A,K,C) & collinear(K,B,C)
+        & not_collinear(A,B,C) )
+     => between(B,K,C) ) ).
+
+
+%----- Lines (2)
+fof(para_of_double_angle,axiom,
+    ! [A,B,C,D] : ( ( plus(fullAngleLines(direction(A,B),direction(C,D)),fullAngleLines(direction(A,B),direction(C,D))) = deg_0
+        & not_perpendicular(A,B,C,D) & not_equal(A,B) & not_equal(C,D) )
+     => direction(A,B) = direction(C,D) ) ).
+
+% formerly full_angle_lines_right_v1_p90
+fof(ang_right_90,axiom,
+    ! [X1,X2,Y1,Y2] : ( plus(fullAngleLines(direction(X1,X2),direction(Y1,Y2)),deg_90) = deg_90 => direction(Y1,Y2) = direction(X1,X2) ) ).
+
+
+%----- Congruent and similar triangles (10)
+% formerly r34_aa_similarity_of_triangles_direct
+fof(simd_of_aa,axiom,
+    ! [B,A,C,Q,P,R] :
+      ( ( fullAngleLines(direction(B,A),direction(B,C)) = fullAngleLines(direction(Q,P),direction(Q,R))
+        & fullAngleLines(direction(C,A),direction(C,B)) = fullAngleLines(direction(R,P),direction(R,Q))
+        & not_collinear(A,B,C)
+        & not_equal(A,B) & not_equal(A,C) & not_equal(B,C)
+        & not_equal(P,Q) & not_equal(P,R) & not_equal(Q,R) )
+     => ( similarTrianglesDirectly(A,B,C,P,Q,R) ) ) ).
+
+% formerly r35_aa_similarity_of_triangles_reverse
+fof(simr_of_aa,axiom,
+    ! [B,A,C,Q,R,P] :
+      ( ( fullAngleLines(direction(B,A),direction(B,C)) = fullAngleLines(direction(Q,R),direction(Q,P))
+        & fullAngleLines(direction(C,A),direction(C,B)) = fullAngleLines(direction(R,Q),direction(R,P))
+        & not_collinear(A,B,C)
+        & not_equal(A,B) & not_equal(A,C) & not_equal(B,C)
+        & not_equal(P,Q) & not_equal(P,R) & not_equal(Q,R) )
+     => ( similarTrianglesOppositely(A,B,C,P,Q,R) ) ) ).
+
+% formerly r52_similar_triangles_direct_properties_2
+fof(simd_prop_2,axiom,
+    ! [A,B,C,P,Q,R] :
+      ( ( similarTrianglesDirectly(A,B,C,P,Q,R)
+        & not_equal(A,B) & not_equal(A,C) & not_equal(B,C)
+        & not_equal(P,Q) & not_equal(P,R) & not_equal(Q,R) )
+     => fullAngleLines(direction(A,B),direction(A,C)) = fullAngleLines(direction(P,Q),direction(P,R)) ) ).
+
+% formerly r52_similar_triangles_direct_properties_4
+fof(simd_prop_4,axiom,
+    ! [A,B,C,P,Q,R] :
+      ( ( similarTrianglesDirectly(A,B,C,P,Q,R)
+        & not_equal(A,B) & not_equal(A,C) & not_equal(B,C)
+        & not_equal(P,Q) & not_equal(P,R) & not_equal(Q,R) )
+     => ratio(length(B,A),length(B,C)) = ratio(length(Q,P),length(Q,R)) ) ).
+
+% formerly r53_similar_triangles_reverse_properties_1
+fof(simr_prop_1,axiom,
+    ! [A,B,C,P,Q,R] :
+      ( ( similarTrianglesOppositely(A,B,C,P,Q,R)
+        & not_equal(A,B) & not_equal(A,C) & not_equal(B,C)
+        & not_equal(P,Q) & not_equal(P,R) & not_equal(Q,R) )
+     => fullAngleLines(direction(B,A),direction(B,C)) = fullAngleLines(direction(Q,R),direction(Q,P)) ) ).
+
+% formerly r53_similar_triangles_reverse_properties_2
+fof(simr_prop_2,axiom,
+    ! [A,B,C,P,Q,R] :
+      ( ( similarTrianglesOppositely(A,B,C,P,Q,R)
+        & not_equal(A,B) & not_equal(A,C) & not_equal(B,C)
+        & not_equal(P,Q) & not_equal(P,R) & not_equal(Q,R) )
+     => fullAngleLines(direction(A,B),direction(A,C)) = fullAngleLines(direction(P,R),direction(P,Q)) ) ).
+
+% formerly r53_similar_triangles_reverse_properties_4
+fof(simr_prop_4,axiom,
+    ! [A,B,C,P,Q,R] :
+      ( ( similarTrianglesOppositely(A,B,C,P,Q,R)
+        & not_equal(A,B) & not_equal(A,C) & not_equal(B,C)
+        & not_equal(P,Q) & not_equal(P,R) & not_equal(Q,R) )
+     => ratio(length(B,A),length(B,C)) = ratio(length(Q,P),length(Q,R)) ) ).
+
+% formerly r62_sas_similarity_of_triangles_direct
+fof(simd_of_sas,axiom,
+    ! [B,A,C,Q,P,R] :
+      ( ( ratio(length(B,A),length(B,C)) = ratio(length(Q,P),length(Q,R))
+        & fullAngleLines(direction(B,A),direction(B,C)) = fullAngleLines(direction(Q,P),direction(Q,R))
+        & sameOrientation(A,B,C,P,Q,R)
+        & not_equal(A,B) & not_equal(A,C) & not_equal(B,C)
+        & not_equal(P,Q) & not_equal(P,R) & not_equal(Q,R) )
+     => ( similarTrianglesDirectly(A,B,C,P,Q,R) ) ) ).
+
+% formerly r63_sas_similarity_of_triangles_reverse
+fof(simr_of_sas,axiom,
+    ! [B,A,C,Q,P,R] :
+      ( ( ratio(length(B,A),length(B,C)) = ratio(length(Q,P),length(Q,R))
+        & fullAngleLines(direction(B,A),direction(B,C)) = fullAngleLines(direction(Q,R),direction(Q,P))
+        & sameOrientation(A,B,C,P,R,Q)
+        & not_equal(A,B) & not_equal(A,C) & not_equal(B,C)
+        & not_equal(P,Q) & not_equal(P,R) & not_equal(Q,R) )
+     => ( similarTrianglesOppositely(A,B,C,P,Q,R) ) ) ).
+
+% formerly imo_common_vertex_similarity
+fof(simr_of_common_vertex,axiom,
+    ! [S,A,B,P] :
+      ( ( ratio(length(S,P),length(S,A)) = ratio(length(S,B),length(S,P))
+        & collinear(S,A,B)
+        & not_between(A,S,B)
+        & not_collinear(S,A,P)
+        & not_equal(S,B) )
+     => similarTrianglesOppositely(S,P,A,S,B,P) ) ).
+
+
+%----- Symmetries and permutations (1)
+% formerly plus_90_comm
+fof(ang_plus90_comm,axiom,
+    ! [A,B,C,D] : plus(deg_90,fullAngleLines(direction(A,B),direction(C,D))) = plus(fullAngleLines(direction(A,B),direction(C,D)),deg_90) ).
+
+
+%----- Non-degeneracy (3)
+fof(ncoll_of_eqangle_1,axiom,
+    ! [P,A,B,Q] :
+      ( ( fullAngleLines(direction(P,A),direction(P,B)) = fullAngleLines(direction(Q,A),direction(Q,B))
+        & not_collinear4(P,Q,A,B)
+        & not_equal(A,B) & not_equal(A,P) & not_equal(B,P) & not_equal(A,Q) & not_equal(B,Q) )
+     => not_collinear(A,B,P) ) ).
+
+% formerly imo_bisector_not_perp
+fof(nperp_of_bisector,axiom,
+    ! [A,B,C,O,R] :
+      ( ( midpoint(O,B,C) & not_perpendicular(A,O,B,C) & fullAngle(A,B,A,R) = fullAngle(A,R,A,C)
+        & not_equal(A,R) & not_collinear(A,B,C) )
+     => not_perpendicular(A,R,B,C) ) ).
+
+% formerly imo_antiparallel_not_perp
+fof(nperp_of_antiparallel,axiom,
+    ! [A,B,C,M,N,R] :
+      ( ( fullAngle(A,B,A,R) = fullAngle(A,R,A,C) & collinear(M,A,B) & collinear(N,A,C)
+        & not_equal(M,A) & not_equal(N,A) & fullAngle(M,A,M,N) = fullAngle(C,B,C,A)
+        & not_perpendicular(A,R,B,C) & not_collinear(A,B,C) )
+     => not_perpendicular(A,R,M,N) ) ).
+
+
+%----- Angles (20)
+% formerly r43_orthocenter_theorem
+fof(orthocenter_perp,axiom,
+    ! [A,B,C,D] :
+      ( ( fullAngleLines(direction(A,B),direction(C,D)) = deg_90
+        & fullAngleLines(direction(A,C),direction(B,D)) = deg_90
+        & (not_equal(A,B))
+        & (not_equal(A,C))
+        & (not_equal(A,D))
+        & (not_equal(B,C))
+        & (not_equal(B,D))
+        & (not_equal(C,D)) )
+     => ( fullAngleLines(direction(A,D),direction(B,C)) = deg_90 ) ) ).
+
+% formerly r13_isosceles_triangle_equal_angles
+fof(iso_base_angles,axiom,
+    ! [O,A,B] :
+      ( ( length(O,A) = length(O,B)
+        & (not_equal(A,B))
+        & (not_equal(A,O))
+        & (not_equal(B,O)) )
+     => ( fullAngleLines(direction(O,A),direction(A,B)) = fullAngleLines(direction(A,B),direction(O,B)) ) ) ).
+
+% formerly r23_bisector_is_perpendicular
+fof(perp_bisector,axiom,
+    ! [A,P,B,Q] :
+      ( ( length(A,P) = length(B,P)
+        & length(A,Q) = length(B,Q)
+        & (not_equal(A,B))
+        & (not_equal(A,P))
+        & (not_equal(A,Q))
+        & (not_equal(B,P))
+        & (not_equal(B,Q))
+        & (not_equal(P,Q)) )
+     => ( fullAngleLines(direction(A,B),direction(P,Q)) = deg_90 ) ) ).
+
+% formerly incenter_lemma
+fof(incenter_angle,axiom,
+    ! [A,B,C,I] : ( ( fullAngleLines(direction(A,B),direction(A,I)) = fullAngleLines(direction(A,I),direction(A,C))
+        & fullAngleLines(direction(B,A),direction(B,I)) = fullAngleLines(direction(B,I),direction(B,C))
+        & fullAngleLines(direction(C,A),direction(C,I)) = fullAngleLines(direction(C,I),direction(C,B))
+        & not_collinear(A,B,C) & not_equal(A,I) & not_equal(B,I) & not_equal(C,I) )
+     => fullAngleLines(direction(A,I),direction(B,I)) = plus(fullAngleLines(direction(A,C),direction(C,I)),deg_90) ) ).
+
+% formerly r46_incenter_theorem
+fof(incenter_bisect,axiom,
+    ! [A,B,X,C] :
+      ( ( fullAngleLines(direction(A,B),direction(A,X)) = fullAngleLines(direction(A,X),direction(A,C))
+        & fullAngleLines(direction(B,A),direction(B,X)) = fullAngleLines(direction(B,X),direction(B,C))
+        & not_collinear(A,B,C)
+        & (not_equal(A,X))
+        & (not_equal(B,X))
+        & (not_equal(C,X)) )
+     => ( fullAngleLines(direction(C,B),direction(C,X)) = fullAngleLines(direction(C,X),direction(C,A)) ) ) ).
+
+% formerly r91_angles_of_iso_trapezoid
+fof(iso_trapezoid_angles,axiom,
+    ! [A,B,C,D] :
+      ( ( length(A,B) = length(C,D)
+        & direction(A,D) = direction(B,C)
+        & not_parallel(A,B,C,D)
+        & (not_equal(A,B))
+        & (not_equal(A,C))
+        & (not_equal(A,D))
+        & (not_equal(B,C))
+        & (not_equal(B,D))
+        & (not_equal(C,D)) )
+     => ( fullAngleLines(direction(C,A),direction(C,B)) = fullAngleLines(direction(B,C),direction(B,D)) ) ) ).
+
+% formerly full_angle_lines_antisym
+fof(ang_antisym,axiom,
+    ! [X1,X2,Y1,Y2] : fullAngleLines(direction(Y1,Y2),direction(X1,X2)) = inverse(fullAngleLines(direction(X1,X2),direction(Y1,Y2))) ).
+
+% formerly full_angle_lines_self
+fof(ang_self,axiom,
+    ! [X1,X2] : fullAngleLines(direction(X1,X2),direction(X1,X2)) = deg_0 ).
+
+% formerly full_angle_lines_add
+fof(ang_add,axiom,
+    ! [X1,X2,Y1,Y2,Z1,Z2] : plus(fullAngleLines(direction(X1,X2),direction(Y1,Y2)),fullAngleLines(direction(Y1,Y2),direction(Z1,Z2))) = fullAngleLines(direction(X1,X2),direction(Z1,Z2)) ).
+
+% formerly r09x_sum_of_angles_exchanged
+fof(ang_exchange,axiom,
+    ! [X1,X2,Y1,Y2,Z1,Z2,W1,W2,U1,U2,V1,V2] : ( ( fullAngleLines(direction(X1,X2),direction(Y1,Y2)) = fullAngleLines(direction(Z1,Z2),direction(W1,W2)) & fullAngleLines(direction(Y1,Y2),direction(U1,U2)) = fullAngleLines(direction(V1,V2),direction(Z1,Z2)) ) => fullAngleLines(direction(X1,X2),direction(U1,U2)) = fullAngleLines(direction(V1,V2),direction(W1,W2)) ) ).
+
+fof(perp_of_double_angle,axiom,
+    ! [A,B,C,D] : ( ( plus(fullAngleLines(direction(A,B),direction(C,D)),fullAngleLines(direction(A,B),direction(C,D))) = deg_0
+        & not_parallel(A,B,C,D) & not_equal(A,B) & not_equal(C,D) )
+     => fullAngleLines(direction(A,B),direction(C,D)) = deg_90 ) ).
+
+% formerly full_angle_lines_antisym_v1_p90
+fof(ang_antisym_90,axiom,
+    ! [X1,X2,Y1,Y2] : plus(fullAngleLines(direction(Y1,Y2),direction(X1,X2)),deg_90) = inverse(plus(fullAngleLines(direction(X1,X2),direction(Y1,Y2)),deg_90)) ).
+
+% formerly full_angle_lines_add_v1_p90
+fof(ang_add_90_1,axiom,
+    ! [X1,X2,Y1,Y2,Z1,Z2] : plus(fullAngleLines(direction(X1,X2),direction(Y1,Y2)),plus(fullAngleLines(direction(Y1,Y2),direction(Z1,Z2)),deg_90)) = plus(fullAngleLines(direction(X1,X2),direction(Z1,Z2)),deg_90) ).
+
+% formerly full_angle_lines_add_v2_p90
+fof(ang_add_90_2,axiom,
+    ! [X1,X2,Y1,Y2,Z1,Z2] : plus(plus(fullAngleLines(direction(X1,X2),direction(Y1,Y2)),deg_90),plus(fullAngleLines(direction(Y1,Y2),direction(Z1,Z2)),deg_90)) = fullAngleLines(direction(X1,X2),direction(Z1,Z2)) ).
+
+% formerly full_angle_lines_add_v3_p90
+fof(ang_add_90_3,axiom,
+    ! [X1,X2,Y1,Y2,Z1,Z2] : plus(plus(fullAngleLines(direction(X1,X2),direction(Y1,Y2)),deg_90),fullAngleLines(direction(Y1,Y2),direction(Z1,Z2))) = plus(fullAngleLines(direction(X1,X2),direction(Z1,Z2)),deg_90) ).
+
+% formerly full_angle_lines_swap_means_v1_p90
+fof(ang_swap_means_90_1,axiom,
+    ! [X1,X2,Y1,Y2,Z1,Z2,W1,W2] : ( fullAngleLines(direction(X1,X2),direction(Y1,Y2)) = plus(fullAngleLines(direction(Z1,Z2),direction(W1,W2)),deg_90) => fullAngleLines(direction(X1,X2),direction(Z1,Z2)) = plus(fullAngleLines(direction(Y1,Y2),direction(W1,W2)),deg_90) ) ).
+
+% formerly r09x_sum_of_angles_exchanged_v8_p90
+fof(ang_exchange_90_4,axiom,
+    ! [X1,X2,Y1,Y2,Z1,Z2,W1,W2,U1,U2,V1,V2] : ( ( plus(fullAngleLines(direction(X1,X2),direction(Y1,Y2)),deg_90) = fullAngleLines(direction(Z1,Z2),direction(W1,W2)) & plus(fullAngleLines(direction(Y1,Y2),direction(U1,U2)),deg_90) = fullAngleLines(direction(V1,V2),direction(Z1,Z2)) ) => fullAngleLines(direction(X1,X2),direction(U1,U2)) = fullAngleLines(direction(V1,V2),direction(W1,W2)) ) ).
+
+% formerly r09x_sum_of_angles_exchanged_v9_p90
+fof(ang_exchange_90_5,axiom,
+    ! [X1,X2,Y1,Y2,Z1,Z2,W1,W2,U1,U2,V1,V2] : ( ( plus(fullAngleLines(direction(X1,X2),direction(Y1,Y2)),deg_90) = fullAngleLines(direction(Z1,Z2),direction(W1,W2)) & plus(fullAngleLines(direction(Y1,Y2),direction(U1,U2)),deg_90) = plus(fullAngleLines(direction(V1,V2),direction(Z1,Z2)),deg_90) ) => fullAngleLines(direction(X1,X2),direction(U1,U2)) = plus(fullAngleLines(direction(V1,V2),direction(W1,W2)),deg_90) ) ).
+
+% formerly imo_equidistant_bisector
+fof(bisector_of_equidistant,axiom,
+    ! [A,B,C,J,K,M] :
+      ( ( foot(K,J,A,B)
+        & foot(M,J,B,C)
+        & congruent(J,K,J,M)
+        & not_collinear(A,B,C)
+        & not_equal(B,J) )
+     => fullAngle(B,A,B,J) = fullAngle(B,J,B,C) ) ).
+
+% formerly imo_bisector_converse
+fof(bisector_of_ratio,axiom,
+    ! [A,C,D,X] :
+      ( ( between(A,X,C)
+        & ratio(length(A,X),length(X,C)) = ratio(length(D,A),length(D,C))
+        & not_collinear(A,C,D) )
+     => fullAngle(D,A,D,X) = fullAngle(D,X,D,C) ) ).
+
+
+%----- Lengths and ratios (1)
+% formerly r12_bisector_theorem_2
+fof(bisector_ratio,axiom,
+    ! [A,B,D,C] :
+      ( ( fullAngleLines(direction(A,B),direction(A,D)) = fullAngleLines(direction(A,D),direction(A,C))
+        & (collinear(C,D,B))
+        & not_collinear(A,B,C)
+        & (not_equal(A,D))
+        & (not_equal(B,D))
+        & (not_equal(C,D)) )
+     => ( ratio(length(D,B),length(D,C)) = ratio(length(A,B),length(A,C)) ) ) ).
+
+
+%----- Midpoints, parallelograms, quadrilaterals (2)
+% formerly r19_hypotenuse_is_diameter
+fof(hypotenuse_median,axiom,
+    ! [A,B,C,M] :
+      ( ( fullAngleLines(direction(A,B),direction(B,C)) = deg_90
+        & midpoint(M,A,C)
+        & (not_equal(A,B))
+        & (not_equal(A,C))
+        & (not_equal(B,C)) )
+     => ( length(A,M) = length(B,M) ) ) ).
+
+% formerly imo_bisector_reflection
+fof(mid_of_bisector_refl,axiom,
+    ! [A,B,C,J,F,S] :
+      ( ( fullAngle(B,A,B,J) = fullAngle(B,J,B,C)
+        & collinear(F,B,J)
+        & perpendicular(A,F,B,J)
+        & collinear(S,A,F)
+        & collinear(S,B,C)
+        & not_collinear(A,B,C)
+        & not_equal(B,J) )
+     => midpoint(F,A,S) ) ).
+
+
+%----- Circles (4)
+% formerly central_half
+fof(ang_central_half,axiom,
+    ! [O,A,B,P] : ( ( circumcenter(O,A,B,P) & not_collinear(A,B,P) & not_equal(O,A) )
+     => plus(fullAngleLines(direction(O,A),direction(A,B)),deg_90) = fullAngleLines(direction(P,A),direction(P,B)) ) ).
+
+% formerly thales_circle_concyclic
+fof(cyc_of_right_angles,axiom,
+    ! [D,B,E,F] :
+      ( ( fullAngleLines(direction(D,E),direction(E,B)) = deg_90
+        & fullAngleLines(direction(D,F),direction(F,B)) = deg_90
+        & not_equal(D,E) & not_equal(E,B) & not_equal(D,F) & not_equal(F,B) )
+     => concyclic(F,D,B,E) ) ).
+
+% formerly imo_arc_midpoint
+fof(cyc_of_arc_midpoint,axiom,
+    ! [A,M,N,R] :
+      ( ( congruent(R,M,R,N) & fullAngle(A,M,A,R) = fullAngle(A,R,A,N) & not_perpendicular(A,R,M,N)
+        & not_collinear(A,M,N) & not_equal(A,R) )
+     => concyclic(R,A,M,N) ) ).
+
+% formerly imo_three_circles_coincide
+fof(cyc_three_circles,axiom,
+    ! [A,B,C,A1,A2,B1,B2,C1,C2] :
+      ( ( not_collinear(A,B,C)
+        & collinear(A1,B,C) & collinear(A2,B,C) & collinear(B1,C,A) & collinear(B2,C,A)
+        & collinear(C1,A,B) & collinear(C2,A,B)
+        & concyclic(B2,A1,A2,B1) & concyclic(C2,B1,B2,C1) & concyclic(A2,C1,C2,A1)
+        & not_collinear(A1,A2,B1) & not_collinear(B1,B2,C1) & not_collinear(C1,C2,A1) )
+     => concyclic(C1,A1,A2,B1) ) ).
+
+
+%----- Area method (4)
+% formerly sa_cyclic
+fof(sa_perm,axiom, ! [A,B,C] : signedAreaTriangle(A,B,C) = signedAreaTriangle(B,C,A) ).
+
+% formerly sa_swap
+fof(sa_antisym,axiom, ! [A,B,C] : signedAreaTriangle(B,A,C) = negate(signedAreaTriangle(A,B,C)) ).
+
+fof(sa_nonzero,axiom, ! [A,B,C] : ( not_collinear(A,B,C) => nonzero(signedAreaTriangle(A,B,C)) ) ).
+
+% formerly co_side
+fof(sr_co_side,axiom, ! [A,B,M,P,Q] : ( ( collinear(M,A,B) & collinear(M,P,Q) & not_collinear(A,P,Q) & not_collinear(B,P,Q) )
+    => signedRatio(A,M,B,M) = ratio(signedAreaTriangle(A,P,Q),signedAreaTriangle(B,P,Q)) ) ).
+
+
+%----- Constants (30)
+% formerly constants_0009
+fof(inv_d15,axiom, inverse(deg_15) = deg_165 ).
+
+% formerly constants_0011
+fof(inv_d20,axiom, inverse(deg_20) = deg_160 ).
+
+% formerly constants_0013
+fof(inv_d30,axiom, inverse(deg_30) = deg_150 ).
+
+% formerly constants_0020
+fof(inv_d63,axiom, inverse(deg_63) = deg_117 ).
+
+% formerly constants_0021
+fof(inv_d70,axiom, inverse(deg_70) = deg_110 ).
+
+% formerly constants_0038
+fof(inv_d150,axiom, inverse(deg_150) = deg_30 ).
+
+% formerly constants_0207
+fof(d30_plus_d90,axiom, plus(deg_30,deg_90) = deg_120 ).
+
+% formerly constants_0301
+fof(d50_plus_d160,axiom, plus(deg_50,deg_160) = deg_30 ).
+
+% formerly constants_0575
+fof(d110_plus_d120,axiom, plus(deg_110,deg_120) = deg_50 ).
+
+% formerly constants_0598
+fof(d117_plus_d153,axiom, plus(deg_117,deg_153) = deg_90 ).
+
+% formerly constants_0741
+fof(d150_plus_d90,axiom, plus(deg_150,deg_90) = deg_60 ).
+
+% formerly constants_0749
+fof(d150_plus_d150,axiom, plus(deg_150,deg_150) = deg_120 ).
+
+% formerly constants_0783
+fof(d160_plus_d100,axiom, plus(deg_160,deg_100) = deg_80 ).
+
+% formerly constants_0785
+fof(d160_plus_d120,axiom, plus(deg_160,deg_120) = deg_100 ).
+
+% formerly tables_0166
+fof(d1_plus_d1,axiom, plus(deg_1,deg_1) = deg_2 ).
+
+% formerly tables_0167
+fof(d2_plus_d1,axiom, plus(deg_2,deg_1) = deg_3 ).
+
+% formerly tables_0168
+fof(d3_plus_d1,axiom, plus(deg_3,deg_1) = deg_4 ).
+
+% formerly tables_0169
+fof(d4_plus_d1,axiom, plus(deg_4,deg_1) = deg_5 ).
+
+% formerly constants_0019
+fof(inv_d60,axiom, inverse(deg_60) = deg_120 ).
+
+% formerly constants_0032
+fof(inv_d120,axiom, inverse(deg_120) = deg_60 ).
+
+% formerly constants_0040
+fof(inv_d160,axiom, inverse(deg_160) = deg_20 ).
+
+% formerly constants_0211
+fof(d30_plus_d120,axiom, plus(deg_30,deg_120) = deg_150 ).
+
+% formerly constants_0331
+fof(d60_plus_d60,axiom, plus(deg_60,deg_60) = deg_120 ).
+
+% formerly constants_0617
+fof(d120_plus_d120,axiom, plus(deg_120,deg_120) = deg_60 ).
+
+% formerly constants_0730
+fof(d150_plus_d10,axiom, plus(deg_150,deg_10) = deg_160 ).
+
+% formerly constants_0737
+fof(d150_plus_d60,axiom, plus(deg_150,deg_60) = deg_30 ).
+
+% formerly deg_90_inverse
+fof(inv_d90,axiom,
+    inverse(deg_90) = deg_90 ).
+
+% formerly deg_90_twice
+fof(d90_plus_d90,axiom,
+    plus(deg_90,deg_90) = deg_0 ).
+
+% formerly deg_0_plus_90
+fof(d0_plus_d90,axiom,
+    plus(deg_0,deg_90) = deg_90 ).
+
+% formerly deg_90_plus_0
+fof(d90_plus_d0,axiom,
+    plus(deg_90,deg_0) = deg_90 ).
+
+
+%----- Definitions: perpendicular: introduction (1)
+% formerly direction_perpendicular
+% formerly perpendicular_intro
+fof(perp_intro,axiom,
+    ! [A,B,C,D] : ( ( fullAngleLines(direction(A,B),direction(C,D)) = deg_90 & not_equal(A,B) & not_equal(C,D) ) => perpendicular(A,B,C,D) ) ).
+
+
+%----- Definitions: perpendicular: elimination (1)
+% formerly perpendicular_direction
+% formerly perpendicular_elim
+fof(perp_elim,axiom,
+    ! [A,B,C,D] : ( perpendicular(A,B,C,D) => fullAngleLines(direction(A,B),direction(C,D)) = deg_90 ) ).
+
+
+%----- Definitions: fullAngle: introduction (1)
+% formerly fang_intro
+% formerly full_angle_def
+fof(fang_intro,axiom,
+    ! [A,B,C,D] : fullAngle(A,B,C,D) = fullAngleLines(direction(A,B),direction(C,D)) ).
+
+
+%----- Definitions: circumcenter: introduction (1)
+% formerly r73_definition_of_circle
+% formerly circumcenter_intro
+fof(circ_intro,axiom,
+    ! [O,A,B,C] :
+      ( ( length(O,A) = length(O,B)
+        & length(O,B) = length(O,C)
+        & not_collinear(A,B,C)
+        & (not_equal(A,O))
+        & (not_equal(B,O))
+        & (not_equal(C,O)) )
+     => ( (circumcenter(O,A,B,C)) ) ) ).
+
+
+%----- Definitions: concyclic: introduction (2)
+% formerly r04_congruent_angles_are_in_a_cyclic
+% formerly concyclic_intro_1
+fof(cyc_intro_1,axiom,
+    ! [P,A,B,Q] :
+      ( ( fullAngleLines(direction(P,A),direction(P,B)) = fullAngleLines(direction(Q,A),direction(Q,B))
+        & not_collinear4(P,Q,A,B)
+        & not_collinear(A,B,P)
+        & (not_equal(A,Q))
+        & (not_equal(B,Q))
+        & (not_equal(P,Q)) )
+     => ( (concyclic(Q,A,B,P)) ) ) ).
+
+% formerly r01_definition_of_cyclic
+% formerly concyclic_intro_2
+fof(cyc_intro_2,axiom,
+    ! [O,A,B,C,D] :
+      ( ( length(O,A) = length(O,B)
+        & length(O,B) = length(O,C)
+        & length(O,C) = length(O,D)
+        & not_collinear(A,B,C)
+        & (not_equal(A,O))
+        & (not_equal(B,O))
+        & (not_equal(C,O))
+        & (not_equal(D,O)) )
+     => ( (concyclic(D,A,B,C)) ) ) ).
+
+
+%----- Definitions: concyclic: elimination (4)
+% formerly r03_arc_determines_internal_angles_1
+% formerly concyclic_elim_1
+fof(cyc_elim_1,axiom,
+    ! [A,B,P,Q] :
+      ( ( (concyclic(Q,A,B,P))
+        & not_collinear(A,B,P)
+        & (not_equal(A,Q))
+        & (not_equal(B,Q))
+        & (not_equal(P,Q)) )
+     => fullAngleLines(direction(P,A),direction(P,B)) = fullAngleLines(direction(Q,A),direction(Q,B)) ) ).
+
+% formerly r03_arc_determines_internal_angles_2
+% formerly concyclic_elim_2
+fof(cyc_elim_2,axiom,
+    ! [A,B,P,Q] :
+      ( ( (concyclic(Q,A,B,P))
+        & not_collinear(A,B,P)
+        & (not_equal(A,Q))
+        & (not_equal(B,Q))
+        & (not_equal(P,Q)) )
+     => fullAngleLines(direction(A,Q),direction(A,P)) = fullAngleLines(direction(B,Q),direction(B,P)) ) ).
+
+% formerly r03_arc_determines_internal_angles_3
+% formerly concyclic_elim_3
+fof(cyc_elim_3,axiom,
+    ! [A,B,P,Q] :
+      ( ( (concyclic(Q,A,B,P))
+        & not_collinear(A,B,P)
+        & (not_equal(A,Q))
+        & (not_equal(B,Q))
+        & (not_equal(P,Q)) )
+     => fullAngleLines(direction(A,B),direction(B,Q)) = fullAngleLines(direction(A,P),direction(P,Q)) ) ).
+
+% formerly r03_arc_determines_internal_angles_4
+% formerly concyclic_elim_4
+fof(cyc_elim_4,axiom,
+    ! [A,B,P,Q] :
+      ( ( (concyclic(Q,A,B,P))
+        & not_collinear(A,B,P)
+        & (not_equal(A,Q))
+        & (not_equal(B,Q))
+        & (not_equal(P,Q)) )
+     => fullAngleLines(direction(A,B),direction(A,P)) = fullAngleLines(direction(Q,B),direction(Q,P)) ) ).
