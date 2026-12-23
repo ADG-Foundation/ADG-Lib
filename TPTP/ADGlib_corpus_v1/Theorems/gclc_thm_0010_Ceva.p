@@ -16,6 +16,9 @@
 % Status   : Theorem
 % Proved   : Vampire 5.0.0, old full library (with line, rot, fun_midpoint), 1000 s, 48-core server: casc --cores 0 176.766 s, urr memory limit (2026-11-24/25).
 %          : Vampire 5.0.0, point-only library (commit efdbac3, 2026-12-02), 1000 s, 48-core server: casc --cores 0 timeout (1000 s).
+% Times    : Table 3 of the paper (48-core server, 200 s per conjecture, wall clock): Larus/geo, 1 core,
+%            24 / 48 at a time (3.8 / 1.8 GB): 1.5 s / 1.5 s; Vampire 5.1.2 CASC mode, 1 core, 24 / 48 at a time:
+%            not proved / not proved; 24 / 48 cores: 16.3 s / 10.4 s; tuned 24-strategy portfolio, 24 cores: 2.8 s.
 % Syntax   : Number of points        :    7
 %            Number of premises      :   15 (   6 main;    9 non-degeneracy;    0 order/orientation)
 %            Predicates used         : collinear, not_collinear, not_equal, times = ...

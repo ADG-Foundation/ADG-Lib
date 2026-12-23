@@ -11,6 +11,9 @@
 % Source   : [SXF+24] newclid/problems_datasets/examples.txt, entry incenter_excenter
 %
 % Status   : Theorem
+% Times    : Table 3 of the paper (48-core server, 200 s per conjecture, wall clock): Larus/geo, 1 core,
+%            24 / 48 at a time (3.8 / 1.8 GB): 0.7 s / 0.5 s; Vampire 5.1.2 CASC mode, 1 core, 24 / 48 at a time:
+%            8.6 s / 8.5 s; 24 / 48 cores: 0.4 s / 0.4 s; tuned 24-strategy portfolio, 24 cores: 0.4 s.
 % Syntax   : Number of points        :    5
 %            Number of premises      :    7 (   2 main;    5 non-degeneracy;    0 order/orientation)
 %            Predicates used         : fullAngle = ..., perpendicular, not_collinear, not_equal

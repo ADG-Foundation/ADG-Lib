@@ -18,6 +18,9 @@
 % Status   : Theorem
 % Proved   : ADGlibProver (Larus/geo core, Tarski2IMO da0f4ab9, default strategy), 40 s, one core: 1.2 s;
 %            the proof is checked by Rocq from Tarski's axioms (2026-12-16).
+% Times    : Table 3 of the paper (48-core server, 200 s per conjecture, wall clock): Larus/geo, 1 core,
+%            24 / 48 at a time (3.8 / 1.8 GB): 1.1 s / 1.3 s; Vampire 5.1.2 CASC mode, 1 core, 24 / 48 at a time:
+%            not proved / not proved; 24 / 48 cores: 162.5 s / 183.2 s; tuned 24-strategy portfolio, 24 cores: 18.8 s.
 % Syntax   : Number of points        :    9
 %            Number of premises      :   31 (  10 main;   21 non-degeneracy;    0 order/orientation)
 %            Predicates used         : collinear, fullAngle = ..., foot, not_collinear, not_equal, parallel

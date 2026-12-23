@@ -14,6 +14,9 @@
 %            examples/complete2/unsolved/complete_018_ex-gao_ex160_4_010.gex
 %
 % Status   : Theorem
+% Times    : Table 3 of the paper (48-core server, 200 s per conjecture, wall clock): Larus/geo, 1 core,
+%            24 / 48 at a time (3.8 / 1.8 GB): 2.7 s / 5.9 s; Vampire 5.1.2 CASC mode, 1 core, 24 / 48 at a time:
+%            not proved / not proved; 24 / 48 cores: not proved / not proved; tuned 24-strategy portfolio, 24 cores: 34.9 s.
 % Syntax   : Number of points        :    7
 %            Number of premises      :   18 (   8 main;   10 non-degeneracy;    0 order/orientation)
 %            Predicates used         : collinear, congruent, fullAngle = ..., midpoint, perpendicular,

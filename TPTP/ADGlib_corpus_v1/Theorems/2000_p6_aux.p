@@ -25,6 +25,9 @@
 % Status   : Theorem
 % Proved   : Larus/geo (larus -egeo; Larus 82d3d2c9 + ADGlib renames, all axioms), 200 s, 48-core server: 75.5 s;
 %            the proofs are checked by Rocq 9.3 (2026-12-16).
+% Times    : Table 3 of the paper (48-core server, 200 s per conjecture, wall clock): Larus/geo, 1 core,
+%            24 / 48 at a time (3.8 / 1.8 GB): 55.3 s / 67.4 s; Vampire 5.1.2 CASC mode, 1 core, 24 / 48 at a time:
+%            not proved / not proved; 24 / 48 cores: not proved / not proved; tuned 24-strategy portfolio, 24 cores: not proved.
 % Syntax   : Number of points        :   18
 %            Number of premises      :  135 (  36 main;   89 non-degeneracy;   10 order/orientation)
 %            Predicates used         : collinear, congruent, fullAngle = ..., midpoint, perpendicular,

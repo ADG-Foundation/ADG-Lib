@@ -19,6 +19,9 @@
 %            r1_1_times_r1_1, 400 s, 48-core server: 101.707 s (winner n088; 2026-12-07); n088 alone (-m 3800), library 295996b,
 %            400 s: 87.848 s (n088 = dis+10_1_sfv=off:sil=4000:plsq=on:fde=none:plsqc=1:avsql=on:plsqr=10,1:sos=all:lma=off:
 %            abs=on:acc=on:avsqc=3:avsq=on:aac=none; 2026-12-07).
+% Times    : Table 3 of the paper (48-core server, 200 s per conjecture, wall clock): Larus/geo, 1 core,
+%            24 / 48 at a time (3.8 / 1.8 GB): 0.8 s / 0.8 s; Vampire 5.1.2 CASC mode, 1 core, 24 / 48 at a time:
+%            not proved / not proved; 24 / 48 cores: not proved / not proved; tuned 24-strategy portfolio, 24 cores: 30.7 s.
 % Syntax   : Number of points        :    7
 %            Number of premises      :   27 (   8 main;   19 non-degeneracy;    0 order/orientation)
 %            Predicates used         : parallel, perpendicular, collinear, not_collinear, not_equal, midpoint

@@ -21,6 +21,9 @@
 %          : Vampire 5.0.0, point-only library (commit efdbac3, 2026-12-02), 1000 s, 48-core server: casc --cores 0 timeout (1000 s).
 %          : Vampire 5.0.0, portfolio 24e (24 strategies in parallel, one core and -m 3800 each), library a2814fc with the
 %            2026-12-06 changes, 400 s, 48-core server: 48.950 s (winner n032; 2026-12-06).
+% Times    : Table 3 of the paper (48-core server, 200 s per conjecture, wall clock): Larus/geo, 1 core,
+%            24 / 48 at a time (3.8 / 1.8 GB): 12.5 s / 13.0 s; Vampire 5.1.2 CASC mode, 1 core, 24 / 48 at a time:
+%            not proved / not proved; 24 / 48 cores: not proved / not proved; tuned 24-strategy portfolio, 24 cores: 33.3 s.
 % Syntax   : Number of points        :   13
 %            Number of premises      :   26 (  13 main;    9 non-degeneracy;    4 order/orientation)
 %            Predicates used         : collinear, congruent, sameOrientation, not_collinear, not_equal, concyclic

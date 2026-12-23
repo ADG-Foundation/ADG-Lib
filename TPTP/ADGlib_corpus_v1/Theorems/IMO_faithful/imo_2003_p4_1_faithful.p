@@ -13,6 +13,9 @@
 % Status   : Theorem
 % Proved   : Larus/geo (larus -egeo, default strategy), 100 s, one core: 1.0 s; complete proof 158 steps,
 %            condensed 16; Rocq 9.3.0 accepts both Larus exports (2026-12-12).
+% Times    : Table 3 of the paper (48-core server, 200 s per conjecture, wall clock): Larus/geo, 1 core,
+%            24 / 48 at a time (3.8 / 1.8 GB): 1.0 s / 0.8 s; Vampire 5.1.2 CASC mode, 1 core, 24 / 48 at a time:
+%            not proved / not proved; 24 / 48 cores: 26.8 s / 12.4 s; tuned 24-strategy portfolio, 24 cores: 17.6 s.
 % Syntax   : Number of points        :    8
 %            Predicates used         : concyclic, sameOrientation, foot, fullAngle, between, congruent
 %

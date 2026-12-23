@@ -20,6 +20,9 @@
 %          : Vampire 5.0.0, portfolio of 24 strategies (in parallel, one core and -m 3800 each), library c39e1b4, 1000 s, 48-core server: timeout.
 %          : Vampire 5.0.0, portfolio 24e (24 strategies in parallel, one core and -m 3800 each), library a2814fc with the
 %            2026-12-06 changes, 400 s, 48-core server: 13.108 s (winner n023; 2026-12-06).
+% Times    : Table 3 of the paper (48-core server, 200 s per conjecture, wall clock): Larus/geo, 1 core,
+%            24 / 48 at a time (3.8 / 1.8 GB): 2.3 s / 1.9 s; Vampire 5.1.2 CASC mode, 1 core, 24 / 48 at a time:
+%            not proved / not proved; 24 / 48 cores: not proved / not proved; tuned 24-strategy portfolio, 24 cores: 34.2 s.
 % Syntax   : Number of points        :    7
 %            Number of premises      :   26 (   7 main;   19 non-degeneracy;    0 order/orientation)
 %            Predicates used         : parallel, collinear, not_collinear, not_equal, midpoint

@@ -13,6 +13,9 @@
 % Source   : [JGEX] examples/7_Book/00EE/11/E076-33.gex
 %
 % Status   : Theorem
+% Times    : Table 3 of the paper (48-core server, 200 s per conjecture, wall clock): Larus/geo, 1 core,
+%            24 / 48 at a time (3.8 / 1.8 GB): 1.2 s / 1.0 s; Vampire 5.1.2 CASC mode, 1 core, 24 / 48 at a time:
+%            not proved / not proved; 24 / 48 cores: not proved / not proved; tuned 24-strategy portfolio, 24 cores: 6.7 s.
 % Syntax   : Number of points        :    6
 %            Number of premises      :   11 (   5 main;    6 non-degeneracy;    0 order/orientation)
 %            Predicates used         : collinear, congruent, parallel, midpoint, not_collinear, not_equal,

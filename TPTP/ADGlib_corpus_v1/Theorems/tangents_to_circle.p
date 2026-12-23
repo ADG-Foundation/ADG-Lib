@@ -18,6 +18,9 @@
 %          : Vampire 5.0.0, portfolio of 24 strategies (in parallel, one core and -m 3800 each), library c39e1b4, 1000 s, 48-core server: 0.445 s.
 %          : Vampire 5.0.0, portfolio of 24 strategies (in parallel, one core and -m 3800 each), library 82241be with sr_one_trans moved to unused, 400 s, 48-core server: 0.333 s (2026-12-05).
 %          : Vampire 5.0.0, portfolio of 24 strategies (in parallel, one core and -m 3800 each), library 82241be with sr_one_trans moved to unused, 400 s, 48-core server: 0.446 s (one run of all 548 Theorems, 2026-12-06).
+% Times    : Table 3 of the paper (48-core server, 200 s per conjecture, wall clock): Larus/geo, 1 core,
+%            24 / 48 at a time (3.8 / 1.8 GB): 0.5 s / 0.2 s; Vampire 5.1.2 CASC mode, 1 core, 24 / 48 at a time:
+%            116.7 s / 119.1 s; 24 / 48 cores: 5.6 s / 2.4 s; tuned 24-strategy portfolio, 24 cores: 0.9 s.
 % Syntax   : Number of points        :    4
 %            Number of premises      :    8 (   3 main;    5 non-degeneracy;    0 order/orientation)
 %            Predicates used         : congruent, perpendicular, not_collinear, not_equal

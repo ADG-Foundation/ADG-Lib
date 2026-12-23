@@ -14,6 +14,9 @@
 % Source   : [SXF+24] newclid/problems_datasets/large_examples.txt, entry imo_2009_p2_angle_chase_verification
 %
 % Status   : Unknown
+% Times    : Table 3 of the paper (48-core server, 200 s per conjecture, wall clock): Larus/geo, 1 core,
+%            24 / 48 at a time (3.8 / 1.8 GB): 1.3 s / 2.5 s; Vampire 5.1.2 CASC mode, 1 core, 24 / 48 at a time:
+%            not proved / not proved; 24 / 48 cores: not proved / 197.0 s; tuned 24-strategy portfolio, 24 cores: 21.5 s.
 % Syntax   : Number of points        :   10
 %            Number of premises      :   24 (  11 main;   12 non-degeneracy;    1 order/orientation)
 %            Predicates used         : circumcenter, collinear, congruent, sameOrientation, not_collinear,

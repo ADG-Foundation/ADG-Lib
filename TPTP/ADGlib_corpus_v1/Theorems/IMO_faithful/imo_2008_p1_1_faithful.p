@@ -20,6 +20,9 @@
 % Status   : Theorem
 % Proved   : Larus/geo (larus -egeo, default strategy), 100 s, one core: 1.9 s; complete proof 83 steps,
 %            condensed 6; Rocq 9.3.0 accepts both Larus exports (2026-12-12).
+% Times    : Table 3 of the paper (48-core server, 200 s per conjecture, wall clock): Larus/geo, 1 core,
+%            24 / 48 at a time (3.8 / 1.8 GB): 1.6 s / 1.4 s; Vampire 5.1.2 CASC mode, 1 core, 24 / 48 at a time:
+%            50.5 s / 62.1 s; 24 / 48 cores: 3.2 s / 1.9 s; tuned 24-strategy portfolio, 24 cores: 1.8 s.
 % Syntax   : Number of points        :   10
 %            Number of premises      :   21 (  12 main;    9 non-degeneracy;    0 order/orientation)
 %            Predicates used         : not_collinear, perpendicular, midpoint, collinear, congruent, not_equal,
