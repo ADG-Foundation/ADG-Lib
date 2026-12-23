@@ -37,9 +37,6 @@ the problem and the references (fields `Source` and `Refs`).
 Some formulations of IMO problems in the Newclid row were corrected or rewritten after the official statements; their
 headers cite both sources.
 
-The corpus was copied from `TPTP-ADGlib` in the Tarski2IMO repository, by Predrag Janičić and Julien Narboux, commit
-1786e19a0; only the paths of the `include` directives were changed.
-
 ## License
 
 This corpus (the TPTP files and the axioms) is free: you can redistribute it and/or modify it under the terms of the
